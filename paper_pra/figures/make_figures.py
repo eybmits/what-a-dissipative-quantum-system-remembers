@@ -95,7 +95,7 @@ def disk(ax, fam, s=3.4, words=False):
 
 def disks(fig, h, x0, d, dx, y0, ysub):
     """Both disks, with a small strip below each one: light means weak loss, dark means strong loss."""
-    W = PAGE
+    W = fig.get_figwidth()
     for k, fam in enumerate(("separate", "shared")):
         x = x0 + k * dx
         ax = panel(fig, x, y0, d); disk(ax, fam, words=k == 1)
@@ -106,7 +106,7 @@ def disks(fig, h, x0, d, dx, y0, ysub):
             b.text(q, 0.42, t, ha=a, va="center", fontsize=8.2, color=INK, transform=b.transAxes)
 
 
-def split(ax, fs=9, w=0.03, labels=((95, 10.5), (130, 0.084), (13, 0.0051))):
+def split(ax, fs=8.4, w=0.03, labels=((135, 14.5), (180, 0.071), (13, 0.0045))):
     """Modes per decade of relaxation time of all 1023 modes at 81 loss rates, kernel of w decades, darker for more modes."""
     g, L = flow(); lo, hi, m = -4, 4, 1600; x = np.geomspace(g[0], g[-1], 700); dy = (hi - lo) / m
     F = Akima1DInterpolator(np.log(g), np.log10(L), axis=0)(np.log(x))
@@ -126,13 +126,13 @@ def split(ax, fs=9, w=0.03, labels=((95, 10.5), (130, 0.084), (13, 0.0051))):
     ax.set_xlabel(LOSS); ax.set_ylabel("Relaxation time (steps)", labelpad=1)
     ax.figure.canvas.draw()
     along(ax, *labels[0], r"\textbf{99 dark modes}", 1, C["shared"], fs, path_effects=halo())
-    along(ax, *labels[1], "independent decay", -1, "#a8321c", 8.6, path_effects=halo())
+    along(ax, *labels[1], "independent decay", -1, "#a8321c", 8, path_effects=halo())
     along(ax, *labels[2], r"\textbf{924 bright modes}", -1, "#b4590a", fs, path_effects=halo())
 
 
 def fig2():
     """Eigenvalues of one step for two channels, and the relaxation times of all modes of one equal-phase reservoir."""
-    a, b = 2.03, 0.60; h = b + a + 0.07; fig = plt.figure(figsize=(PAGE, h)); l = PAGE - 0.14 - a
+    a, b = 1.74, 0.58; h = b + a + 0.07; l = 0.03 + 2 * a + 0.14 + 0.72; fig = plt.figure(figsize=(l + a + 0.14, h))
     with mpl.rc_context({"savefig.dpi": 600}):             # for the rasterized layers
         disks(fig, h, 0.03, a, a + 0.14, b, 0.06)
         split(panel(fig, l, b, a)); below(fig, l + a / 2, 0.06, "c", "equal phases, all modes")
