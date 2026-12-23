@@ -17,8 +17,8 @@ PAGE, COL = 510 / 72.27, 246 / 72.27                      # text width and colum
 # One rule for all figures. The three main decay channels keep their colours, orange is the input and the bright modes.
 # Solid lines with filled symbols are the fixed amplitude, dashed lines with open symbols the scaled one.
 INK, INK2, INK3, FRAME = "#1a1a1a", "#3f3f3f", "#6b6b6b", "#333333"
-C = {"separate": "#c8553d", "shared": "#3a1535", "signed": "#f0953f"}      # every other channel is grey
-GREY = "#b3adab"
+C = {"separate": "#c8553d", "shared": "#16325c", "signed": "#7b5ea7"}      # every other channel is grey
+GREY = "#a6a6a6"
 MARK = {"separate": "s", "shared": "o", "signed": "D"}                         # one symbol per main channel
 N = {"separate": "independent decay", "exchange": "exchange", "gainloss": "gain and loss", "dephasing": "dephasing",
      "pair": "pairwise decay", "signed": "opposite phases", "groups": "two groups", "shared": "equal phases"}
@@ -27,10 +27,10 @@ LOSS, UNITS, STEPS = r"Loss rate $\gamma$", "Capacity (units)", "(steps)"
 DASH = (0, (3.0, 1.3))
 ramp = lambda name, stops: mc.LinearSegmentedColormap.from_list(name, stops)
 RAMP = {"separate": ramp("terra", ["#f7d9cf", "#e79a84", "#c8553d", "#8d2f1d", "#4f150b"]),
-        "shared": ramp("plum", ["#e9dbe6", "#bf9bb8", "#855080", "#3a1535", "#1a0718"])}
+        "shared": ramp("navy", ["#cfdcec", "#86a6cd", "#3f6ba6", "#16325c", "#081731"])}
 MEMORY = ramp("memory", ["#ffffff", "#fbe7c6", "#f4a259", "#c8553d", "#6b2242", "#21102b"])
-BRIGHT = ramp("bright", ["#ffffff", "#ebe7e4", "#cdc6c2", "#a79f9b", "#7f7673"])
-DARK = ramp("dark", ["#ffffff", "#dcc6d8", "#9a6592", "#5b2a55", "#2a0d27"])
+BRIGHT = ramp("bright", ["#ffffff", "#fde9b8", "#f8c04e", "#ee9420", "#c9660c"])
+DARK = ramp("dark", ["#ffffff", "#b9d0ea", "#4f86c6", "#1f4a8a", "#0d2147"])
 
 mpl.rcParams.update({
     "text.usetex": True, "text.latex.preamble": r"\usepackage{amsmath}", "font.family": "serif",

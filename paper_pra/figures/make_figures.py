@@ -127,7 +127,7 @@ def split(ax, fs=8.4, w=0.03, labels=((135, 14.5), (140, 0.091), (13, 0.0045))):
     ax.figure.canvas.draw()
     along(ax, *labels[0], r"\textbf{99 dark modes}", 1, C["shared"], fs, path_effects=halo())
     along(ax, *labels[1], "independent decay", -1, "#a8321c", 8, path_effects=halo())
-    along(ax, *labels[2], r"\textbf{924 bright modes}", -1, "#6b625f", fs, path_effects=halo())
+    along(ax, *labels[2], r"\textbf{924 bright modes}", -1, "#b4590a", fs, path_effects=halo())
 
 
 def fig2():
@@ -165,6 +165,16 @@ def line(ax, x, Y, fam, scaled=False, z=3):
     points(ax, x, Y, C[fam], MARK[fam], scaled=scaled, lw=1.5, ms=3.0 if fam == "signed" else 3.4, z=z)
 
 
+def key(c, m=None, scaled=False, ls=None, lw=1.5):
+    """Legend entry of Fig. 3."""
+    return Line2D([], [], color=c, ls=ls or (DASH if scaled else "-"), lw=lw, marker=m, ms=3.0 if m == "D" else 3.4, mfc="white" if scaled else c, mec=c, mew=1.1 if scaled else 0.5)
+
+
+def legend(ax, entries, **k):
+    """Small legend inside a panel, entries as (name, line)."""
+    ax.legend([e[1] for e in entries], [e[0] for e in entries], **{**dict(loc="upper left", fontsize=7.4, handlelength=1.7, handletextpad=0.4, borderpad=0.32, labelspacing=0.2, borderaxespad=0.4), **k})
+
+
 def storing(ax):
     """Capacity of all eight channels at the fixed amplitude."""
     D = capacities()
@@ -172,6 +182,7 @@ def storing(ax):
         g, Y = D[fam]; ax.plot(g, Y.mean(0), color=GREY, lw=1.1, zorder=2)
     for fam in ("separate", "signed", "shared"): line(ax, *D[fam], fam, z=4)
     ax.set_xscale("log"); ax.set_xlim(0.075, 350); logticks(ax, "x", plain=True); ax.set_xlabel(LOSS)
+    legend(ax, [("equal", key(C["shared"], "o")), ("opposite", key(C["signed"], "D")), ("independent", key(C["separate"], "s"))])
 
 
 def mixing(ax):
@@ -182,7 +193,7 @@ def mixing(ax):
         ax.plot([r["s"] * r["t_mem"] for r in R], [r["mean_order"] for r in R], ls="none", marker=MARK[fam], ms=3.0 if fam == "signed" else 3.2, mfc=C[fam], mec="white", mew=0.3, zorder=3)
     ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(4e-4, 1500); ax.set_ylim(0.65, 1000); logticks(ax, "x", 2, plain=True); logticks(ax, "y", plain=True)
     ax.set_xlabel(r"Predicted number $s\,t_{\mathrm{mem}}$"); ax.set_ylabel(r"Combined inputs $\bar D$", labelpad=0)
-    note(ax, 45, 150, "Theorem 1", ha="right", c=INK, fs=8)
+    legend(ax, [("opposite", key(C["signed"], "D", ls="none")), ("independent", key(C["separate"], "s", ls="none")), ("Theorem 1", key(INK2, lw=1.2))])
 
 
 def writing(ax):
@@ -190,6 +201,7 @@ def writing(ax):
     for fam in ("separate", "signed"):
         for fixed in (True, False): line(ax, *orders(fam, fixed), fam, scaled=not fixed)
     ax.set_xscale("log"); ax.set_xlim(0.75, 7e3); logticks(ax, "x", plain=True); ax.set_xlabel(r"Lifetime $t_{\mathrm{mem}}$ (steps)")
+    legend(ax, [(r"scaled $\eta$", key(INK2, "o", True)), (r"fixed $\eta$", key(INK2, "o"))], loc="center right", bbox_to_anchor=(1, 0.53))
 
 
 def reading(ax):
@@ -200,30 +212,23 @@ def reading(ax):
         line(ax, np.array(R[0]["shots"], float), np.array([r["memory"] for r in R]), fam, scaled=rule != "fixed")
     ax.set_xscale("log"); ax.set_xlim(6e2, 5.6e8); ax.set_xlabel("Shots per setting")
     ax.set_xticks([1e4, 1e6, 1e8], [ten(k) for k in (4, 6, 8)]); ax.set_xticks([1e3, 1e5, 1e7], minor=True); ax.xaxis.set_minor_formatter(ticker.NullFormatter())
+    legend(ax, [("independent", key(C["separate"], "s", True)), ("opposite", key(C["signed"], "D", True)), ("equal", key(C["shared"], "o"))])
 
 
 def grid(ax):
     ax.grid(True, which="major", color="#dedede", lw=0.5, ls=(0, (4, 2)))
 
 
-def legend(fig, y):
-    """One legend for the whole row."""
-    h = lambda c, m=None, scaled=False, lw=1.5: Line2D([], [], color=c, ls=DASH if scaled else "-", lw=lw, marker=m, ms=3.0 if m == "D" else 3.4, mfc="white" if scaled else c, mec=c, mew=1.1 if scaled else 0.5)
-    fig.legend([h(C["separate"], "s"), h(C["shared"], "o"), h(C["signed"], "D"), h(GREY, lw=1.1), h(INK2, "o"), h(INK2, "o", True)],
-               ["independent decay", "equal phases", "opposite phases", "other channels", "fixed amplitude", "scaled amplitude"],
-               ncol=6, loc="center", bbox_to_anchor=(0.5, y), fontsize=7.7, columnspacing=0.95, handlelength=1.75, handletextpad=0.35, borderpad=0.42, borderaxespad=0)
-
-
 def fig3():
-    """Storing, the test of Theorem 1, writing and reading in one row, with one legend on top."""
-    l, gaps, b, top = 0.41, (0.52, 0.43, 0.11), 0.56, 0.36; a = (PAGE - l - sum(gaps) - 0.04) / 4; h = b + a + top; fig = plt.figure(figsize=(PAGE, h)); x = l
+    """Storing, the test of Theorem 1, writing and reading in one row."""
+    l, gaps, b, top = 0.41, (0.52, 0.43, 0.11), 0.56, 0.05; a = (PAGE - l - sum(gaps) - 0.04) / 4; h = b + a + top; fig = plt.figure(figsize=(PAGE, h)); x = l
     for k, draw in enumerate((storing, mixing, writing, reading)):
         ax = panel(fig, x, b, a); draw(ax); grid(ax); below(fig, x + a / 2, 0.05, "abcd"[k], ("storing", "mixing", "writing", "reading")[k])
         ax.xaxis.set_label_coords(0.5, -0.30 / a); ax.xaxis.label.set_va("baseline")
-        if k != 1: ax.set_ylim(-1.5, 45); ax.set_yticks([0, 10, 20, 30, 40])
+        if k != 1: ax.set_ylim(-1.5, 48); ax.set_yticks([0, 10, 20, 30, 40])
         if k in (0, 2): ax.set_ylabel(UNITS, labelpad=1)
         ax.tick_params(labelleft=k < 3); x += a + (gaps + (0,))[k]
-    legend(fig, 1 - 0.14 / h); save(fig, "fig3_capacity")
+    save(fig, "fig3_capacity")
 
 
 # ----------------------------------------------------------------------------------------------------- Fig. 4: landscape

@@ -92,11 +92,10 @@ have to be chosen together.
 \centering
 \includegraphics[width=0.885\textwidth]{figures/fig1_concept.pdf}
 \caption{\textbf{A quantum reservoir is a memory, and the form of the dissipation matters.}
-(a)~Inputs are written into interacting spins, stored in their state and read by a linear readout, while the spins lose excitations to the environment.
-Paler bars stand for older inputs, which fade from the memory.
-(b)~Two spins at strong loss. With independent decay each spin emits into its own route, so every emission
-escapes and the memory leaks. With collective decay both spins emit into the same route. In a dark state their emissions meet there like two opposite waves
-and cancel, so nothing gets out and the state stays. All figures were drawn with AI-assisted code.}
+(a)~Interacting spins store the inputs in their state, and a linear readout recovers them. The spins also
+lose excitations to the environment, so older inputs fade (paler bars).
+(b)~Two spins at strong loss. With independent decay each spin emits into its own route, so every emission escapes and the memory leaks. With collective decay both emit into the same route. In a dark state their emissions meet there like two opposite waves and cancel, so nothing gets out and the state
+stays. All figures were drawn with AI-assisted code.}
 \label{fig:concept}
 \end{figure*}
 
@@ -184,10 +183,12 @@ spins can store. They differ only in how the loss is spread.
 \centering
 \includegraphics{figures/fig2_modes.pdf}
 \caption{\textbf{Strong collective decay splits off modes that last.}
-(a),(b)~Eigenvalues of one step, averaged over the inputs, in the complex plane, for the 99 slowest modes of each of eight reservoirs at ten loss rates from
-$\gamma=0.1$ to 64. One step multiplies a mode by its distance from the center and rotates it by its angle. The inner ring marks one half, and the
-open circle the stationary state. (c)~Relaxation times of all 1023 modes of one reservoir. Darker shades mean more modes, on a separate scale for each
-group. The red line is the slowest mode of the same reservoir with independent decay.}
+(a),(b)~Each point is a mode, a pattern stored in the spins. At the rim a mode survives one step unchanged, and at the center it is lost at once. With
+independent decay stronger loss pulls even the slowest modes to the center. With equal phases strong loss brings them back to the rim. The points are eigenvalues of
+one step, averaged over the inputs, for the 99 slowest modes of each of eight reservoirs at ten loss rates from
+$\gamma=0.1$ to 64. The inner ring marks one half, and the open circle the stationary state.
+(c)~How long all 1023 modes of one reservoir last. As the loss grows, the dark modes last ever longer and the bright modes fade ever faster. Darker shades mean more modes, on a separate
+scale for each group. The red line is the slowest mode with independent decay.}
 \label{fig:modes}
 \end{figure*}
 
@@ -223,12 +224,14 @@ phases the slow modes first move inward as well, but at strong loss they return 
 \begin{figure*}[t]
 \centering
 \includegraphics{figures/fig3_capacity.pdf}
-\caption{\textbf{Storing, writing and reading a memory.} Means over eight reservoirs, with error bars of the colored curves from the 16th to the 84th percentile.
-(a)~Linear memory capacity over the first 300 delays. The gray curves are, from top to bottom at $\gamma=64$, two groups, pairwise decay, exchange together with gain and loss,
-and dephasing at zero. Equal phases and two groups end at $\gamma=64$, because beyond it their recall reaches past 300 delays (Appendix~\ref{app:storing}).
-(b)~Mean number of inputs that a stored signal combines, at the fixed amplitude, with one symbol for each reservoir and loss rate. For long memories it follows Theorem~\ref{thm:law}. The two longest lifetimes were computed for two reservoirs.
-(c)~Exact capacity over all delays. The lifetime grows toward weak loss for independent decay and toward strong loss for opposite phases.
-(d)~Capacity over the first 300 delays from a finite number of shots per measurement setting, with $\gamma=1/32$ for independent decay and $\gamma=64$ for collective decay.}
+\caption{\textbf{Storing, writing and reading a memory.}
+One unit of capacity is one past input recalled perfectly. Equal and opposite refer to the phases of collective decay. Filled symbols stand for the fixed input amplitude $\eta$ and
+open symbols for the scaled one, which falls as the lifetime grows. They are means over eight reservoirs, with bars from the 16th to 84th percentile.
+(a)~Stronger loss erases the memory with independent decay, but not with equal or opposite phases. The gray curves are, from top to bottom at $\gamma=64$,
+two groups, pairwise decay, exchange together with gain and loss, and dephasing at zero. Equal phases and two groups end there, because their recall then outlasts the 300 delays counted (Appendix~\ref{app:storing}).
+(b)~A long memory mixes many inputs into every stored signal, as Theorem~\ref{thm:law} predicts. Each symbol is one reservoir at one loss rate, with two reservoirs at the two longest lifetimes.
+(c)~Over all delays a very long memory recalls little at the fixed amplitude and about 40 inputs at the scaled one.
+(d)~More shots recover more of the memory, here for 300 delays, with $\gamma=1/32$ for independent decay and 64 for collective decay. Equal phases, which store the most in (a), are the hardest to read.}
 \label{fig:results}
 \end{figure*}
 
@@ -330,10 +333,12 @@ values are exact. In an experiment they are not.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig4_landscape.pdf}
-\caption{\textbf{A finite number of shots selects an input amplitude that falls with the lifetime.} Capacity over the first 300 delays, means over
-four reservoirs, for exact expectation values (a),(b) and a finite number of shots (c)--(f). Thin white lines mark 10, 20, 30 and 40 units, dashed
-lines the scaled amplitude, and circles in (c)--(f) the best amplitude at each loss rate. The lifetime is longest at the left edge for independent decay and at the
-right edge for opposite phases.}
+\caption{\textbf{With a finite number of shots, a longer memory needs a weaker input.}
+Darker colors mean that more past inputs are recalled.
+(a),(b)~With exact expectation values the weakest inputs are the best or nearly the best.
+(c)--(f)~With a finite number of shots a very weak input is too faint to read. The best amplitude, marked by circles, therefore lies in between. It falls as the
+memory gets longer, toward the left edge for independent decay and toward the right edge for opposite phases.
+Dashed lines show the scaled amplitude, and thin white lines mark 10, 20, 30 and 40 units. All values are means over four reservoirs and count the first 300 delays.}
 \label{fig:landscape}
 \end{figure}
 
