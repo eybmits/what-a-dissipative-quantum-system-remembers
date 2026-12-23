@@ -41,9 +41,6 @@
 \newcommand{\ball}[3]{\colorlet{sph}{#2}%
   \fill[black,opacity=0.20] ($#1+(0.18*#3,-0.07*#3)$) ellipse (1.12*#3 and 1.16*\isov*#3);
   \shade[shading=spheresh] ($#1+(0,#3)$) circle (#3);}
-% white sign #2 (+ or -) on the sphere of radius #3 resting on point #1
-\newcommand{\sgn}[3]{\draw[white,line width=0.17*#3 pt,line cap=round] ($(#1)+(-0.42*#3,#3)$)--++(0.84*#3,0);
-  \if#2+\draw[white,line width=0.17*#3 pt,line cap=round] ($(#1)+(0,0.58*#3)$)--++(0,0.84*#3);\fi}
 % a wave from #1 down by #2 in colour #3 that dies out on its way; #4 = 1 or -1, its phase
 \newcommand{\dyingwave}[4]{\begin{scope}[shift={#1}]\foreach \q in {39,...,0}{
   \pgfmathsetmacro\m{100*(1-(\q/40)^1.7)}
@@ -95,7 +92,7 @@
 \begin{scope}[at tile=456]\solidbox{5}{2}{-57}{21}{60}{-47}{shared}\end{scope}
 \foreach \d/\e/\p in {-13.4/-7.75/1,13.4/7.75/-1}{\dyingwave{(456+\d,\Yb-10+\e)}{24}{shared}{\p}}
 \tile{456}{shared!75!glass}
-\ball{(t2)}{shared}{\rb}\ball{(t1)}{shared}{\rb}\sgn{t1}{+}{\rb}\sgn{t2}{-}{\rb}
+\ball{(t2)}{shared}{\rb}\ball{(t1)}{shared}{\rb}
 \foreach \x/\c/\t/\w/\v in {342/local/Independent decay/emissions escape/Memory leaks,
   456/shared/Collective decay/emissions cancel/Dark state stays}{
   \node[act,text=\c] at (\x,154) {\t};\node[subl] at (\x,16) {\w};
