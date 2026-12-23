@@ -23,18 +23,21 @@ def panel(fig, l, b, a):
 
 def units(ax):
     """The same capacity axis in every line plot."""
-    ax.set_ylim(-1.2, 45); ax.set_yticks([0, 10, 20, 30, 40]); ax.yaxis.set_minor_locator(ticker.MultipleLocator(5)); grid(ax)
+    ax.set_ylim(-1.8, 50); ax.set_yticks([0, 10, 20, 30, 40]); ax.tick_params(which="both", direction="out")
+
+
+DEEP = {"separate": C["separate"], "shared": C["shared"], "signed": "#c96f1a"}      # text needs a darker orange than lines
 
 
 def ten(k):
     return rf"$10^{{{k}}}$"
 
 
-def points(ax, x, Y, c, m=None, scaled=False, lw=2.1, ms=4.8, z=3, bars=True, **k):
+def points(ax, x, Y, c, m=None, scaled=False, lw=1.8, ms=3.9, z=3, bars=True, **k):
     """Means over the reservoirs (rows of Y) at the stored values, with bars from the 16th to the 84th percentile."""
     y = Y.mean(0); lo, hi = np.percentile(Y, [16, 84], 0)
-    if bars: ax.errorbar(x, y, yerr=[np.maximum(y - lo, 0), np.maximum(hi - y, 0)], fmt="none", ecolor=c, elinewidth=1.4, capsize=2.6, capthick=1.4, zorder=z)
-    ax.plot(x, y, color=c, ls=DASH if scaled else "-", lw=lw, marker=m, ms=ms, mfc="white" if scaled else c, mec=c, mew=1.3 if scaled else 0.6, zorder=z + 0.1, **k)
+    if bars: ax.errorbar(x, y, yerr=[np.maximum(y - lo, 0), np.maximum(hi - y, 0)], fmt="none", ecolor=c, elinewidth=1.1, capsize=1.8, capthick=1.1, zorder=z)
+    ax.plot(x, y, color=c, ls=DASH if scaled else "-", lw=lw, marker=m, ms=ms, mfc="white" if scaled else c, mec=c, mew=1.1 if scaled else 0.5, zorder=z + 0.1, **k)
 
 
 # --------------------------------------------------------------------------------------------------------- Fig. 2: modes
@@ -125,7 +128,7 @@ def split(ax, fs=8.4, w=0.03, labels=((135, 14.5), (140, 0.091), (13, 0.0045))):
     ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(0.1, 1000); ax.set_ylim(1e-4, 1e4); logticks(ax, "x", plain=True); powers(ax)
     ax.set_xlabel(LOSS); ax.set_ylabel("Relaxation time (steps)", labelpad=1)
     ax.figure.canvas.draw()
-    along(ax, *labels[0], r"\textbf{99 dark modes}", 1, C["shared"], fs, path_effects=halo())
+    along(ax, *labels[0], r"\textbf{99 dark modes}", 1, "#16325c", fs, path_effects=halo())
     along(ax, *labels[1], "independent decay", -1, "#a8321c", 8, path_effects=halo())
     along(ax, *labels[2], r"\textbf{924 bright modes}", -1, "#b4590a", fs, path_effects=halo())
 
@@ -164,21 +167,20 @@ def storing(ax):
     """Capacity of all eight channels at the fixed amplitude."""
     D = capacities()
     for fam in ("dephasing", "gainloss", "exchange", "pair", "groups"):
-        g, Y = D[fam]; points(ax, g, Y, GREY, "v", lw=1.6, ms=3.6, z=2, bars=False)
+        g, Y = D[fam]; points(ax, g, Y, GREY, "v", lw=1.4, ms=2.9, z=2, bars=False)
     for fam in ("separate", "signed", "shared"):
-        g, Y = D[fam]; points(ax, g, Y, C[fam], MARK[fam], ms=4.2 if fam == "signed" else 4.8, z=4)
+        g, Y = D[fam]; points(ax, g, Y, C[fam], MARK[fam], ms=3.4 if fam == "signed" else 3.9, z=4)
     ax.set_xscale("log"); ax.set_xlim(0.075, 350); logticks(ax, "x", plain=True); ax.set_xlabel(LOSS)
-    ax.legend([key(C[f], m=MARK[f]) for f in ("shared", "signed", "separate")] + [key(GREY, m="v", lw=1.6)], ["equal phases", "opposite phases", "independent decay", "other channels"], loc="upper left")
-    for x, y, s, k in ((300, 26.6, "two groups", "right"), (300, 5.8, "pairwise", "right"), (0.1, 2.1, "dephasing", "left")): note(ax, x, y, s, ha=k, c=INK3, fs=8.2)
+    for x, y, s, f, k in ((5, 30.5, "equal", "shared", "right"), (330, 18.6, "opposite", "signed", "right"), (0.085, 3.4, "independent", "separate", "left")): note(ax, x, y, s, ha=k, c=DEEP[f], fs=8)
 
 
 def writing(ax):
     """Exact capacity against the memory lifetime."""
     for fam in ("separate", "signed"):
         for fixed in (True, False):
-            t, Y = orders(fam, fixed); points(ax, t, Y, C[fam], MARK[fam], scaled=not fixed, ms=4.2 if fam == "signed" else 4.8)
+            t, Y = orders(fam, fixed); points(ax, t, Y, C[fam], MARK[fam], scaled=not fixed, ms=3.4 if fam == "signed" else 3.9)
     ax.set_xscale("log"); ax.set_xlim(0.75, 7e3); logticks(ax, "x", plain=True); ax.set_xlabel("Memory lifetime (steps)")
-    ax.legend([key(INK2, DASH, "o", True), key(INK2, m="o")], ["scaled amplitude", "fixed amplitude"], loc="center right", bbox_to_anchor=(1, 0.58), handlelength=2.6)
+    note(ax, 5.6e3, 29.0, "scaled amplitude", ha="right", c=INK, fs=8); note(ax, 5.6e3, 18.8, "fixed amplitude", ha="right", c=INK, fs=8)
 
 
 def reading(ax):
@@ -187,18 +189,18 @@ def reading(ax):
     for fam, rule, g in (("separate", "fixed", 1 / 32), ("signed", "fixed", 64.0), ("shared", "fixed", 64.0),
                          ("separate", "gentle_weak", 1 / 32), ("signed", "gentle_strong", 64.0)):
         R = [r for r in rows if (r["design"], r["rule"], r["gamma"]) == (fam, rule, g)]; assert len(R) == 8
-        points(ax, np.array(R[0]["shots"], float), np.array([r["memory"] for r in R]), C[fam], MARK[fam], scaled=rule != "fixed", ms=4.2 if fam == "signed" else 4.8)
+        points(ax, np.array(R[0]["shots"], float), np.array([r["memory"] for r in R]), C[fam], MARK[fam], scaled=rule != "fixed", ms=3.4 if fam == "signed" else 3.9)
     ax.set_xscale("log"); ax.set_xlim(6e2, 5.6e8); ax.set_xlabel("Shots per setting")
-    ax.set_xticks([10.0 ** k for k in range(3, 9)], [ten(k) for k in range(3, 9)]); ax.xaxis.set_minor_locator(ticker.NullLocator())
-    ax.legend([key(C[f], m=MARK[f]) for f in ("separate", "signed", "shared")], [r"independent, $\gamma=1/32$", r"opposite, $\gamma=64$", r"equal, $\gamma=64$"], loc="upper left")
+    ax.set_xticks([1e4, 1e6, 1e8], [ten(k) for k in (4, 6, 8)]); ax.set_xticks([1e3, 1e5, 1e7], minor=True); ax.xaxis.set_minor_formatter(ticker.NullFormatter())
+    for x, y, s, f in ((4.4e8, 36.6, "independent", "separate"), (4.4e8, 19.0, "opposite", "signed"), (4.4e8, 3.0, "equal", "shared")): note(ax, x, y, s, ha="right", c=DEEP[f], fs=8)
 
 
 def fig3():
-    """The three results in one row on one capacity axis."""
-    a, l, b, gap = 2.06, 0.43, 0.56, 0.20; fig = plt.figure(figsize=(PAGE, b + a + 0.05))
+    """The three results in one row on one capacity axis, in the look of Fig. 4."""
+    a, l, b, gap = 1.44, 0.43, 0.40, 0.16; W, h = l + 3 * a + 2 * gap + 0.05, b + a + 0.05; fig = plt.figure(figsize=(W, h))
     for k, (draw, t) in enumerate(((storing, "storing"), (writing, "writing"), (reading, "reading"))):
-        x = l + k * (a + gap); ax = panel(fig, x, b, a); draw(ax); units(ax); below(fig, x + a / 2, 0.05, "abc"[k], t)
-        ax.tick_params(labelleft=k == 0); ax.xaxis.set_label_coords(0.5, -0.155); ax.xaxis.label.set_va("baseline")
+        ax = panel(fig, l + k * (a + gap), b, a); draw(ax); units(ax); tag(ax, f"({'abc'[k]}) {t}", top=True)
+        ax.tick_params(labelleft=k == 0); ax.xaxis.set_label_coords(0.5, -0.245); ax.xaxis.label.set_va("baseline")
         if k == 0: ax.set_ylabel(UNITS)
     save(fig, "fig3_capacity")
 
@@ -243,8 +245,7 @@ def fig4():
             ax.set_yticks([-6, -4, -2, 0], [frac[k] for k in (-6, -4, -2, 0)])
             t = [k for k in frac if g[0] <= k <= g[-1]]; ax.set_xticks(t, [frac[k] for k in t])
             ax.tick_params(labelleft=j == 0, labelbottom=i == 2)
-            ax.text(0.95 - 0.90 * j, 0.06, f"({'abcdef'[2 * i + j]}) {name}", transform=ax.transAxes, ha="left" if j else "right", va="bottom", fontsize=8, zorder=8,
-                    bbox=dict(boxstyle="round,pad=0.22,rounding_size=0.15", fc="white", ec="#d9d9d9", lw=0.8, alpha=0.95))
+            tag(ax, f"({'abcdef'[2 * i + j]}) {name}", right=j == 0)
             if i == 0: ax.set_title(N[fam], pad=4)
             if i == 2: ax.set_xlabel(LOSS, va="baseline"); ax.xaxis.set_label_coords(0.5, -0.30)
     fig.text(0.005, (b + 1.5 * a + gy) / h, r"Input amplitude $\eta$", rotation=90, ha="left", va="center", fontsize=9)

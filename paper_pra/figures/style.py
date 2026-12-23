@@ -17,8 +17,8 @@ PAGE, COL = 510 / 72.27, 246 / 72.27                      # text width and colum
 # One rule for all figures. The three main decay channels keep their colours, orange is the input and the bright modes.
 # Solid lines with filled symbols are the fixed amplitude, dashed lines with open symbols the scaled one.
 INK, INK2, INK3, FRAME = "#1a1a1a", "#3f3f3f", "#6b6b6b", "#333333"
-C = {"separate": "#c8553d", "shared": "#16325c", "signed": "#7b5ea7"}      # every other channel is grey
-GREY = "#9a9a9a"
+C = {"separate": "#c8553d", "shared": "#3a1535", "signed": "#f0953f"}      # every other channel is grey
+GREY = "#b3adab"
 MARK = {"separate": "s", "shared": "o", "signed": "D"}                         # one symbol per main channel
 N = {"separate": "independent decay", "exchange": "exchange", "gainloss": "gain and loss", "dephasing": "dephasing",
      "pair": "pairwise decay", "signed": "opposite phases", "groups": "two groups", "shared": "equal phases"}
@@ -83,13 +83,10 @@ def logticks(ax, which="x", every=1, plain=False):
         a.set_major_formatter(ticker.FuncFormatter(lambda v, _: f"{v:g}"))
 
 
-def grid(ax):
-    ax.grid(True, which="major", color="#e2e2e2", lw=0.6, ls=(0, (4, 2))); ax.grid(True, which="minor", color="#f1f1f1", lw=0.5, ls=(0, (4, 2)))
-
-
-def key(c, ls="-", m=None, open=False, lw=2.0):
-    """Legend entry that looks like the curve it stands for."""
-    return Line2D([], [], color=c, ls=ls, lw=lw, marker=m, ms=4.6, mfc="white" if open else c, mec=c, mew=1.3)
+def tag(ax, s, right=False, top=False):
+    """Name of a panel in a small white box in one of its corners."""
+    ax.text(0.95 if right else 0.05, 0.94 if top else 0.06, s, transform=ax.transAxes, ha="right" if right else "left", va="top" if top else "bottom", fontsize=8,
+            zorder=8, bbox=dict(boxstyle="round,pad=0.22,rounding_size=0.15", fc="white", ec="#d9d9d9", lw=0.8, alpha=0.95))
 
 
 def cbar(fig, im, rect, label, ticks=None, labels=None, horizontal=True):
