@@ -30,11 +30,11 @@ def ten(k):
     return rf"$10^{{{k}}}$"
 
 
-def points(ax, x, Y, c, m=None, scaled=False, lw=1.8, ms=3.8, z=3, bars=True, **k):
+def points(ax, x, Y, c, m=None, scaled=False, lw=2.1, ms=4.8, z=3, bars=True, **k):
     """Means over the reservoirs (rows of Y) at the stored values, with bars from the 16th to the 84th percentile."""
     y = Y.mean(0); lo, hi = np.percentile(Y, [16, 84], 0)
-    if bars: ax.errorbar(x, y, yerr=[np.maximum(y - lo, 0), np.maximum(hi - y, 0)], fmt="none", ecolor=c, elinewidth=1.2, capsize=1.9, capthick=1.2, zorder=z)
-    ax.plot(x, y, color=c, ls=DASH if scaled else "-", lw=lw, marker=m, ms=ms, mfc="white" if scaled else c, mec=c, mew=1.1 if scaled else 0.5, zorder=z + 0.1, **k)
+    if bars: ax.errorbar(x, y, yerr=[np.maximum(y - lo, 0), np.maximum(hi - y, 0)], fmt="none", ecolor=c, elinewidth=1.4, capsize=2.6, capthick=1.4, zorder=z)
+    ax.plot(x, y, color=c, ls=DASH if scaled else "-", lw=lw, marker=m, ms=ms, mfc="white" if scaled else c, mec=c, mew=1.3 if scaled else 0.6, zorder=z + 0.1, **k)
 
 
 # --------------------------------------------------------------------------------------------------------- Fig. 2: modes
@@ -164,18 +164,21 @@ def storing(ax):
     """Capacity of all eight channels at the fixed amplitude."""
     D = capacities()
     for fam in ("dephasing", "gainloss", "exchange", "pair", "groups"):
-        g, Y = D[fam]; points(ax, g, Y, GREY, "v", lw=1.3, ms=2.8, z=2, bars=False)
+        g, Y = D[fam]; points(ax, g, Y, GREY, "v", lw=1.6, ms=3.6, z=2, bars=False)
     for fam in ("separate", "signed", "shared"):
-        g, Y = D[fam]; points(ax, g, Y, C[fam], MARK[fam], ms=3.3 if fam == "signed" else 3.8, z=4)
+        g, Y = D[fam]; points(ax, g, Y, C[fam], MARK[fam], ms=4.2 if fam == "signed" else 4.8, z=4)
     ax.set_xscale("log"); ax.set_xlim(0.075, 350); logticks(ax, "x", plain=True); ax.set_xlabel(LOSS)
+    ax.legend([key(C[f], m=MARK[f]) for f in ("shared", "signed", "separate")] + [key(GREY, m="v", lw=1.6)], ["equal phases", "opposite phases", "independent decay", "other channels"], loc="upper left")
+    for x, y, s, k in ((300, 26.6, "two groups", "right"), (300, 5.8, "pairwise", "right"), (0.1, 2.1, "dephasing", "left")): note(ax, x, y, s, ha=k, c=INK3, fs=8.2)
 
 
 def writing(ax):
     """Exact capacity against the memory lifetime."""
     for fam in ("separate", "signed"):
         for fixed in (True, False):
-            t, Y = orders(fam, fixed); points(ax, t, Y, C[fam], MARK[fam], scaled=not fixed, ms=3.3 if fam == "signed" else 3.8)
+            t, Y = orders(fam, fixed); points(ax, t, Y, C[fam], MARK[fam], scaled=not fixed, ms=4.2 if fam == "signed" else 4.8)
     ax.set_xscale("log"); ax.set_xlim(0.75, 7e3); logticks(ax, "x", plain=True); ax.set_xlabel("Memory lifetime (steps)")
+    ax.legend([key(INK2, DASH, "o", True), key(INK2, m="o")], ["scaled amplitude", "fixed amplitude"], loc="center right", bbox_to_anchor=(1, 0.58), handlelength=2.6)
 
 
 def reading(ax):
@@ -184,22 +187,19 @@ def reading(ax):
     for fam, rule, g in (("separate", "fixed", 1 / 32), ("signed", "fixed", 64.0), ("shared", "fixed", 64.0),
                          ("separate", "gentle_weak", 1 / 32), ("signed", "gentle_strong", 64.0)):
         R = [r for r in rows if (r["design"], r["rule"], r["gamma"]) == (fam, rule, g)]; assert len(R) == 8
-        points(ax, np.array(R[0]["shots"], float), np.array([r["memory"] for r in R]), C[fam], MARK[fam], scaled=rule != "fixed", ms=3.3 if fam == "signed" else 3.8)
+        points(ax, np.array(R[0]["shots"], float), np.array([r["memory"] for r in R]), C[fam], MARK[fam], scaled=rule != "fixed", ms=4.2 if fam == "signed" else 4.8)
     ax.set_xscale("log"); ax.set_xlim(6e2, 5.6e8); ax.set_xlabel("Shots per setting")
-    ax.set_xticks([1e4, 1e6, 1e8], [ten(k) for k in (4, 6, 8)]); ax.set_xticks([1e3, 1e5, 1e7], minor=True); ax.xaxis.set_minor_formatter(ticker.NullFormatter())
+    ax.set_xticks([10.0 ** k for k in range(3, 9)], [ten(k) for k in range(3, 9)]); ax.xaxis.set_minor_locator(ticker.NullLocator())
+    ax.legend([key(C[f], m=MARK[f]) for f in ("separate", "signed", "shared")], [r"independent, $\gamma=1/32$", r"opposite, $\gamma=64$", r"equal, $\gamma=64$"], loc="upper left")
 
 
 def fig3():
-    """The three results on one capacity axis, one column wide, with the common legend in the fourth field."""
-    a, l, b, gap, up = 1.42, 0.41, 0.59, 0.11, 0.66; h = b + 2 * a + up + 0.05; fig = plt.figure(figsize=(COL, h))
+    """The three results in one row on one capacity axis."""
+    a, l, b, gap = 2.06, 0.43, 0.56, 0.20; fig = plt.figure(figsize=(PAGE, b + a + 0.05))
     for k, (draw, t) in enumerate(((storing, "storing"), (writing, "writing"), (reading, "reading"))):
-        x, y = l + (k % 2) * (a + gap), b + (1 - k // 2) * (a + up)
-        ax = panel(fig, x, y, a); draw(ax); units(ax); below(fig, x + a / 2, y - 0.53, "abc"[k], t)
-        ax.tick_params(labelleft=k != 1); ax.xaxis.set_label_coords(0.5, -0.217); ax.xaxis.label.set_va("baseline")
-        if k != 1: ax.set_ylabel(UNITS)
-    rows = [key(C[f], m=MARK[f]) for f in ("shared", "signed", "separate")] + [key(GREY, m="v", lw=1.3), key(INK2, m="o"), key(INK2, DASH, "o", True)]
-    names = ["equal phases", "opposite phases", "independent decay", "other channels", "fixed amplitude", "scaled amplitude"]
-    fig.legend(rows, names, loc="center", bbox_to_anchor=((l + 1.5 * a + gap) / COL, (b + a / 2) / h), labelspacing=0.5, handlelength=2.6)
+        x = l + k * (a + gap); ax = panel(fig, x, b, a); draw(ax); units(ax); below(fig, x + a / 2, 0.05, "abc"[k], t)
+        ax.tick_params(labelleft=k == 0); ax.xaxis.set_label_coords(0.5, -0.155); ax.xaxis.label.set_va("baseline")
+        if k == 0: ax.set_ylabel(UNITS)
     save(fig, "fig3_capacity")
 
 
