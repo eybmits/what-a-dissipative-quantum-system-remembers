@@ -106,7 +106,7 @@ def disks(fig, h, x0, d, dx, y0, ysub):
             b.text(q, 0.42, t, ha=a, va="center", fontsize=8.2, color=INK, transform=b.transAxes)
 
 
-def split(ax, fs=8.4, w=0.03, labels=((135, 14.5), (180, 0.071), (13, 0.0045))):
+def split(ax, fs=8.4, w=0.03, labels=((135, 14.5), (140, 0.091), (13, 0.0045))):
     """Modes per decade of relaxation time of all 1023 modes at 81 loss rates, kernel of w decades, darker for more modes."""
     g, L = flow(); lo, hi, m = -4, 4, 1600; x = np.geomspace(g[0], g[-1], 700); dy = (hi - lo) / m
     F = Akima1DInterpolator(np.log(g), np.log10(L), axis=0)(np.log(x))
