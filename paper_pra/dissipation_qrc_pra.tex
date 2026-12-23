@@ -223,13 +223,12 @@ phases the slow modes first move inward as well, but at strong loss they return 
 \begin{figure*}[t]
 \centering
 \includegraphics{figures/fig3_capacity.pdf}
-\caption{\textbf{Storing, writing and reading a memory.} Linear memory capacity, means over eight reservoirs, for independent decay (red squares),
-equal phases (dark circles) and opposite phases (orange diamonds). Error bars of the colored curves span the 16th to 84th percentile. Filled symbols stand for the fixed amplitude and
-open symbols for the scaled one of Sec.~\ref{sec:mixing}.
-(a)~First 300 delays. The gray curves are, from top to bottom at $\gamma=64$, two groups, pairwise decay, exchange together with gain and loss, and dephasing at zero.
-Equal phases and two groups end at $\gamma=64$, because beyond it their recall reaches past 300 delays (Appendix~\ref{app:storing}).
-(b)~Exact calculation over all delays. The lifetime grows toward weak loss for independent decay and toward strong loss for opposite phases.
-(c)~First 300 delays, from a finite number of shots per measurement setting, with $\gamma=1/32$ for independent decay and $\gamma=64$ for collective decay.}
+\caption{\textbf{Storing, writing and reading a memory.} Means over eight reservoirs, with error bars of the colored curves from the 16th to the 84th percentile.
+(a)~Linear memory capacity over the first 300 delays. The gray curves are, from top to bottom at $\gamma=64$, two groups, pairwise decay, exchange together with gain and loss,
+and dephasing at zero. Equal phases and two groups end at $\gamma=64$, because beyond it their recall reaches past 300 delays (Appendix~\ref{app:storing}).
+(b)~Mean number of inputs that a stored signal combines, at the fixed amplitude, with one symbol for each reservoir and loss rate. For long memories it follows Theorem~\ref{thm:law}. The two longest lifetimes were computed for two reservoirs.
+(c)~Exact capacity over all delays. The lifetime grows toward weak loss for independent decay and toward strong loss for opposite phases.
+(d)~Capacity over the first 300 delays from a finite number of shots per measurement setting, with $\gamma=1/32$ for independent decay and $\gamma=64$ for collective decay.}
 \label{fig:results}
 \end{figure*}
 
@@ -284,10 +283,10 @@ Let one step of a reservoir be a rotation set by the input and a small leak, und
 
 Nothing in the proof is quantum, and classical state-affine reservoirs~\cite{GrigoryevaOrtegaSAS2018} obey the law under the same conditions.
 Our five-spin reservoirs follow it closely, with independent decay as well as with opposite phases, once
-their memory is long (Appendix~\ref{app:writing}).
+their memory is long [Fig.~\ref{fig:results}(b)].
 
 The law explains why a longer memory is not always a better one. With these two channels at the fixed amplitude, the linear memory
-capacity first rises with the lifetime and then falls to a few units [Fig.~\ref{fig:results}(b)]. The past inputs are still in the state, but as products of many inputs. The
+capacity first rises with the lifetime and then falls to a few units [Fig.~\ref{fig:results}(c)]. The past inputs are still in the state, but as products of many inputs. The
 product $s\,\tmem$ thus sets the trade-off between memory and nonlinearity~\cite{Dambre2012,Inubushi2017,Cindrak2026}. Single inputs stay
 readable only if the mixing weakens as the lifetime grows. Two choices achieve this, the phases of the decay channel and the amplitude of the
 input.
@@ -316,7 +315,7 @@ the amplitude and the leak rate only through $\nu$.
 
 For our spins the leak rate is $\epsilon=\gamma$ with weak independent decay and $\epsilon=1/\gamma$ with dark states at strong loss. We choose
 $\nu=1$, so the amplitude is $\sqrt\gamma$ or $1/\sqrt\gamma$. As the lifetime grows, the capacity then no longer falls but settles at 40 of the 45 units, with
-independent decay as well as with opposite phases [Fig.~\ref{fig:results}(b)]. At the fixed amplitude neither of the two exceeds 16 units. With the scaled amplitude, simulated runs with a readout trained on
+independent decay as well as with opposite phases [Fig.~\ref{fig:results}(c)]. At the fixed amplitude neither of the two exceeds 16 units. With the scaled amplitude, simulated runs with a readout trained on
 finite data still reach 35 units (Appendix~\ref{app:writing}). The theorem also predicts the share of single inputs at any $\nu$ without a fitted
 parameter, in close agreement with the exact five-spin calculation (Appendix~\ref{app:writing}). Appendix~\ref{app:examples} works out two smaller
 examples, one qubit and three spins.
@@ -343,7 +342,7 @@ right edge for opposite phases.}
 In an experiment each feature is estimated from repeated preparations and measurements, called shots. The statistical error has to stay below
 the variation of the feature with the inputs, so a fainter signal needs more shots.
 
-Storing is therefore not reading [Fig.~\ref{fig:results}(c)]. The scaled amplitude pays off only with enough shots, beyond $10^4$ to $10^5$.
+Storing is therefore not reading [Fig.~\ref{fig:results}(d)]. The scaled amplitude pays off only with enough shots, beyond $10^4$ to $10^5$ (Appendix~\ref{app:reading}).
 With the better of the two amplitudes, independent decay at weak
 loss recovers more than both collective channels at strong loss, at every number of shots. The equal-phase channel is the extreme case. Its exact capacity exceeds 30 units [Fig.~\ref{fig:results}(a)], yet
 $10^6$ shots recover only about two of them.
@@ -478,7 +477,7 @@ states.
 \label{sec:methods-sampling}
 Three measurement settings give all 45 features, with all spins read along $X$, $Y$ or $Z$. For each setting and step we draw $n$ shots from the exact distribution. The readout is fitted as above, with a ridge penalty chosen on the validation inputs.
 
-In Fig.~\ref{fig:results}(c) and in the comparison at one budget the distributions come from the rewinding protocol~\cite{Mujal2023}. For each output
+In Fig.~\ref{fig:results}(d) and in the comparison at one budget the distributions come from the rewinding protocol~\cite{Mujal2023}. For each output
 step the reservoir is restarted in $|00000\rangle$ and the last $\tau_{90}$ inputs are repeated, where the first $\tau_{90}$ delays hold 90\%
 of the exact linear memory capacity. One output step then costs $3n\tau_{90}$ reservoir steps, so a budget of $10^9$ steps sets the number of shots.
 Figure~\ref{fig:landscape} and the comparison at one relaxation time in Appendix~\ref{app:reading} use the state after the full input history instead.
@@ -786,7 +785,7 @@ mode-matched.
 To find the distribution of $D$ we solve Eq.~\eqref{eq:recursion} for all 1023 coordinates of the state, with six-point Gauss--Legendre quadrature
 over the input. The exact recall follows from the covariances of the features with the past inputs. At the fixed amplitude the mixing fraction
 lies between 0.02 and 0.05 wherever the lifetime exceeds ten steps. Averaged over eight reservoirs, the mean order follows $s\,\tmem$ to within two inputs, up to 22
-inputs at the longest lifetime in Fig.~\ref{fig:results}(b). Single reservoirs deviate by up to five inputs there. At lifetimes of about
+inputs at the longest lifetime in Fig.~\ref{fig:results}(c). Single reservoirs deviate by up to five inputs there. At lifetimes of about
 7000 to 13\,000 steps, computed for two reservoirs, the mean order reaches 290 to 410 inputs and agrees with the law to within 4\% for both channels. For opposite
 phases the theorem takes the traces in Eq.~\eqref{eq:lifetime} over the dark states, while we take them over the whole state. This shortens the
 lifetime by 6\% at $\gamma=64$ and by less than 1\% from $\gamma=1024$ on.
@@ -819,8 +818,8 @@ the seven and 0.29 for pairwise decay. Over all of them together it is 0.96. The
 In this comparison the equal-phase channel has an exact capacity of 35 units, of which $10^6$ shots recover 0.3 units, hardly more than the noise
 floor of 0.2. The same number of shots recovers 60\% of the exact capacity with opposite phases and 73\% with independent decay.
 
-In Fig.~\ref{fig:results}(c) the scaled amplitude is $\eta=1/8$ for opposite phases and $\eta\approx0.18$ for independent decay. At the fixed amplitude $10^4$ shots recover
-8 units with opposite phases at $\gamma=64$ and 11 units with independent decay at $\gamma=1/32$. Independent decay at $\gamma=64$ stays at the noise floor for
+In Fig.~\ref{fig:results}(d) the scaled amplitude is $\eta=1/8$ for opposite phases and $\eta\approx0.18$ for independent decay. At the fixed amplitude, which the figure shows only for equal phases, $10^3$ and $10^4$ shots recover
+5 and 8 units with opposite phases at $\gamma=64$, and 8 and 11 units with independent decay at $\gamma=1/32$. More shots add at most 3 units. The scaled amplitude overtakes the fixed one between $10^4$ and $3\times10^4$ shots with independent decay and between $10^5$ and $3\times10^5$ with opposite phases. Independent decay at $\gamma=64$ stays at the noise floor for
 every number of shots.
 
 With a budget of $10^9$ reservoir steps per output step and the scaled amplitude, $33.7\pm1.1$ units are recovered with independent decay

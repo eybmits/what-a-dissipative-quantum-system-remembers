@@ -26,9 +26,6 @@ def units(ax):
     ax.set_ylim(-1.8, 50); ax.set_yticks([0, 10, 20, 30, 40]); ax.tick_params(which="both", direction="out")
 
 
-DEEP = {"separate": C["separate"], "shared": C["shared"], "signed": "#c96f1a"}      # text needs a darker orange than lines
-
-
 def ten(k):
     return rf"$10^{{{k}}}$"
 
@@ -163,46 +160,70 @@ def orders(fam, fixed):
     k = np.argsort(t); return t[k], M[:, k]
 
 
+def line(ax, x, Y, fam, scaled=False, z=3):
+    """One curve of Fig. 3 in the colour and with the symbol of its channel."""
+    points(ax, x, Y, C[fam], MARK[fam], scaled=scaled, lw=1.5, ms=3.0 if fam == "signed" else 3.4, z=z)
+
+
 def storing(ax):
     """Capacity of all eight channels at the fixed amplitude."""
     D = capacities()
     for fam in ("dephasing", "gainloss", "exchange", "pair", "groups"):
-        g, Y = D[fam]; points(ax, g, Y, GREY, "v", lw=1.4, ms=2.9, z=2, bars=False)
-    for fam in ("separate", "signed", "shared"):
-        g, Y = D[fam]; points(ax, g, Y, C[fam], MARK[fam], ms=3.4 if fam == "signed" else 3.9, z=4)
+        g, Y = D[fam]; ax.plot(g, Y.mean(0), color=GREY, lw=1.1, zorder=2)
+    for fam in ("separate", "signed", "shared"): line(ax, *D[fam], fam, z=4)
     ax.set_xscale("log"); ax.set_xlim(0.075, 350); logticks(ax, "x", plain=True); ax.set_xlabel(LOSS)
-    for x, y, s, f, k in ((5, 30.5, "equal", "shared", "right"), (330, 18.6, "opposite", "signed", "right"), (0.085, 3.4, "independent", "separate", "left")): note(ax, x, y, s, ha=k, c=DEEP[f], fs=8)
+
+
+def mixing(ax):
+    """Mean number of combined inputs against the prediction of Theorem 1, one symbol per reservoir and loss rate, fixed amplitude."""
+    x = np.array([0.3, 3e3]); ax.plot(x, x, color=INK2, lw=1.2, zorder=2)
+    for fam in ("separate", "signed"):
+        R = [r for r in J("lifetime/lifetime.jsonl") + J("lifetime/far.jsonl") if r["design"] == fam and r["eta"] == 1.0 and "t_mem" in r]
+        ax.plot([r["s"] * r["t_mem"] for r in R], [r["mean_order"] for r in R], ls="none", marker=MARK[fam], ms=3.0 if fam == "signed" else 3.2, mfc=C[fam], mec="white", mew=0.3, zorder=3)
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(4e-4, 1500); ax.set_ylim(0.65, 1000); logticks(ax, "x", 2, plain=True); logticks(ax, "y", plain=True)
+    ax.set_xlabel(r"Predicted number $s\,t_{\mathrm{mem}}$"); ax.set_ylabel(r"Combined inputs $\bar D$", labelpad=0)
+    note(ax, 45, 150, "Theorem 1", ha="right", c=INK, fs=8)
 
 
 def writing(ax):
     """Exact capacity against the memory lifetime."""
     for fam in ("separate", "signed"):
-        for fixed in (True, False):
-            t, Y = orders(fam, fixed); points(ax, t, Y, C[fam], MARK[fam], scaled=not fixed, ms=3.4 if fam == "signed" else 3.9)
-    ax.set_xscale("log"); ax.set_xlim(0.75, 7e3); logticks(ax, "x", plain=True); ax.set_xlabel("Memory lifetime (steps)")
-    note(ax, 5.6e3, 29.0, "scaled amplitude", ha="right", c=INK, fs=8); note(ax, 5.6e3, 18.8, "fixed amplitude", ha="right", c=INK, fs=8)
+        for fixed in (True, False): line(ax, *orders(fam, fixed), fam, scaled=not fixed)
+    ax.set_xscale("log"); ax.set_xlim(0.75, 7e3); logticks(ax, "x", plain=True); ax.set_xlabel(r"Lifetime $t_{\mathrm{mem}}$ (steps)")
 
 
 def reading(ax):
     """Recovered capacity against the number of shots."""
     rows = J("clock/replay_shots.jsonl")
-    for fam, rule, g in (("separate", "fixed", 1 / 32), ("signed", "fixed", 64.0), ("shared", "fixed", 64.0),
-                         ("separate", "gentle_weak", 1 / 32), ("signed", "gentle_strong", 64.0)):
+    for fam, rule, g in (("shared", "fixed", 64.0), ("separate", "gentle_weak", 1 / 32), ("signed", "gentle_strong", 64.0)):
         R = [r for r in rows if (r["design"], r["rule"], r["gamma"]) == (fam, rule, g)]; assert len(R) == 8
-        points(ax, np.array(R[0]["shots"], float), np.array([r["memory"] for r in R]), C[fam], MARK[fam], scaled=rule != "fixed", ms=3.4 if fam == "signed" else 3.9)
+        line(ax, np.array(R[0]["shots"], float), np.array([r["memory"] for r in R]), fam, scaled=rule != "fixed")
     ax.set_xscale("log"); ax.set_xlim(6e2, 5.6e8); ax.set_xlabel("Shots per setting")
     ax.set_xticks([1e4, 1e6, 1e8], [ten(k) for k in (4, 6, 8)]); ax.set_xticks([1e3, 1e5, 1e7], minor=True); ax.xaxis.set_minor_formatter(ticker.NullFormatter())
-    for x, y, s, f in ((4.4e8, 36.6, "independent", "separate"), (4.4e8, 19.0, "opposite", "signed"), (4.4e8, 3.0, "equal", "shared")): note(ax, x, y, s, ha="right", c=DEEP[f], fs=8)
+
+
+def grid(ax):
+    ax.grid(True, which="major", color="#dedede", lw=0.5, ls=(0, (4, 2)))
+
+
+def legend(fig, y):
+    """One legend for the whole row."""
+    h = lambda c, m=None, scaled=False, lw=1.5: Line2D([], [], color=c, ls=DASH if scaled else "-", lw=lw, marker=m, ms=3.0 if m == "D" else 3.4, mfc="white" if scaled else c, mec=c, mew=1.1 if scaled else 0.5)
+    fig.legend([h(C["separate"], "s"), h(C["shared"], "o"), h(C["signed"], "D"), h(GREY, lw=1.1), h(INK2, "o"), h(INK2, "o", True)],
+               ["independent decay", "equal phases", "opposite phases", "other channels", "fixed amplitude", "scaled amplitude"],
+               ncol=6, loc="center", bbox_to_anchor=(0.5, y), fontsize=7.7, columnspacing=0.95, handlelength=1.75, handletextpad=0.35, borderpad=0.42, borderaxespad=0)
 
 
 def fig3():
-    """The three results in one row on one capacity axis, in the look of Fig. 4."""
-    a, l, b, gap = 1.44, 0.43, 0.40, 0.16; W, h = l + 3 * a + 2 * gap + 0.05, b + a + 0.05; fig = plt.figure(figsize=(W, h))
-    for k, (draw, t) in enumerate(((storing, "storing"), (writing, "writing"), (reading, "reading"))):
-        ax = panel(fig, l + k * (a + gap), b, a); draw(ax); units(ax); tag(ax, f"({'abc'[k]}) {t}", top=True)
-        ax.tick_params(labelleft=k == 0); ax.xaxis.set_label_coords(0.5, -0.245); ax.xaxis.label.set_va("baseline")
-        if k == 0: ax.set_ylabel(UNITS)
-    save(fig, "fig3_capacity")
+    """Storing, the test of Theorem 1, writing and reading in one row, with one legend on top."""
+    l, gaps, b, top = 0.41, (0.52, 0.43, 0.11), 0.56, 0.36; a = (PAGE - l - sum(gaps) - 0.04) / 4; h = b + a + top; fig = plt.figure(figsize=(PAGE, h)); x = l
+    for k, draw in enumerate((storing, mixing, writing, reading)):
+        ax = panel(fig, x, b, a); draw(ax); grid(ax); below(fig, x + a / 2, 0.05, "abcd"[k], ("storing", "mixing", "writing", "reading")[k])
+        ax.xaxis.set_label_coords(0.5, -0.30 / a); ax.xaxis.label.set_va("baseline")
+        if k != 1: ax.set_ylim(-1.5, 45); ax.set_yticks([0, 10, 20, 30, 40])
+        if k in (0, 2): ax.set_ylabel(UNITS, labelpad=1)
+        ax.tick_params(labelleft=k < 3); x += a + (gaps + (0,))[k]
+    legend(fig, 1 - 0.14 / h); save(fig, "fig3_capacity")
 
 
 # ----------------------------------------------------------------------------------------------------- Fig. 4: landscape
