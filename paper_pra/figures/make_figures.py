@@ -128,9 +128,9 @@ def split(ax, fs=8.4, w=0.03, labels=((135, 14.5), (140, 0.091), (13, 0.0045))):
     ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(0.1, 1000); ax.set_ylim(1e-4, 1e4); logticks(ax, "x", plain=True); powers(ax)
     ax.set_xlabel(LOSS); ax.set_ylabel("Relaxation time (steps)", labelpad=1)
     ax.figure.canvas.draw()
-    along(ax, *labels[0], r"\textbf{99 dark modes}", 1, "#16325c", fs, path_effects=halo())
+    along(ax, *labels[0], r"\textbf{99 dark modes}", 1, C["shared"], fs, path_effects=halo())
     along(ax, *labels[1], "independent decay", -1, "#a8321c", 8, path_effects=halo())
-    along(ax, *labels[2], r"\textbf{924 bright modes}", -1, "#b4590a", fs, path_effects=halo())
+    along(ax, *labels[2], r"\textbf{924 bright modes}", -1, "#6b625f", fs, path_effects=halo())
 
 
 def fig2():

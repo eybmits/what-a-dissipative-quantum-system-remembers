@@ -27,10 +27,10 @@ LOSS, UNITS, STEPS = r"Loss rate $\gamma$", "Capacity (units)", "(steps)"
 DASH = (0, (3.0, 1.3))
 ramp = lambda name, stops: mc.LinearSegmentedColormap.from_list(name, stops)
 RAMP = {"separate": ramp("terra", ["#f7d9cf", "#e79a84", "#c8553d", "#8d2f1d", "#4f150b"]),
-        "shared": ramp("navy", ["#cfdcec", "#86a6cd", "#3f6ba6", "#16325c", "#081731"])}
+        "shared": ramp("plum", ["#e9dbe6", "#bf9bb8", "#855080", "#3a1535", "#1a0718"])}
 MEMORY = ramp("memory", ["#ffffff", "#fbe7c6", "#f4a259", "#c8553d", "#6b2242", "#21102b"])
-BRIGHT = ramp("bright", ["#ffffff", "#fde9b8", "#f8c04e", "#ee9420", "#c9660c"])
-DARK = ramp("dark", ["#ffffff", "#b9d0ea", "#4f86c6", "#1f4a8a", "#0d2147"])
+BRIGHT = ramp("bright", ["#ffffff", "#ebe7e4", "#cdc6c2", "#a79f9b", "#7f7673"])
+DARK = ramp("dark", ["#ffffff", "#dcc6d8", "#9a6592", "#5b2a55", "#2a0d27"])
 
 mpl.rcParams.update({
     "text.usetex": True, "text.latex.preamble": r"\usepackage{amsmath}", "font.family": "serif",
