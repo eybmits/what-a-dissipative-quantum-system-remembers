@@ -1,5 +1,6 @@
-"""Style of the data figures and access to results/: Helvetica set by LaTeX, REVTeX widths, one colour per channel."""
+"""Style of the data figures and access to results/: Helvetica set by LaTeX, REVTeX widths, one format for every panel."""
 import json, os, shutil
+from collections import defaultdict
 from pathlib import Path
 import matplotlib as mpl
 mpl.use("Agg")
@@ -14,18 +15,21 @@ HERE = Path(__file__).resolve().parent
 RES = HERE.parents[1] / "results"
 PAGE, COL = 510 / 72.27, 246 / 72.27                      # text width and column width of REVTeX, in inches
 
-INK, INK2, INK3, RULE, SOFT = "#1a1a1a", "#3f3f3f", "#757575", "#d9d9d9", "#f3f3f5"
-C = {"separate": "#c8553d", "exchange": "#c9852a", "gainloss": "#8f2d56", "dephasing": "#6b7385",
-     "pair": "#2a9d8f", "signed": "#7b5ea7", "groups": "#4f86c6", "shared": "#16325c"}
-N = {"separate": "independent", "exchange": "exchange", "gainloss": "gain and loss", "dephasing": "dephasing",
-     "pair": "pairwise", "signed": "opposite phases", "groups": "two groups", "shared": "equal phases"}
+# One rule for all figures. Colour names the decay channel, indigo is the memory, and grey is everything else.
+# Solid lines are the fixed amplitude, dashed lines the scaled one.
+INK, INK2, INK3, RULE = "#1a1a1a", "#3f3f3f", "#6f7280", "#d3d4da"
+RASPBERRY, TEAL, AMBER, INDIGO, SLATE = "#b3205f", "#0a9a83", "#c27a00", "#3a45a0", "#5d6272"
+C = defaultdict(lambda: SLATE, separate=RASPBERRY, shared=TEAL, signed=AMBER)
+N = {"separate": "independent decay", "exchange": "exchange", "gainloss": "gain and loss", "dephasing": "dephasing",
+     "pair": "pairwise decay", "signed": "opposite phases", "groups": "two groups", "shared": "equal phases"}
 ORDER = ("separate", "shared", "signed", "dephasing", "groups", "pair", "exchange", "gainloss")
+LOSS, UNITS, STEPS = r"Loss rate $\gamma$", "Capacity (units)", "(steps)"
+DASH = (0, (3.4, 1.7))
 ramp = lambda name, stops: mc.LinearSegmentedColormap.from_list(name, stops)
-RAMP = {"separate": ramp("terra", ["#f7d9cf", "#e79a84", "#c8553d", "#8d2f1d", "#4f150b"]),
-        "shared": ramp("navy", ["#cfdcec", "#86a6cd", "#3f6ba6", "#16325c", "#081731"]),
-        "signed": ramp("purple", ["#e2d9ee", "#b3a0d0", "#7b5ea7", "#503778", "#2a1845"])}
-RECALL = ramp("recall", ["#ffffff", "#fbe7c6", "#f4a259", "#c8553d", "#6b2242", "#21102b"])
-GREYS = ramp("greys", ["#e4e4e8", "#b9bac3", "#85879a", "#4d4f63", "#23242f"])
+RAMP = {"separate": ramp("raspberry", ["#f6d5e2", "#e08db0", "#b3205f", "#7a103e", "#42051f"]),
+        "shared": ramp("teal", ["#c9ebe5", "#74c9bb", "#0a9a83", "#056355", "#02332c"])}
+MEMORY = ramp("memory", ["#ffffff", "#dfe2f4", "#a4acdf", "#5e69c2", "#3a45a0", "#1a1f57"])
+GREYS = ramp("greys", ["#ffffff", "#dcdde3", "#a9acb8", "#767a8a", "#4c5060"])
 
 mpl.rcParams.update({
     "text.usetex": True,
@@ -58,7 +62,7 @@ def halo(w=2.2, c="white"):
 
 
 def letter(ax, l, t="", x=0.0, y=1.0, dx=0, dy=6):
-    ax.annotate(rf"\textbf{{{l}}}" + (rf"\enspace {t}" if t else ""), xy=(x, y), xycoords="axes fraction", xytext=(dx, dy),
+    ax.annotate(rf"\textbf{{({l})}}" + (rf"\enspace {t}" if t else ""), xy=(x, y), xycoords="axes fraction", xytext=(dx, dy),
                 textcoords="offset points", ha="left", va="baseline", fontsize=8.2, color=INK, annotation_clip=False)
 
 
