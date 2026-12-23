@@ -4,7 +4,7 @@ Manuscript source, code and data for the paper by Markus Baumann, Itamar Fink, J
 Claudia Linnhoff-Popien and Jonas Stein, [arXiv:2608.14181](https://arxiv.org/abs/2608.14181) (version 2).
 
 The rate of dissipation is the usual control of a quantum reservoir computer. The paper shows that the form of the
-dissipation matters as much, because it decides how a memory is stored, written and read:
+dissipation decides whether a memory survives strong loss, and how it is stored, written and read:
 
 - **Storing.** With collective decay, the quantum Zeno effect holds the memory in dark states, and it lasts longer
   the stronger the loss.
@@ -13,7 +13,8 @@ dissipation matters as much, because it decides how a memory is stored, written 
   lasts.
 - **Reading.** The stationary state decides how much of a memory a finite number of measurements recovers.
 
-- [Read the paper](paper_v2/dissipation_qrc.pdf); its LaTeX source is in `paper_v2/`
+- Revised version: [paper](paper_pra/dissipation_qrc_pra.pdf), LaTeX source and figure script in `paper_pra/`
+- arXiv version 2: [paper](paper_v2/dissipation_qrc.pdf), LaTeX source in `paper_v2/`
 - Data behind every figure: `paper_v2/data/snapshot.json`; raw records: `paper_v2/data/raw_results.tar.gz`
 - Three-spin limits (Appendix D): derivation in `paper_v2/certificates/three_spin_limits.pdf`, interval
   certificates in `paper_v2/certificates/spin_certificates.zip`; its `README.txt` explains how to run them
@@ -39,6 +40,9 @@ tar -xzf paper_v2/data/raw_results.tar.gz     # creates results/
 python paper_v2/figures/export_snapshot.py
 ```
 
+The revised version uses the same raw records and seven more, in `paper_pra/data/new_results.tar.gz`. Unpack both at the repository
+root, then run `python paper_pra/figures/make_figures.py` for Figs. 2 to 6 and `latexmk -pdf dissipation_qrc_pra.tex` in `paper_pra/`.
+
 ## Code
 
 The raw records come from these scripts; each one documents its stages, and they run for minutes to hours.
@@ -56,6 +60,13 @@ The raw records come from these scripts; each one documents its stages, and they
 | `experiments/run_leak_size.py` | leak coefficient of the equal-phase channel at three to six spins |
 | `experiments/run_spin_orders.py` | three-spin order shares at a fixed and at a scaled amplitude; prefactor scan |
 | `experiments/theory/order_law/reconstruct.py` | exact check of the mixing law for reset reservoirs (Appendix B.3) |
+| `experiments/run_equal_phase_exact.py` | revised version: exact capacity of the equal-phase channel up to large loss |
+| `experiments/run_lifetime.py` | revised version: memory lifetime, mixing fraction, mean order and capacity (Fig. 4) |
+| `experiments/run_field_control.py` | revised version: constant and input part of the field reversed separately |
+| `experiments/run_residual_decay.py` | revised version: added independent decay with equal and opposite phases |
+| `experiments/run_weak_loss.py` | revised version: three channels at equally weak loss and a fixed budget |
+| `experiments/run_shot_noise.py` | revised version: best input amplitude at a finite number of shots and long lifetimes |
+| `experiments/check_input_rotations.py` | revised version: conditions (1) and (2) of the mixing law for the five spins |
 | `experiments/referee_checks/` | training-set, prefactor and principal-direction checks |
 
 The scripts share an independent Pauli-basis simulator and shot sampler
