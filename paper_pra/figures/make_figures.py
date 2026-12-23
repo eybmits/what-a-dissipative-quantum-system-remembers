@@ -100,9 +100,6 @@ def disks(fig, h, x0, d, dx, y0, ytitle):
             b.text(q, 0.42, t, ha=a, va="center", fontsize=7, color=INK3, transform=b.transAxes)
 
 
-RAMP_DARK = ramp("dark", ["#ffffff", "#b5e3db", "#4dbba9", "#0a8a75", "#034a3f"])
-
-
 def split(ax, fs=8.2, w=0.03, labels=((95, 10.5), (95, 0.115), (13, 0.0051))):
     """Modes per decade of relaxation time of all 1023 modes at 81 loss rates, kernel of w decades, darker for more modes."""
     g, L = flow(); lo, hi, m = -4, 4, 1600; x = np.geomspace(g[0], g[-1], 700); dy = (hi - lo) / m
@@ -114,17 +111,17 @@ def split(ax, fs=8.2, w=0.03, labels=((95, 10.5), (95, 0.115), (13, 0.0051))):
         return gaussian_filter1d(d, w / dy, axis=1, mode="constant") / dy
     a, b = density(F[:, :NDARK]), density(F[:, NDARK:]); s = opened(x)[:, None]
     norm = lambda top: mc.LogNorm(4, top, clip=True); paint = lambda cm, d, top: cm(norm(top)(np.maximum(d, 1e-9)))[..., :3]
-    one = paint(GREYS, a + b, 3000); dark = paint(RAMP_DARK, a, 250); two = dark * paint(GREYS, b, 3000)
+    one = paint(BRIGHT, a + b, 3000); dark = paint(DARK, a, 250); two = dark * paint(BRIGHT, b, 3000)
     img = (1 - s[..., None]) * one + s[..., None] * two; veil = (2.0 * s * (1 - s))[..., None] * (1 - dark.min(2, keepdims=True))
     img = img + (1 - img) * veil                             # the change of colour runs through a light tone
     ax.pcolormesh(x, 10 ** (lo + dy * (np.arange(m) + 0.5)), np.clip(img, 0, 1).transpose(1, 0, 2), shading="nearest", rasterized=True)
-    gi, S = longest("separate", SEED); ax.plot(gi, S[0], color=C["separate"], lw=1.5, zorder=5, path_effects=halo(2.6))
+    gi, S = longest("separate", SEED); ax.plot(gi, S[0], color="#a8321c", lw=1.5, zorder=5, path_effects=halo(2.6))
     ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(0.1, 1000); ax.set_ylim(1e-4, 1e4); logticks(ax, "x", plain=True); powers(ax); box(ax)
     ax.set_xlabel(LOSS); ax.set_ylabel("Relaxation time (steps)", labelpad=1)
     ax.figure.canvas.draw()
-    along(ax, *labels[0], r"\textbf{99 dark modes}", 1, tone(C["shared"], -0.35), fs, path_effects=halo())
-    along(ax, *labels[1], "independent decay", -1, C["separate"], 7.4, path_effects=halo())
-    along(ax, *labels[2], r"\textbf{924 bright modes}", -1, SLATE, fs, path_effects=halo())
+    along(ax, *labels[0], r"\textbf{99 dark modes}", 1, C["shared"], fs, path_effects=halo())
+    along(ax, *labels[1], "independent decay", -1, "#a8321c", 7.4, path_effects=halo())
+    along(ax, *labels[2], r"\textbf{924 bright modes}", -1, "#b4590a", fs, path_effects=halo())
 
 
 def fig2():
@@ -245,7 +242,7 @@ def best_amplitude(e, Z):
     return np.array(out)
 
 
-EDGE = [pe.Stroke(linewidth=2.3, foreground="#1a1f57", alpha=0.7), pe.Normal()]      # keeps a white line visible on white
+EDGE = [pe.Stroke(linewidth=2.3, foreground="#21102b", alpha=0.7), pe.Normal()]      # keeps a white line visible on white
 
 
 def fig6():
@@ -259,7 +256,7 @@ def fig6():
             ax.contour(gx, ex, Zf, levels=[10, 20, 30, 40], colors="white", linewidths=0.7)
             x = g[[0, -1]]; ax.plot(x, (0.5 if fam == "separate" else -0.5) * x, color="white", lw=1.3, ls=DASH,
                                     path_effects=EDGE)
-            if j: ax.plot(g, best_amplitude(e, Z), "o", ms=4, mfc="white", mec="#1a1f57", mew=0.8, zorder=6, clip_on=False)
+            if j: ax.plot(g, best_amplitude(e, Z), "o", ms=4, mfc="white", mec="#21102b", mew=0.8, zorder=6, clip_on=False)
             ax.set_xlim(g[0], g[-1]); ax.set_ylim(e[0], e[-1])
             ax.set_yticks([-6, -4, -2, 0]); ax.set_yticklabels([frac[k] for k in (-6, -4, -2, 0)])
             t = [k for k in frac if g[0] <= k <= g[-1]]; ax.set_xticks(t); ax.set_xticklabels([frac[k] for k in t])
@@ -267,7 +264,7 @@ def fig6():
             ax.tick_params(labelleft=j == 0)
             if j == 0: ax.set_ylabel(r"Input amplitude $\eta$")
             if i: ax.set_xlabel(LOSS)
-    fig.legend([H("white", ls=DASH, lw=1.3, path_effects=EDGE), H(INK2, ls="", m="o", mfc="white", mec="#1a1f57", ms=4.2)], [r"scaled amplitude, $\nu=1$", "best amplitude at each loss rate"],
+    fig.legend([H("white", ls=DASH, lw=1.3, path_effects=EDGE), H(INK2, ls="", m="o", mfc="white", mec="#21102b", ms=4.2)], [r"scaled amplitude, $\nu=1$", "best amplitude at each loss rate"],
                loc="lower center", ncol=2, bbox_to_anchor=(0.49, 0.0), fontsize=7.4, handlelength=3.4)
     cbar(fig, im, [6.58 / PAGE, b0 / h, 0.09 / PAGE, (2 * a + 0.42) / h], UNITS, [0, 15, 30, 45], horizontal=False)
     save(fig, "fig6_landscape")

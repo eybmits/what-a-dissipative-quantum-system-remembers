@@ -1,6 +1,5 @@
 """Style of the data figures and access to results/: Helvetica set by LaTeX, REVTeX widths, one format for every panel."""
 import json, os, shutil
-from collections import defaultdict
 from pathlib import Path
 import matplotlib as mpl
 mpl.use("Agg")
@@ -15,21 +14,22 @@ HERE = Path(__file__).resolve().parent
 RES = HERE.parents[1] / "results"
 PAGE, COL = 510 / 72.27, 246 / 72.27                      # text width and column width of REVTeX, in inches
 
-# One rule for all figures. Colour names the decay channel, indigo is the memory, and grey is everything else.
+# One rule for all figures. Every decay channel keeps its colour, orange is the input and the bright modes.
 # Solid lines are the fixed amplitude, dashed lines the scaled one.
 INK, INK2, INK3, RULE = "#1a1a1a", "#3f3f3f", "#6f7280", "#d3d4da"
-RASPBERRY, TEAL, AMBER, INDIGO, SLATE = "#b3205f", "#0a9a83", "#c27a00", "#3a45a0", "#5d6272"
-C = defaultdict(lambda: SLATE, separate=RASPBERRY, shared=TEAL, signed=AMBER)
+C = {"separate": "#c8553d", "shared": "#16325c", "signed": "#7b5ea7", "dephasing": "#6b7385",
+     "groups": "#4f86c6", "pair": "#2a9d8f", "exchange": "#c9852a", "gainloss": "#8f2d56"}
 N = {"separate": "independent decay", "exchange": "exchange", "gainloss": "gain and loss", "dephasing": "dephasing",
      "pair": "pairwise decay", "signed": "opposite phases", "groups": "two groups", "shared": "equal phases"}
 ORDER = ("separate", "shared", "signed", "dephasing", "groups", "pair", "exchange", "gainloss")
 LOSS, UNITS, STEPS = r"Loss rate $\gamma$", "Capacity (units)", "(steps)"
 DASH = (0, (3.4, 1.7))
 ramp = lambda name, stops: mc.LinearSegmentedColormap.from_list(name, stops)
-RAMP = {"separate": ramp("raspberry", ["#f6d5e2", "#e08db0", "#b3205f", "#7a103e", "#42051f"]),
-        "shared": ramp("teal", ["#c9ebe5", "#74c9bb", "#0a9a83", "#056355", "#02332c"])}
-MEMORY = ramp("memory", ["#ffffff", "#dfe2f4", "#a4acdf", "#5e69c2", "#3a45a0", "#1a1f57"])
-GREYS = ramp("greys", ["#ffffff", "#dcdde3", "#a9acb8", "#767a8a", "#4c5060"])
+RAMP = {"separate": ramp("terra", ["#f7d9cf", "#e79a84", "#c8553d", "#8d2f1d", "#4f150b"]),
+        "shared": ramp("navy", ["#cfdcec", "#86a6cd", "#3f6ba6", "#16325c", "#081731"])}
+MEMORY = ramp("memory", ["#ffffff", "#fbe7c6", "#f4a259", "#c8553d", "#6b2242", "#21102b"])
+BRIGHT = ramp("bright", ["#ffffff", "#fde9b8", "#f8c04e", "#ee9420", "#c9660c"])
+DARK = ramp("dark", ["#ffffff", "#b9d0ea", "#4f86c6", "#1f4a8a", "#0d2147"])
 
 mpl.rcParams.update({
     "text.usetex": True,

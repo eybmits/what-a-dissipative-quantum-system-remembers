@@ -91,11 +91,7 @@ have to be chosen together.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_concept.pdf}
-\caption{\textbf{A quantum reservoir is a memory, and the form of the dissipation matters.}
-(a)~Inputs are written into interacting spins, stored in their state and read by a linear readout. Paler bars stand for older inputs,
-which fade from the memory.
-(b)~Two spins at strong loss. With independent decay each spin has its own route into the environment. With collective decay both share
-one route, and in the dark state $|10\rangle-|01\rangle$, marked by the signs, their emissions cancel. In all figures raspberry stands for independent decay, teal for collective decay with equal phases, amber for opposite phases and indigo for the memory. All figures were drawn with AI-assisted code.}
+\caption{\textbf{A quantum reservoir is a memory, and the form of the dissipation matters.} (a)~Random inputs set a transverse field on five interacting spins, which lose excitations to the environment at the loss rate $\gamma$. A linear readout recovers past inputs. Paler bars mark longer delays, at which the recall is weaker. (b)~Two spins at strong loss. With independent decay each spin has its own route into the environment. With collective decay both share one route, and in the dark state $|10\rangle-|01\rangle$, marked by the signs, their emissions cancel. In all figures red stands for independent decay, navy for collective decay with equal phases and purple for opposite phases. All figures were drawn with AI-assisted code.}
 \label{fig:concept}
 \end{figure*}
 
@@ -201,7 +197,7 @@ gain and loss & $\sqrt{\gamma/1.3}\,\sigma_i^-$, $\sqrt{0.3\gamma/1.3}\,\sigma_i
 $\gamma=0.1$ to 64. One step multiplies a mode by its distance from the center and rotates it by its angle. The inner ring marks one
 half, and the open circle marks the stationary state.
 (c)~Relaxation times of all 1023 modes of one reservoir with equal phases, the number of steps in which a mode falls to $1/e$. Darker
-shades mean more modes, on a separate scale for each group. The raspberry line is the slowest mode of the same reservoir with independent
+shades mean more modes, on a separate scale for each group. The red line is the slowest mode of the same reservoir with independent
 decay.}
 \label{fig:modes}
 \end{figure*}
@@ -284,7 +280,7 @@ stored signal that one new input mixes. In each step a fraction $s$ of the signa
 lost. Before it fades, a signal has therefore collected about $s\,\tmem$ inputs. Our first theorem makes this exact.
 
 \begin{theorem}[Mixing law, Appendix~\ref{app:law}]\label{thm:law}
-Let one step of a reservoir be a rotation set by the input and a small leak, under the conditions of Appendix~\ref{app:law}. As the memory lifetime grows, the distribution of $D/\tmem$ approaches an exponential one, and the mean order is, up to an additive constant,
+Let one step of a reservoir be a rotation set by the input and a small leak, under the conditions of Appendix~\ref{app:law}. As the memory lifetime grows, the distribution of $D/\tmem$ becomes exponential, and the mean order is, up to an additive constant,
 \begin{equation}
   \bar D=s\,\tmem .
   \label{eq:law}
