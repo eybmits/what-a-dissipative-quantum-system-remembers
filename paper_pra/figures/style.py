@@ -103,12 +103,12 @@ def cbar(fig, im, rect, label, ticks=None, labels=None, horizontal=True):
     cax = fig.add_axes(rect)
     cb = fig.colorbar(im, cax=cax, orientation="horizontal" if horizontal else "vertical")
     cb.outline.set_linewidth(0.4)
-    cb.ax.tick_params(length=2, width=0.4, pad=1.5, labelsize=7)
+    cb.ax.tick_params(length=2, width=0.4, pad=1.5, labelsize=7.2)
     if ticks is not None:
         cb.set_ticks(ticks); cb.ax.minorticks_off()
     if labels is not None:
         cb.set_ticklabels(labels)
-    cb.set_label(label, fontsize=7.4, labelpad=2)
+    cb.set_label(label, fontsize=8, labelpad=2)
     return cb
 
 

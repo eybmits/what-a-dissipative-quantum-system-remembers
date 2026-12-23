@@ -16,9 +16,9 @@ NDARK, SEED = 99, 198305900                                # number of dark mode
 title = lambda f: N[f][0].upper() + N[f][1:]
 
 
-def panel(fig, h, l, b, w, t):
-    """Axes from the left and bottom edge, width and top edge, all in inches."""
-    return fig.add_axes([l / fig.get_figwidth(), b / h, w / fig.get_figwidth(), (t - b) / h])
+def panel(fig, l, b, a):
+    """Square axes, as in every figure, from the left and bottom edge and the side length in inches."""
+    w, h = fig.get_size_inches(); return fig.add_axes([l / w, b / h, a / w, a / h])
 
 
 def units(ax):
@@ -72,7 +72,7 @@ def along(ax, x, y, s, slope, c, fs, **k):
 
 def disk(ax, fam, s=2.4, words=False):
     t = np.linspace(0, 2 * np.pi, 400); norm = mc.LogNorm(0.1, 64)
-    ax.set_aspect("equal"); ax.set_xlim(-1.03, 1.03); ax.set_ylim(-1.03, 1.03); ax.axis("off")
+    ax.set_aspect("equal"); ax.set_xlim(-1.01, 1.01); ax.set_ylim(-1.01, 1.01); ax.axis("off")
     ax.fill(np.cos(t), np.sin(t), color="#fafafc", zorder=0); ax.plot(np.cos(t), np.sin(t), color=INK2, lw=0.7, zorder=1)
     ax.plot(0.5 * np.cos(t), 0.5 * np.sin(t), color="#dedee4", lw=0.5, zorder=0.5)
     ax.plot([-1, 1], [0, 0], color="#e4e4ea", lw=0.5, zorder=0.5); ax.plot([0, 0], [-1, 1], color="#e4e4ea", lw=0.5, zorder=0.5)
@@ -92,7 +92,7 @@ def disks(fig, h, x0, d, dx, y0, ytitle):
     W = PAGE
     for k, fam in enumerate(("separate", "shared")):
         x = x0 + k * dx
-        ax = fig.add_axes([x / W, y0 / h, d / W, d / h]); disk(ax, fam, words=k == 1)
+        ax = panel(fig, x, y0, d); disk(ax, fam, words=k == 1)
         fig.text((x + 0.02) / W, ytitle / h, rf"\textbf{{({'ab'[k]})}}\enspace {title(fam)}", fontsize=8.2)
         w = 0.55; b = fig.add_axes([(x + d / 2 - w / 2) / W, (y0 - 0.17) / h, w / W, 0.055 / h]); b.axis("off")
         b.imshow(np.linspace(0, 1, 256)[None], cmap=RAMP[fam], aspect="auto", extent=(0, 1, 0, 1))
@@ -129,10 +129,10 @@ def split(ax, fs=8.2, w=0.03, labels=((95, 10.5), (95, 0.115), (13, 0.0051))):
 
 def fig2():
     """Eigenvalues of one step for two channels, and the relaxation times of all modes of one equal-phase reservoir."""
-    h = 2.42; fig = plt.figure(figsize=(PAGE, h)); ty = h - 0.12; l = 4.52
+    a, b = 2.05, 0.38; h = b + a + 0.24; fig = plt.figure(figsize=(PAGE, h)); ty = b + a + 0.09; l = PAGE - 0.14 - a
     with mpl.rc_context({"savefig.dpi": 600}):             # for the rasterized layers
-        disks(fig, h, 0.03, 1.9, 2.05, 0.27, ty)
-        split(fig.add_axes([l / PAGE, 0.38 / h, (PAGE - l - 0.14) / PAGE, (h - 0.25 - 0.38) / h]))
+        disks(fig, h, 0.03, a, a + 0.14, b, ty)
+        split(panel(fig, l, b, a))
         fig.text(l / PAGE, ty / h, r"\textbf{(c)}\enspace Equal phases, all modes", fontsize=8.2)
         save(fig, "fig2_modes")
 
@@ -149,11 +149,11 @@ def capacities():
 
 def fig3():
     """Each panel highlights one channel, with every reservoir as a thin line, against the means of all others in grey."""
-    D, h = capacities(), 2.42
-    fig = plt.figure(figsize=(PAGE, h))
+    D, a = capacities(), 1.55
+    fig = plt.figure(figsize=(PAGE, 2 * a + 0.91))
     for i, fam in enumerate(ORDER):
-        r, c = divmod(i, 4); b = 1.42 - r * 1.05
-        ax = panel(fig, h, 0.36 + c * 1.69, b, 1.55, b + 0.80); units(ax)
+        r, c = divmod(i, 4); b = 0.37 + (1 - r) * (a + 0.30)
+        ax = panel(fig, 0.36 + c * (a + 0.142), b, a); units(ax)
         for f in ORDER:
             ax.plot(D[f][0], D[f][1].mean(0), color=RULE, lw=0.8, zorder=1)
         g, Y = D[fam]; m = Y.mean(0); k = int(m.argmax())
@@ -183,14 +183,13 @@ def orders(fam, fixed):
     return M[np.argsort(M[:, 0])].T
 
 
-HC = 2.1                                                  # height of the two single-column figures
 AMPLITUDES = [H(INK3, ls=DASH, m="o", ms=3.6, lw=1.4), H(INK3, lw=1.4)], ["scaled amplitude", "fixed amplitude"]
 
 
 def column():
     """The one panel of a single-column figure, the same in Figs. 4 and 5."""
-    fig = plt.figure(figsize=(COL, HC)); ax = panel(fig, HC, 0.40, 0.37, COL - 0.46, HC - 0.07); units(ax); ax.set_ylabel(UNITS)
-    ax.legend(*AMPLITUDES, loc="upper left", bbox_to_anchor=(0.01, 1.02), borderaxespad=0, fontsize=7.4, handlelength=2.6)
+    a = 2.5; fig = plt.figure(figsize=(COL, a + 0.45)); ax = panel(fig, (COL - a + 0.34) / 2, 0.37, a); units(ax); ax.set_ylabel(UNITS)
+    ax.legend(*AMPLITUDES, loc="upper left", bbox_to_anchor=(0.01, 0.99), borderaxespad=0, fontsize=7.4, handlelength=2.6)
     return fig, ax
 
 
@@ -203,7 +202,7 @@ def fig4():
             ax.plot(np.exp(x), PchipInterpolator(np.log(t), m)(x), color=C[fam], ls="-" if fixed else DASH, lw=1.5, zorder=3, dash_capstyle="butt")
             if not fixed: ax.plot(t, m, "o", ms=3.8, mfc=C[fam], mec="white", mew=0.5, zorder=4, clip_on=False)
     ax.set_xscale("log"); ax.set_xlim(0.6, 6e3); logticks(ax, "x", plain=True); ax.set_xlabel("Memory lifetime (steps)")
-    note(ax, 9.3, 34.2, "opposite phases", ha="right", c=C["signed"], fs=7.8); note(ax, 20, 28.4, "independent decay", c=C["separate"], fs=7.8)
+    note(ax, 15, 37.3, "opposite phases", ha="right", c=C["signed"], fs=7.8); note(ax, 20, 28.4, "independent decay", c=C["separate"], fs=7.8)
     save(fig, "fig4_lifetime")
 
 
@@ -221,7 +220,7 @@ def fig5():
     ax.set_xscale("log"); ax.set_xlim(8e2, 4e8); logticks(ax, "x")
     ax.xaxis.set_minor_locator(ticker.NullLocator()); ax.xaxis.set_major_formatter(ticker.FuncFormatter(lambda v, _: ten(round(np.log10(v)))))
     ax.set_xlabel("Shots per setting")
-    note(ax, 3.4e8, 35.6, "independent decay", ha="right", c=C["separate"], fs=7.8); note(ax, 3.4e8, 19.4, "opposite phases", ha="right", c=C["signed"], fs=7.8)
+    note(ax, 3.4e8, 35.6, "independent decay", ha="right", c=C["separate"], fs=7.8); note(ax, 3.4e8, 18.5, "opposite phases", ha="right", c=C["signed"], fs=7.8)
     note(ax, 3.4e8, 4.2, "equal phases", ha="right", c=C["shared"], fs=7.8)
     save(fig, "fig5_sampling")
 
@@ -250,10 +249,10 @@ EDGE = [pe.Stroke(linewidth=2.3, foreground="#1a1f57", alpha=0.7), pe.Normal()] 
 
 
 def fig6():
-    h = 2.62; fig = plt.figure(figsize=(PAGE, h)); frac = {-6: "1/64", -4: "1/16", -2: "1/4", 0: "1", 2: "4", 4: "16", 6: "64"}
+    a, b0 = 1.83, 0.60; h = b0 + 2 * a + 0.66; fig = plt.figure(figsize=(PAGE, h)); frac = {-6: "1/64", -4: "1/16", -2: "1/4", 0: "1", 2: "4", 4: "16", 6: "64"}
     for i, fam in enumerate(("separate", "signed")):
         for j, (key, name) in enumerate((("exact", "exact"), ("shots_100000000", r"$10^8$ shots"), ("shots_1000000", r"$10^6$ shots"))):
-            b = 1.63 - i * 1.13; ax = panel(fig, h, 0.46 + j * 2.05, b, 1.91, b + 0.79); box(ax)
+            ax = panel(fig, 0.46 + j * (a + 0.215), b0 + (1 - i) * (a + 0.42), a); box(ax)
             g, e, Z = landscape(fam, key); gx, ex = np.linspace(g[0], g[-1], 300), np.linspace(e[0], e[-1], 300)
             Zf = PchipInterpolator(g, PchipInterpolator(e, Z, axis=0)(ex), axis=1)(gx)
             im = ax.imshow(Zf, origin="lower", aspect="auto", extent=(g[0], g[-1], e[0], e[-1]), cmap=MEMORY, vmin=0, vmax=45, interpolation="bilinear")
@@ -264,13 +263,13 @@ def fig6():
             ax.set_xlim(g[0], g[-1]); ax.set_ylim(e[0], e[-1])
             ax.set_yticks([-6, -4, -2, 0]); ax.set_yticklabels([frac[k] for k in (-6, -4, -2, 0)])
             t = [k for k in frac if g[0] <= k <= g[-1]]; ax.set_xticks(t); ax.set_xticklabels([frac[k] for k in t])
-            letter(ax, "abcdef"[3 * i + j], f"{title(fam)}, {name}", dy=4)
+            letter(ax, "abcdef"[3 * i + j], f"{title(fam)}, {name}", dy=6)
             ax.tick_params(labelleft=j == 0)
             if j == 0: ax.set_ylabel(r"Input amplitude $\eta$")
             if i: ax.set_xlabel(LOSS)
     fig.legend([H("white", ls=DASH, lw=1.3, path_effects=EDGE), H(INK2, ls="", m="o", mfc="white", mec="#1a1f57", ms=4.2)], [r"scaled amplitude, $\nu=1$", "best amplitude at each loss rate"],
-               loc="lower center", ncol=2, bbox_to_anchor=(0.49, -0.02), fontsize=7.4, handlelength=3.4)
-    cbar(fig, im, [6.58 / PAGE, 0.50 / h, 0.09 / PAGE, 1.92 / h], UNITS, [0, 15, 30, 45], horizontal=False)
+               loc="lower center", ncol=2, bbox_to_anchor=(0.49, 0.0), fontsize=7.4, handlelength=3.4)
+    cbar(fig, im, [6.58 / PAGE, b0 / h, 0.09 / PAGE, (2 * a + 0.42) / h], UNITS, [0, 15, 30, 45], horizontal=False)
     save(fig, "fig6_landscape")
 
 

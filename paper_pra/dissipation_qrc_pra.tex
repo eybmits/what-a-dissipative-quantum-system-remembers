@@ -256,8 +256,7 @@ decay. With opposite phases it only returns to its level at weak loss.
 
 Two tests show that the memory indeed sits in the dark states (Appendix~\ref{app:storing}). First, a model that evolves only the ten dark states reproduces the recall of the full reservoir at strong loss, without a fitted parameter. Second, we erase after every step what the
 dark states know about the inputs. All memory beyond the last few steps disappears. The same operation on a randomly rotated set of ten
-states leaves most of the memory intact. As the loss grows further, the memory moves to ever longer delays, although the capacity itself peaks
-near $\gamma=64$.
+states leaves most of the memory intact. As the loss grows further, the memory moves to ever longer delays, although the capacity peaks near $\gamma=64$.
 
 Dark states protect a memory only as well as they are isolated. Any independent decay that remains limits the lifetime, and the required
 isolation grows as the square of the relaxation time. With opposite phases, a relaxation time of about 34 steps needs collective decay that is $10^4$ times stronger than independent decay
@@ -278,19 +277,18 @@ a random direction, and the old input survives mostly multiplied by the inputs t
 To describe this mixing we count inputs. A stored signal splits into parts that each depend on a fixed set of inputs, and we call the number of
 inputs in the set the order $D$ of the part. Any function of a single input has $D=1$, and a product of two inputs, each
 measured from its mean, has $D=2$. The total capacity divides among the orders~\cite{Dambre2012,MartinezPenaIPC2023}, and the distribution of $D$
-gives the share of each. Linear memory uses only $D=1$, and we call the part of the total capacity with $D=1$ the share of single inputs.
+gives the share of each. Linear memory uses only $D=1$, and we call the part with $D=1$ the share of single inputs.
 
 Two quantities decide how far the mixing goes. The first is the memory lifetime $\tmem$. The second is the mixing fraction $s$, the fraction of a
 stored signal that one new input mixes. In each step a fraction $s$ of the signal picks up one more input, and a fraction $1/\tmem$ of it is
 lost. Before it fades, a signal has therefore collected about $s\,\tmem$ inputs. Our first theorem makes this exact.
 
 \begin{theorem}[Mixing law, Appendix~\ref{app:law}]\label{thm:law}
-Let one step of a reservoir be a rotation set by the input and a small leak, under the conditions of Appendix~\ref{app:law}. As the memory lifetime grows, the distribution of $D/\tmem$ approaches an exponential one, and the mean order is
+Let one step of a reservoir be a rotation set by the input and a small leak, under the conditions of Appendix~\ref{app:law}. As the memory lifetime grows, the distribution of $D/\tmem$ approaches an exponential one, and the mean order is, up to an additive constant,
 \begin{equation}
-  \bar D=s\,\tmem
+  \bar D=s\,\tmem .
   \label{eq:law}
 \end{equation}
-up to an additive constant.
 \end{theorem}
 
 \begin{figure}[t]
