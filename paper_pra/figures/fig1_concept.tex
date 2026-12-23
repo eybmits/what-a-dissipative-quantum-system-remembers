@@ -1,112 +1,104 @@
-% Fig. 1: isometric drawing, matte. (a) the reservoir as a memory, (b) two routes of loss. 510 pt wide.
+% Fig. 1: (a) the reservoir as a memory, (b) the two forms of decay. 510 pt wide.
 % Schematic, no data. Build: pdflatex fig1_concept.tex
 \documentclass[tikz,border=0pt]{standalone}
 \usepackage[T1]{fontenc}\usepackage{helvet}
 \usepackage{amsmath}\usepackage{sansmath}
 \renewcommand{\familydefault}{\sfdefault}\sansmath
-\DeclareMathSymbol{-}{\mathbin}{operators}{123} % minus of the text font, as in the other figures
 \usetikzlibrary{arrows.meta,decorations.pathmorphing,calc}
-\definecolor{ink}{HTML}{1A1A1A}\definecolor{ink2}{HTML}{3F3F3F}\definecolor{ink3}{HTML}{6F7280}
-\definecolor{local}{HTML}{C8553D}\definecolor{shared}{HTML}{16325C}\definecolor{spin}{HTML}{16325C}\definecolor{glass}{HTML}{6F92C4}\definecolor{env}{HTML}{434F69}
-\definecolor{rule}{HTML}{D3D4DA}\definecolor{sig}{HTML}{F08A1D}
+\definecolor{ink}{HTML}{1A1A1A}\definecolor{ink2}{HTML}{3F3F3F}
+\definecolor{local}{HTML}{C8553D}\definecolor{shared}{HTML}{16325C}
+\definecolor{glass}{HTML}{6F92C4}\definecolor{lane}{HTML}{A9B2C4}\definecolor{env}{HTML}{434F69}
+\definecolor{sig}{HTML}{F08A1D}
 % projection: \isoh across, \isov up, per unit of either ground axis
-\newcommand{\isoh}{0.8660}\newcommand{\isov}{0.5}
-\tikzset{x=1pt,y=1pt,every node/.style={inner sep=0pt,text=ink,font=\fontsize{7.6}{9.5}\selectfont},
+\providecommand{\isoh}{0.8660}\providecommand{\isov}{0.5}
+\tikzset{x=1pt,y=1pt,every node/.style={inner sep=0pt,text=ink,font=\fontsize{8}{10}\selectfont},
   iso/.style={x={(\isoh pt,-\isov pt)},y={(\isoh pt,\isov pt)},z={(0pt,1pt)}},
-  hd/.style={anchor=base,font=\fontsize{8.2}{10}\selectfont\bfseries},
-  ltr/.style={hd,anchor=base west},
-  sub/.style={anchor=base,text=ink2},
-  wave/.style={#1,line width=1.25pt,line cap=round,-{Stealth[length=4.8pt,width=4.8pt]},decorate,
-    decoration={snake,amplitude=1.15pt,segment length=4.8pt,pre length=0.4pt,post length=3.6pt}},
-  flow/.style={-{Stealth[length=5.8pt,width=5.4pt]},ink2,line width=1.3pt},
-  axis/.style={-{Stealth[length=4.6pt,width=4.2pt]},ink3,line width=0.9pt}}
-% flat box from (#1,#2,#3) to (#4,#5,#6): left face, right face, top in colours #7, #8, #9
-\newcommand{\flatbox}[9]{%
-  \fill[#7] (#1,#2,#3)--(#4,#2,#3)--(#4,#2,#6)--(#1,#2,#6)--cycle;
-  \fill[#8] (#4,#2,#3)--(#4,#5,#3)--(#4,#5,#6)--(#4,#2,#6)--cycle;
-  \fill[#9] (#1,#2,#6)--(#4,#2,#6)--(#4,#5,#6)--(#1,#5,#6)--cycle;
-  \draw[white,line width=0.4pt,line join=round,line cap=round] (#1,#2,#6)--(#4,#2,#6)--(#4,#5,#6) (#4,#2,#6)--(#4,#2,#3);}
-\colorlet{pa}{glass!62}\colorlet{pb}{glass!84}\colorlet{pc}{glass!24}   % plate that carries the spins, and trays
-\colorlet{ea}{env!78}\colorlet{eb}{env!92}\colorlet{ec}{env!52}   % environment
-\newcommand{\plate}[6]{\flatbox{#1}{#2}{#3}{#4}{#5}{#6}{pa}{pb}{pc}}
-\newcommand{\envbox}[6]{\flatbox{#1}{#2}{#3}{#4}{#5}{#6}{ea}{eb}{ec}}
-% coloured box, colour #7 at strength #8 percent
-\newcommand{\tintbox}[8]{\colorlet{ba}{#7!80!white}\colorlet{bb}{#7!97!black}\colorlet{bc}{#7!48!white}%
-  \flatbox{#1}{#2}{#3}{#4}{#5}{#6}{ba!#8!white}{bb!#8!white}{bc!#8!white}}
-% matte sphere of radius #3 resting on point #1 in colour #2
+  ltr/.style={anchor=base west,font=\fontsize{9}{11}\selectfont\bfseries},
+  act/.style={anchor=base,font=\fontsize{10}{12}\selectfont\bfseries},
+  subl/.style={anchor=base,text=ink2,font=\fontsize{8.4}{10}\selectfont},
+  wave/.style={#1,line width=1.3pt,line cap=round,-{Stealth[length=4.9pt,width=4.9pt]},decorate,
+    decoration={snake,amplitude=1.25pt,segment length=5pt,pre length=0.4pt,post length=3.4pt}},
+  flow/.style={-{Stealth[length=5.4pt,width=5.2pt]},ink2,line width=1.35pt}}
+% tile from (#1,#2,#3) to (#4,#5,#6) in colour #7, lit from the upper left
+\newcommand{\isobox}[7]{%
+  \shade[top color=#7!55,bottom color=#7!72] (#1,#2,#3)--(#4,#2,#3)--(#4,#2,#6)--(#1,#2,#6)--cycle;
+  \shade[top color=#7!84,bottom color=#7] (#4,#2,#3)--(#4,#5,#3)--(#4,#5,#6)--(#4,#2,#6)--cycle;
+  \shade[left color=#7!20,right color=#7!42] (#1,#2,#6)--(#4,#2,#6)--(#4,#5,#6)--(#1,#5,#6)--cycle;
+  \draw[white,line width=0.6pt,line join=round,line cap=round] (#1,#2,#6)--(#4,#2,#6)--(#4,#5,#6);}
+% the same, solid; \fade (percent) pales the whole box towards white
+\def\fade{100}
+\newcommand{\solidbox}[7]{%
+  \colorlet{fa}{#7!78!white}\colorlet{fb}{#7}\colorlet{fc}{#7!92!black}\colorlet{fd}{#7!74!black}\colorlet{fe}{#7!60!white}%
+  \shade[top color=fa!\fade!white,bottom color=fb!\fade!white] (#1,#2,#3)--(#4,#2,#3)--(#4,#2,#6)--(#1,#2,#6)--cycle;
+  \shade[top color=fc!\fade!white,bottom color=fd!\fade!white] (#4,#2,#3)--(#4,#5,#3)--(#4,#5,#6)--(#4,#2,#6)--cycle;
+  \fill[fe!\fade!white] (#1,#2,#6)--(#4,#2,#6)--(#4,#5,#6)--(#1,#5,#6)--cycle;
+  \draw[white,line width=0.45pt,line join=round,line cap=round] (#1,#2,#6)--(#4,#2,#6)--(#4,#5,#6) (#4,#2,#6)--(#4,#2,#3);}
+% sphere of radius #3 resting on point #1 in colour #2
 \colorlet{sph}{shared}
-\pgfdeclareradialshading[sph]{matte}{\pgfpoint{-9bp}{10bp}}{%
-  color(0bp)=(sph!62!white);color(12bp)=(sph!78!white);color(26bp)=(sph!96!white);color(40bp)=(sph!86!black);color(50bp)=(sph!80!black)}
+\pgfdeclareradialshading[sph]{spheresh}{\pgfpoint{-8bp}{9bp}}{%
+  color(0bp)=(sph!18!white);color(4bp)=(sph!36!white);color(13bp)=(sph!88!white);color(22bp)=(sph);
+  color(34bp)=(sph!66!black);color(50bp)=(sph!55!black)}
 \newcommand{\ball}[3]{\colorlet{sph}{#2}%
-  \fill[spin,opacity=0.22] ($#1+(0.10*#3,0)$) ellipse (0.92*#3 and 0.92*\isov*#3);
-  \shade[shading=matte] ($#1+(0,#3)$) circle (#3-0.15);\draw[sph!97!black,line width=0.35pt] ($#1+(0,#3)$) circle (#3-0.2);}
+  \fill[black,opacity=0.20] ($#1+(0.18*#3,-0.07*#3)$) ellipse (1.12*#3 and 1.16*\isov*#3);
+  \shade[shading=spheresh] ($#1+(0,#3)$) circle (#3);}
 % white sign #2 (+ or -) on the sphere of radius #3 resting on point #1
-\newcommand{\sgn}[3]{\draw[white,line width=1.5pt] ($(#1)+(-0.40*#3,#3)$)--++(0.80*#3,0);
-  \if#2+\draw[white,line width=1.5pt] ($(#1)+(0,0.60*#3)$)--++(0,0.80*#3);\fi}
-% a wave from #1 down by #2 in colour #3 that dies out on its way, #4 = 1 or -1, its phase
+\newcommand{\sgn}[3]{\draw[white,line width=0.17*#3 pt,line cap=round] ($(#1)+(-0.42*#3,#3)$)--++(0.84*#3,0);
+  \if#2+\draw[white,line width=0.17*#3 pt,line cap=round] ($(#1)+(0,0.58*#3)$)--++(0,0.84*#3);\fi}
+% a wave from #1 down by #2 in colour #3 that dies out on its way; #4 = 1 or -1, its phase
 \newcommand{\dyingwave}[4]{\begin{scope}[shift={#1}]\foreach \q in {39,...,0}{
   \pgfmathsetmacro\m{100*(1-(\q/40)^1.7)}
-  \draw[#3!\m!white,line width=1.25pt,line cap=round] plot[domain=\q/40:(\q+1)/40,samples=3,variable=\t]
-     ({#4*1.15*sin(\t*#2*75)},{-\t*#2});}\end{scope}}
+  \draw[#3!\m!white,line width=1.3pt,line cap=round] plot[domain=\q/40:(\q+1)/40,samples=3,variable=\t]
+     ({#4*1.35*sin(\t*#2*72)},{-\t*#2});}\end{scope}}
 \begin{document}
 \begin{tikzpicture}
-\def\H{165}                                        % height
-\def\Yh{150}\def\Ys{139}\def\Ye{13}\def\Yf{2}      % baselines: headings, second lines, environment, memory
-\def\Y{101}                                        % centre of all plates; ground line of both panels at \Y-77 = 24
-\path[use as bounding box] (0,-3) rectangle (510,\H-3);
-%============================================================ a  inputs, spins, readout
-\def\X{134}\def\S{66}\def\r{6.6}
-\node[ltr] at (3,\Yh) {(a)};
-\begin{scope}[shift={(\X-\isoh*\S,\Y)},iso]
-  \envbox{11}{11}{-55}{55}{55}{-49}
-  \foreach \x/\y in {19/19,47/19,47/47}{\draw[wave=spin] (\x,\y,-8)--(\x,\y,-46.5);}
-  \plate{27}{-109}{-3}{39}{-24}{0}
-  \foreach \k/\h in {5/18,4/28,3/11,2/35,1/22}{
-    \tintbox{29.1}{-21.8-\k*16.6}{0}{36.9}{-14-\k*16.6}{\h}{sig}{82}}
-  \plate{0}{0}{-5}{\S}{\S}{0}
+\path[use as bounding box] (0,0) rectangle (510,165);
+%============================================================ a  a memory: write, store, read
+\node[ltr] at (3,154) {(a)};
+\def\S{66}\def\Y{94}\def\X{134}
+\begin{scope}[shift={(\X-0.866*\S,\Y)},iso]
+  \solidbox{11}{11}{-55}{55}{55}{-49}{env}
+  \foreach \x/\y in {19/19,47/19,47/47}{\draw[wave=env] (\x,\y,-8)--(\x,\y,-38);}
+  \isobox{27}{-106}{-3}{39}{-24}{0}{lane}
+  \foreach \k/\h in {5/22,4/35,3/11,2/28,1/18}{
+    \solidbox{28.6}{-120.5+\k*16}{0}{37.4}{-111.7+\k*16}{\h}{sig}}
+  \isobox{0}{0}{-5}{\S}{\S}{0}{glass}
   \foreach \k/\px/\py in {1/8/45,2/38/57.5,3/11.5/15,4/57.5/32,5/45.5/8}{\coordinate (f\k) at (\px,\py,0);}
 \end{scope}
-\foreach \k in {1,...,5}{\coordinate (s\k) at ($(f\k)+(0,\r)$);}
-\foreach \i/\j in {1/2,1/3,1/4,1/5,2/3,2/4,2/5,3/4,3/5,4/5}{\draw[sig!90,line width=1.2pt] (s\i)--(s\j);}
-\foreach \k in {1,...,5}{\ball{(f\k)}{spin}{\r}}
-\begin{scope}[shift={(\X-\isoh*\S,\Y)},iso]
-  \plate{\S+24}{27}{-3}{\S+109}{39}{0}
-  \foreach \k/\h/\c in {1/22/82,2/35/62,3/11/46,4/28/32,5/18/20}{
-    \tintbox{\S+14+\k*16.6}{29.1}{0}{\S+21.8+\k*16.6}{36.9}{\h}{sig}{\c}}
-  \draw[flow] (33,-22,0)--(33,-6.5,0);
-  \draw[flow] (\S+6.5,33,0)--(\S+22,33,0);
-  \draw[axis] (47,-98,-3)--(47,-50,-3);
-  \draw[axis] (\S+50,19,-3)--(\S+98,19,-3);
+\foreach \k in {1,...,5}{\coordinate (s\k) at ($(f\k)+(0,7.2)$);}
+\foreach \i/\j in {1/2,1/3,1/4,1/5,2/3,2/4,2/5,3/4,3/5,4/5}{\draw[sig,line width=1.25pt] (s\i)--(s\j);}
+\foreach \k in {1,...,5}{\ball{(f\k)}{shared!92!white}{7.2}}
+\begin{scope}[shift={(\X-0.866*\S,\Y)},iso]
+  \isobox{\S+24}{27}{-3}{\S+106}{39}{0}{lane}
+  \foreach \k/\h/\c in {1/18/100,2/28/82,3/11/64,4/35/46,5/22/28}{\def\fade{\c}
+    \solidbox{\S+11.7+\k*16}{28.6}{0}{\S+20.5+\k*16}{37.4}{\h}{sig}}
+  \draw[flow] (33,-21,-1)--(33,-3,-1);
+  \draw[flow] (\S+3,33,-1)--(\S+21,33,-1);
 \end{scope}
-\foreach \x/\t/\u in {48/Inputs/set the transverse field,134/Interacting spins/all pairs coupled,220/Linear readout/older inputs fade}{
-  \node[hd] at (\x,\Yh) {\t};\node[sub] at (\x,\Ys) {\u};}
-\node[sub] at (\X,\Ye) {environment};
-\node[sub,anchor=base west,font=\fontsize{8.2}{10}\selectfont] at (163.5,59.5) {$\gamma$};
-\node[sub] at (68,30) {time};\node[sub] at (200,30) {delay};
-%============================================================ b  independent and collective decay
-\node[ltr] at (283,\Yh) {(b)};
-\def\rb{8}
-\tikzset{at plate/.style={shift={(#1pt-\isoh*44pt,\Y pt-9pt)},iso}}
-\newcommand{\spinplate}[1]{\begin{scope}[at plate=#1]
-  \plate{0}{0}{-5}{26}{62}{0}\coordinate (t1) at (13,15.5,0);\coordinate (t2) at (13,46.5,0);\end{scope}}
+\foreach \x/\t/\u in {42/Write/inputs,134/Store/interacting spins,226/Read/older inputs fade}{
+  \node[act] at (\x,154) {\t};\node[subl] at (\x,143) {\u};}
+\node[subl] at (\X,4) {environment};
+
+%============================================================ b  the way out
+\node[ltr] at (270,154) {(b)};
+\def\Yb{104}
+\tikzset{at tile/.style={shift={(#1pt-38.1pt,\Yb pt-8.5pt)},iso}}
+\newcommand{\tile}[2]{\begin{scope}[at tile=#1]
+  \isobox{0}{0}{-5}{26}{62}{0}{#2}\coordinate (t1) at (13,15.5,0);\coordinate (t2) at (13,46.5,0);\end{scope}}
+\def\rb{9}
 % independent
-\begin{scope}[at plate=344]
-  \envbox{0}{0}{-55}{26}{62}{-49}
-  \foreach \py in {46.5,15.5}{\tintbox{6}{\py-7}{-49}{20}{\py+7}{-46}{local}{78}}
-  \foreach \py in {46.5,15.5}{\draw[wave=local] (13,\py,-15)--(13,\py,-46);}\end{scope}
-\spinplate{344}
-\ball{(t2)}{local!88}{\rb}\ball{(t1)}{local!88}{\rb}
-% collective, spins in the dark state
-\node[sub,anchor=base] at (435,118) {$|10\rangle-|01\rangle$};
-\begin{scope}[at plate=455]
-  \envbox{0}{0}{-55}{26}{62}{-49}
-  \tintbox{6}{8.5}{-49}{20}{53.5}{-46}{glass}{78}
-  \coordinate (w1) at (13,15.5,-15);\coordinate (w2) at (13,46.5,-15);\end{scope}
-\dyingwave{(w1)}{19}{shared}{1}\dyingwave{(w2)}{19}{shared}{-1}
-\spinplate{455}
-\ball{(t2)}{shared!88}{\rb}\ball{(t1)}{shared!88}{\rb}\sgn{t1}{+}{\rb}\sgn{t2}{-}{\rb}
-\foreach \x/\c/\t/\u/\v in {344/local/Independent decay/one route per spin/memory is lost quickly,
-  455/shared/Collective decay/one shared route/memory stays in the dark state}{
-  \node[hd,text=\c] at (\x,\Yh) {\t};\node[sub] at (\x,\Ys) {\u};\node[sub] at (\x,\Ye) {environment};\node[sub,text=\c] at (\x,\Yf) {\v};}
+\begin{scope}[at tile=342]
+  \foreach \py in {46.5,15.5}{\solidbox{6.5}{\py-6.5}{-57}{19.5}{\py+6.5}{-45}{local}}
+  \foreach \py in {46.5,15.5}{\draw[wave=local] (13,\py,-18)--(13,\py,-43.5);}\end{scope}
+\tile{342}{local}
+\ball{(t2)}{local}{\rb}\ball{(t1)}{local}{\rb}
+% collective
+\begin{scope}[at tile=456]\solidbox{5}{2}{-57}{21}{60}{-47}{shared}\end{scope}
+\foreach \d/\e/\p in {-13.4/-7.75/1,13.4/7.75/-1}{\dyingwave{(456+\d,\Yb-10+\e)}{24}{shared}{\p}}
+\tile{456}{shared!75!glass}
+\ball{(t2)}{shared}{\rb}\ball{(t1)}{shared}{\rb}\sgn{t1}{+}{\rb}\sgn{t2}{-}{\rb}
+\foreach \x/\c/\t/\w/\v in {342/local/Independent decay/emissions escape/Memory leaks,
+  456/shared/Collective decay/emissions cancel/Dark state stays}{
+  \node[act,text=\c] at (\x,154) {\t};\node[subl] at (\x,16) {\w};
+  \node[act,text=\c] at (\x,4) {\v};}
 \end{tikzpicture}
 \end{document}
