@@ -14,16 +14,16 @@ HERE = Path(__file__).resolve().parent
 RES = HERE.parents[1] / "results"
 PAGE, COL = 510 / 72.27, 246 / 72.27                      # text width and column width of REVTeX, in inches
 
-# One rule for all figures. Every decay channel keeps its colour, orange is the input and the bright modes.
+# One rule for all figures. The three main decay channels keep their colours, orange is the input and the bright modes.
 # Solid lines are the fixed amplitude, dashed lines the scaled one.
 INK, INK2, INK3, RULE = "#1a1a1a", "#3f3f3f", "#6f7280", "#d3d4da"
-C = {"separate": "#c8553d", "shared": "#16325c", "signed": "#7b5ea7", "dephasing": "#6b7385",
-     "groups": "#4f86c6", "pair": "#2a9d8f", "exchange": "#c9852a", "gainloss": "#8f2d56"}
+C = {"separate": "#c8553d", "shared": "#16325c", "signed": "#7b5ea7"}      # every other channel is grey
+GREY = "#a3a6b0"
 N = {"separate": "independent decay", "exchange": "exchange", "gainloss": "gain and loss", "dephasing": "dephasing",
      "pair": "pairwise decay", "signed": "opposite phases", "groups": "two groups", "shared": "equal phases"}
 ORDER = ("separate", "shared", "signed", "dephasing", "groups", "pair", "exchange", "gainloss")
 LOSS, UNITS, STEPS = r"Loss rate $\gamma$", "Capacity (units)", "(steps)"
-DASH = (0, (3.4, 1.7))
+DASH = (0, (2.4, 1.1))
 ramp = lambda name, stops: mc.LinearSegmentedColormap.from_list(name, stops)
 RAMP = {"separate": ramp("terra", ["#f7d9cf", "#e79a84", "#c8553d", "#8d2f1d", "#4f150b"]),
         "shared": ramp("navy", ["#cfdcec", "#86a6cd", "#3f6ba6", "#16325c", "#081731"])}
@@ -36,13 +36,13 @@ mpl.rcParams.update({
     "text.latex.preamble": r"\usepackage{helvet}\usepackage{amsmath}\usepackage{sansmath}"
                            r"\renewcommand{\familydefault}{\sfdefault}\sansmath"
                            r"\DeclareMathSymbol{-}{\mathbin}{operators}{123}",
-    "font.family": "sans-serif", "font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8, "xtick.labelsize": 7.2,
-    "ytick.labelsize": 7.2, "legend.fontsize": 7, "text.color": INK, "axes.labelcolor": INK, "axes.edgecolor": INK2,
-    "xtick.color": INK2, "ytick.color": INK2, "axes.linewidth": 0.55, "axes.axisbelow": True, "axes.grid": False,
+    "font.family": "sans-serif", "font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "xtick.labelsize": 8.2,
+    "ytick.labelsize": 8.2, "legend.fontsize": 8.2, "text.color": INK, "axes.labelcolor": INK, "axes.edgecolor": INK2,
+    "xtick.color": INK2, "ytick.color": INK2, "axes.linewidth": 0.8, "axes.axisbelow": True, "axes.grid": False,
     "axes.spines.top": False, "axes.spines.right": False, "xtick.direction": "out", "ytick.direction": "out",
-    "xtick.major.size": 2.6, "ytick.major.size": 2.6, "xtick.minor.size": 1.4, "ytick.minor.size": 1.4,
-    "xtick.major.width": 0.55, "ytick.major.width": 0.55, "xtick.minor.width": 0.4, "ytick.minor.width": 0.4,
-    "xtick.major.pad": 2.4, "ytick.major.pad": 2.4, "axes.labelpad": 2.6, "lines.linewidth": 1.4,
+    "xtick.major.size": 3, "ytick.major.size": 3, "xtick.minor.size": 1.4, "ytick.minor.size": 1.4,
+    "xtick.major.width": 0.8, "ytick.major.width": 0.8, "xtick.minor.width": 0.55, "ytick.minor.width": 0.55,
+    "xtick.major.pad": 2.4, "ytick.major.pad": 2.4, "axes.labelpad": 2.6, "lines.linewidth": 2.4,
     "lines.solid_capstyle": "round", "lines.solid_joinstyle": "round", "legend.frameon": False,
     "legend.handlelength": 1.6, "legend.handletextpad": 0.5, "legend.labelspacing": 0.3, "legend.columnspacing": 1.3,
     "axes.unicode_minus": False, "savefig.dpi": 300, "pdf.compression": 9, "figure.dpi": 150})
@@ -63,7 +63,7 @@ def halo(w=2.2, c="white"):
 
 def letter(ax, l, t="", x=0.0, y=1.0, dx=0, dy=6):
     ax.annotate(rf"\textbf{{({l})}}" + (rf"\enspace {t}" if t else ""), xy=(x, y), xycoords="axes fraction", xytext=(dx, dy),
-                textcoords="offset points", ha="left", va="baseline", fontsize=8.2, color=INK, annotation_clip=False)
+                textcoords="offset points", ha="left", va="baseline", fontsize=9, color=INK, annotation_clip=False)
 
 
 def note(ax, x, y, s, ha="left", va="center", c=INK2, fs=7, coords="data", box=False, **k):
@@ -102,13 +102,13 @@ def H(c, ls="-", lw=1.4, m=None, mfc=None, ms=4, **k):
 def cbar(fig, im, rect, label, ticks=None, labels=None, horizontal=True):
     cax = fig.add_axes(rect)
     cb = fig.colorbar(im, cax=cax, orientation="horizontal" if horizontal else "vertical")
-    cb.outline.set_linewidth(0.4)
-    cb.ax.tick_params(length=2, width=0.4, pad=1.5, labelsize=7.2)
+    cb.outline.set_linewidth(0.8)
+    cb.ax.tick_params(length=3, width=0.8, pad=1.5, labelsize=8.2)
     if ticks is not None:
         cb.set_ticks(ticks); cb.ax.minorticks_off()
     if labels is not None:
         cb.set_ticklabels(labels)
-    cb.set_label(label, fontsize=8, labelpad=2)
+    cb.set_label(label, fontsize=9, labelpad=2)
     return cb
 
 

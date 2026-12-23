@@ -41,7 +41,7 @@ python paper_v2/figures/export_snapshot.py
 ```
 
 The revised version uses the same raw records and seven more, in `paper_pra/data/new_results.tar.gz`. Unpack both at the repository
-root, then run `python paper_pra/figures/make_figures.py` for Figs. 2 to 6 and `latexmk -pdf dissipation_qrc_pra.tex` in `paper_pra/`.
+root, then run `python paper_pra/figures/make_figures.py` for Figs. 2 to 4 and `latexmk -pdf dissipation_qrc_pra.tex` in `paper_pra/`.
 
 ## Code
 
@@ -61,7 +61,7 @@ The raw records come from these scripts; each one documents its stages, and they
 | `experiments/run_spin_orders.py` | three-spin order shares at a fixed and at a scaled amplitude; prefactor scan |
 | `experiments/theory/order_law/reconstruct.py` | exact check of the mixing law for reset reservoirs (Appendix B.3) |
 | `experiments/run_equal_phase_exact.py` | revised version: exact capacity of the equal-phase channel up to large loss |
-| `experiments/run_lifetime.py` | revised version: memory lifetime, mixing fraction, mean order and capacity (Fig. 4) |
+| `experiments/run_lifetime.py` | revised version: memory lifetime, mixing fraction, mean order and capacity (Fig. 3b) |
 | `experiments/run_field_control.py` | revised version: constant and input part of the field reversed separately |
 | `experiments/run_residual_decay.py` | revised version: added independent decay with equal and opposite phases |
 | `experiments/run_weak_loss.py` | revised version: three channels at equally weak loss and a fixed budget |
