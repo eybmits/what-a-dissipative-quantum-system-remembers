@@ -1,4 +1,4 @@
-"""Style of the data figures and access to results/: Helvetica set by LaTeX, REVTeX widths, one format for every panel."""
+"""Style of the data figures and access to results/: the font of the text, REVTeX widths, framed square panels, one format for all."""
 import json, os, shutil
 from pathlib import Path
 import matplotlib as mpl
@@ -15,15 +15,16 @@ RES = HERE.parents[1] / "results"
 PAGE, COL = 510 / 72.27, 246 / 72.27                      # text width and column width of REVTeX, in inches
 
 # One rule for all figures. The three main decay channels keep their colours, orange is the input and the bright modes.
-# Solid lines are the fixed amplitude, dashed lines the scaled one.
-INK, INK2, INK3, RULE = "#1a1a1a", "#3f3f3f", "#6f7280", "#d3d4da"
+# Solid lines with filled symbols are the fixed amplitude, dashed lines with open symbols the scaled one.
+INK, INK2, INK3, FRAME = "#1a1a1a", "#3f3f3f", "#6b6b6b", "#333333"
 C = {"separate": "#c8553d", "shared": "#16325c", "signed": "#7b5ea7"}      # every other channel is grey
-GREY = "#a3a6b0"
+GREY = "#9a9a9a"
+MARK = {"separate": "s", "shared": "o", "signed": "D"}                         # one symbol per main channel
 N = {"separate": "independent decay", "exchange": "exchange", "gainloss": "gain and loss", "dephasing": "dephasing",
      "pair": "pairwise decay", "signed": "opposite phases", "groups": "two groups", "shared": "equal phases"}
 ORDER = ("separate", "shared", "signed", "dephasing", "groups", "pair", "exchange", "gainloss")
 LOSS, UNITS, STEPS = r"Loss rate $\gamma$", "Capacity (units)", "(steps)"
-DASH = (0, (2.4, 1.1))
+DASH = (0, (3.0, 1.3))
 ramp = lambda name, stops: mc.LinearSegmentedColormap.from_list(name, stops)
 RAMP = {"separate": ramp("terra", ["#f7d9cf", "#e79a84", "#c8553d", "#8d2f1d", "#4f150b"]),
         "shared": ramp("navy", ["#cfdcec", "#86a6cd", "#3f6ba6", "#16325c", "#081731"])}
@@ -32,19 +33,15 @@ BRIGHT = ramp("bright", ["#ffffff", "#fde9b8", "#f8c04e", "#ee9420", "#c9660c"])
 DARK = ramp("dark", ["#ffffff", "#b9d0ea", "#4f86c6", "#1f4a8a", "#0d2147"])
 
 mpl.rcParams.update({
-    "text.usetex": True,
-    "text.latex.preamble": r"\usepackage{helvet}\usepackage{amsmath}\usepackage{sansmath}"
-                           r"\renewcommand{\familydefault}{\sfdefault}\sansmath"
-                           r"\DeclareMathSymbol{-}{\mathbin}{operators}{123}",
-    "font.family": "sans-serif", "font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "xtick.labelsize": 8.2,
-    "ytick.labelsize": 8.2, "legend.fontsize": 8.2, "text.color": INK, "axes.labelcolor": INK, "axes.edgecolor": INK2,
-    "xtick.color": INK2, "ytick.color": INK2, "axes.linewidth": 0.8, "axes.axisbelow": True, "axes.grid": False,
-    "axes.spines.top": False, "axes.spines.right": False, "xtick.direction": "out", "ytick.direction": "out",
-    "xtick.major.size": 3, "ytick.major.size": 3, "xtick.minor.size": 1.4, "ytick.minor.size": 1.4,
-    "xtick.major.width": 0.8, "ytick.major.width": 0.8, "xtick.minor.width": 0.55, "ytick.minor.width": 0.55,
-    "xtick.major.pad": 2.4, "ytick.major.pad": 2.4, "axes.labelpad": 2.6, "lines.linewidth": 2.4,
-    "lines.solid_capstyle": "round", "lines.solid_joinstyle": "round", "legend.frameon": False,
-    "legend.handlelength": 1.6, "legend.handletextpad": 0.5, "legend.labelspacing": 0.3, "legend.columnspacing": 1.3,
+    "text.usetex": True, "text.latex.preamble": r"\usepackage{amsmath}", "font.family": "serif",
+    "font.size": 9, "axes.labelsize": 9, "axes.titlesize": 9, "xtick.labelsize": 8.2, "ytick.labelsize": 8.2,
+    "text.color": INK, "axes.labelcolor": INK, "axes.edgecolor": FRAME, "xtick.color": FRAME, "ytick.color": FRAME,
+    "xtick.labelcolor": INK, "ytick.labelcolor": INK, "axes.linewidth": 1.1, "axes.axisbelow": True, "axes.grid": False,
+    "xtick.direction": "in", "ytick.direction": "in", "xtick.major.size": 3.4, "ytick.major.size": 3.4, "xtick.minor.size": 1.8,
+    "ytick.minor.size": 1.8, "xtick.major.width": 1.0, "ytick.major.width": 1.0, "xtick.minor.width": 0.7, "ytick.minor.width": 0.7,
+    "xtick.major.pad": 3, "ytick.major.pad": 3, "axes.labelpad": 2.6, "lines.linewidth": 2.0,
+    "legend.fontsize": 8, "legend.frameon": True, "legend.fancybox": True, "legend.framealpha": 0.95, "legend.edgecolor": "#d9d9d9",
+    "legend.borderpad": 0.4, "legend.handlelength": 2.0, "legend.handletextpad": 0.5, "legend.labelspacing": 0.28, "legend.borderaxespad": 0.5,
     "axes.unicode_minus": False, "savefig.dpi": 300, "pdf.compression": 9, "figure.dpi": 150})
 
 
@@ -61,9 +58,9 @@ def halo(w=2.2, c="white"):
     return [pe.Stroke(linewidth=w, foreground=c), pe.Normal()]
 
 
-def letter(ax, l, t="", x=0.0, y=1.0, dx=0, dy=6):
-    ax.annotate(rf"\textbf{{({l})}}" + (rf"\enspace {t}" if t else ""), xy=(x, y), xycoords="axes fraction", xytext=(dx, dy),
-                textcoords="offset points", ha="left", va="baseline", fontsize=9, color=INK, annotation_clip=False)
+def below(fig, x, y, l, t):
+    """Panel letter and name, centred under the panel, at x and y in inches."""
+    w, h = fig.get_size_inches(); fig.text(x / w, y / h, f"({l}) {t}", ha="center", va="baseline", fontsize=9, color=INK)
 
 
 def note(ax, x, y, s, ha="left", va="center", c=INK2, fs=7, coords="data", box=False, **k):
@@ -86,45 +83,26 @@ def logticks(ax, which="x", every=1, plain=False):
         a.set_major_formatter(ticker.FuncFormatter(lambda v, _: f"{v:g}"))
 
 
-def grid(ax, axis="y"):
-    ax.grid(True, axis=axis, color="#ececef", lw=0.5)
+def grid(ax):
+    ax.grid(True, which="major", color="#e2e2e2", lw=0.6, ls=(0, (4, 2))); ax.grid(True, which="minor", color="#f1f1f1", lw=0.5, ls=(0, (4, 2)))
 
 
-def box(ax):
-    for s in ax.spines.values():
-        s.set_visible(True)
-
-
-def H(c, ls="-", lw=1.4, m=None, mfc=None, ms=4, **k):
-    return Line2D([], [], color=c, ls=ls, lw=lw, marker=m, mfc=c if mfc is None else mfc, mec=k.pop("mec", c), ms=ms, **k)
+def key(c, ls="-", m=None, open=False, lw=2.0):
+    """Legend entry that looks like the curve it stands for."""
+    return Line2D([], [], color=c, ls=ls, lw=lw, marker=m, ms=4.6, mfc="white" if open else c, mec=c, mew=1.3)
 
 
 def cbar(fig, im, rect, label, ticks=None, labels=None, horizontal=True):
     cax = fig.add_axes(rect)
     cb = fig.colorbar(im, cax=cax, orientation="horizontal" if horizontal else "vertical")
-    cb.outline.set_linewidth(0.8)
-    cb.ax.tick_params(length=3, width=0.8, pad=1.5, labelsize=8.2)
+    cb.outline.set_linewidth(1.1); cb.outline.set_edgecolor(FRAME)
+    cb.ax.tick_params(length=3, width=1.0, pad=2, labelsize=8.2, direction="out")
     if ticks is not None:
         cb.set_ticks(ticks); cb.ax.minorticks_off()
     if labels is not None:
         cb.set_ticklabels(labels)
     cb.set_label(label, fontsize=9, labelpad=2)
     return cb
-
-
-def smooth(v, w=0.2):
-    v = np.asarray(v, float); n = len(v); out = v.copy()
-    for i in range(n):
-        h = min(w * (i + 1), n - 1 - i)
-        if h > 1:
-            j = np.arange(-int(np.ceil(h)) + 1, int(np.ceil(h))); q = 1 - np.abs(j) / h
-            out[i] = q @ v[i + j] / q.sum()
-    return out
-
-
-def curve(v, w=0.2, n=600):
-    y = smooth(v, w); x = np.log(np.arange(1, len(y) + 1)); xf = np.linspace(0, x[-1], n)
-    return np.exp(xf), PchipInterpolator(x, y)(xf)
 
 
 def save(fig, name):

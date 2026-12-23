@@ -2,7 +2,8 @@
 """Data figures of the Physical Review A version, drawn from the stored runs in results/. Fig. 1 is fig1_concept.tex (pdflatex).
 
 Run with:  python paper_pra/figures/make_figures.py [fig2 fig3 fig4]
-Lines and colours are interpolated between the stored loss rates for display only. Every number in the text uses the stored values.
+Symbols in Fig. 3 are means of the stored values, circles in Fig. 4 are vertices of a parabola through the best amplitude and its two neighbours.
+The colours of Figs. 2(c) and 4 and the contour lines are interpolated for display.
 """
 import sys
 from collections import defaultdict
@@ -13,7 +14,6 @@ from scipy.ndimage import gaussian_filter1d
 from style import *
 
 NDARK, SEED = 99, 198305900                                # number of dark modes, and the reservoir of flow.jsonl
-title = lambda f: N[f][0].upper() + N[f][1:]
 
 
 def panel(fig, l, b, a):
@@ -23,12 +23,18 @@ def panel(fig, l, b, a):
 
 def units(ax):
     """The same capacity axis in every line plot."""
-    grid(ax); ax.set_ylim(0, 45); ax.set_yticks([0, 15, 30, 45])
+    ax.set_ylim(-1.2, 45); ax.set_yticks([0, 10, 20, 30, 40]); ax.yaxis.set_minor_locator(ticker.MultipleLocator(5)); grid(ax)
 
 
 def ten(k):
-    """Power of ten with the exponent at 7 pt."""
-    return rf"10\raisebox{{0.55ex}}{{\fontsize{{7}}{{8}}\selectfont ${k}$}}"
+    return rf"$10^{{{k}}}$"
+
+
+def points(ax, x, Y, c, m=None, scaled=False, lw=1.8, ms=3.8, z=3, bars=True, **k):
+    """Means over the reservoirs (rows of Y) at the stored values, with bars from the 16th to the 84th percentile."""
+    y = Y.mean(0); lo, hi = np.percentile(Y, [16, 84], 0)
+    if bars: ax.errorbar(x, y, yerr=[np.maximum(y - lo, 0), np.maximum(hi - y, 0)], fmt="none", ecolor=c, elinewidth=1.2, capsize=1.9, capthick=1.2, zorder=z)
+    ax.plot(x, y, color=c, ls=DASH if scaled else "-", lw=lw, marker=m, ms=ms, mfc="white" if scaled else c, mec=c, mew=1.1 if scaled else 0.5, zorder=z + 0.1, **k)
 
 
 # --------------------------------------------------------------------------------------------------------- Fig. 2: modes
@@ -73,7 +79,7 @@ def along(ax, x, y, s, slope, c, fs, **k):
 def disk(ax, fam, s=3.4, words=False):
     t = np.linspace(0, 2 * np.pi, 400); norm = mc.LogNorm(0.1, 64)
     ax.set_aspect("equal"); ax.set_xlim(-1.01, 1.01); ax.set_ylim(-1.01, 1.01); ax.axis("off")
-    ax.fill(np.cos(t), np.sin(t), color="#fafafc", zorder=0); ax.plot(np.cos(t), np.sin(t), color=INK2, lw=1.1, zorder=1)
+    ax.fill(np.cos(t), np.sin(t), color="#fafafc", zorder=0); ax.plot(np.cos(t), np.sin(t), color=INK2, lw=1.2, zorder=1)
     ax.plot(0.5 * np.cos(t), 0.5 * np.sin(t), color="#dedee4", lw=0.5, zorder=0.5)
     ax.plot([-1, 1], [0, 0], color="#e4e4ea", lw=0.5, zorder=0.5); ax.plot([0, 0], [-1, 1], color="#e4e4ea", lw=0.5, zorder=0.5)
     g, z = slow(fam)
@@ -87,20 +93,20 @@ def disk(ax, fam, s=3.4, words=False):
         q = np.radians(225); ax.text(1.075 * np.cos(q), 1.075 * np.sin(q), "kept", color=INK2, fontsize=8.6, rotation=-45, rotation_mode="anchor", ha="center", va="center")
 
 
-def disks(fig, h, x0, d, dx, y0, ytitle):
+def disks(fig, h, x0, d, dx, y0, ysub):
     """Both disks, with a small strip below each one: light means weak loss, dark means strong loss."""
     W = PAGE
     for k, fam in enumerate(("separate", "shared")):
         x = x0 + k * dx
         ax = panel(fig, x, y0, d); disk(ax, fam, words=k == 1)
-        fig.text((x + 0.02) / W, ytitle / h, rf"\textbf{{({'ab'[k]})}}\enspace {title(fam)}", fontsize=9)
-        w = 0.55; b = fig.add_axes([(x + d / 2 - w / 2) / W, (y0 - 0.17) / h, w / W, 0.055 / h]); b.axis("off")
+        below(fig, x + d / 2, ysub, "ab"[k], N[fam])
+        w = 0.55; b = fig.add_axes([(x + d / 2 - w / 2) / W, (y0 - 0.19) / h, w / W, 0.065 / h]); b.axis("off")
         b.imshow(np.linspace(0, 1, 256)[None], cmap=RAMP[fam], aspect="auto", extent=(0, 1, 0, 1))
         for q, t, a in ((-0.09, "weak loss", "right"), (1.09, "strong loss", "left")):
-            b.text(q, 0.42, t, ha=a, va="center", fontsize=8.2, color=INK2, transform=b.transAxes)
+            b.text(q, 0.42, t, ha=a, va="center", fontsize=8.2, color=INK, transform=b.transAxes)
 
 
-def split(ax, fs=9, w=0.03, labels=((95, 10.5), (95, 0.115), (13, 0.0051))):
+def split(ax, fs=9, w=0.03, labels=((95, 10.5), (130, 0.084), (13, 0.0051))):
     """Modes per decade of relaxation time of all 1023 modes at 81 loss rates, kernel of w decades, darker for more modes."""
     g, L = flow(); lo, hi, m = -4, 4, 1600; x = np.geomspace(g[0], g[-1], 700); dy = (hi - lo) / m
     F = Akima1DInterpolator(np.log(g), np.log10(L), axis=0)(np.log(x))
@@ -115,8 +121,8 @@ def split(ax, fs=9, w=0.03, labels=((95, 10.5), (95, 0.115), (13, 0.0051))):
     img = (1 - s[..., None]) * one + s[..., None] * two; veil = (2.0 * s * (1 - s))[..., None] * (1 - dark.min(2, keepdims=True))
     img = img + (1 - img) * veil                             # the change of colour runs through a light tone
     ax.pcolormesh(x, 10 ** (lo + dy * (np.arange(m) + 0.5)), np.clip(img, 0, 1).transpose(1, 0, 2), shading="nearest", rasterized=True)
-    gi, S = longest("separate", SEED); ax.plot(gi, S[0], color="#a8321c", lw=2.4, zorder=5, path_effects=halo(3.6))
-    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(0.1, 1000); ax.set_ylim(1e-4, 1e4); logticks(ax, "x", plain=True); powers(ax); box(ax)
+    gi, S = longest("separate", SEED); ax.plot(gi, S[0], color="#a8321c", lw=2.4, zorder=2.3, path_effects=halo(3.6)); ax.set_axisbelow(False)
+    ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(0.1, 1000); ax.set_ylim(1e-4, 1e4); logticks(ax, "x", plain=True); powers(ax)
     ax.set_xlabel(LOSS); ax.set_ylabel("Relaxation time (steps)", labelpad=1)
     ax.figure.canvas.draw()
     along(ax, *labels[0], r"\textbf{99 dark modes}", 1, C["shared"], fs, path_effects=halo())
@@ -126,11 +132,10 @@ def split(ax, fs=9, w=0.03, labels=((95, 10.5), (95, 0.115), (13, 0.0051))):
 
 def fig2():
     """Eigenvalues of one step for two channels, and the relaxation times of all modes of one equal-phase reservoir."""
-    a, b = 2.03, 0.40; h = b + a + 0.23; fig = plt.figure(figsize=(PAGE, h)); ty = b + a + 0.09; l = PAGE - 0.14 - a
+    a, b = 2.03, 0.60; h = b + a + 0.07; fig = plt.figure(figsize=(PAGE, h)); l = PAGE - 0.14 - a
     with mpl.rc_context({"savefig.dpi": 600}):             # for the rasterized layers
-        disks(fig, h, 0.03, a, a + 0.14, b, ty)
-        split(panel(fig, l, b, a))
-        fig.text(l / PAGE, ty / h, r"\textbf{(c)}\enspace Equal phases, all modes", fontsize=9)
+        disks(fig, h, 0.03, a, a + 0.14, b, 0.06)
+        split(panel(fig, l, b, a)); below(fig, l + a / 2, 0.06, "c", "equal phases, all modes")
         save(fig, "fig2_modes")
 
 
@@ -145,62 +150,56 @@ def capacities():
 
 
 def orders(fam, fixed):
-    """Exact five-spin results of one channel by loss rate, averaged over the reservoirs: memory lifetime and capacity."""
+    """Exact five-spin results of one channel by loss rate, sorted by lifetime: mean memory lifetime, and capacity of each reservoir."""
     amp = lambda g: 1.0 if fixed else min(1.0, g ** (-0.5 if fam == "signed" else 0.5))
     by = defaultdict(list)
     for r in J("lifetime/lifetime.jsonl"):
         if r["design"] == fam and "t_mem" in r and abs(r["eta"] - amp(r["gamma"])) < 1e-12: by[r["gamma"]].append(r)
     if not fixed: by = {g: v for g, v in by.items() if (g <= 1 if fam == "separate" else g > 1)}      # elsewhere both amplitudes coincide
-    M = np.array([[np.mean([r[k] for r in v]) for k in ("t_mem", "memory")] for v in by.values()])
-    return M[np.argsort(M[:, 0])].T
+    t = np.array([np.mean([r["t_mem"] for r in v]) for v in by.values()]); M = np.array([[r["memory"] for r in sorted(v, key=lambda r: r["seed"])] for v in by.values()]).T
+    k = np.argsort(t); return t[k], M[:, k]
 
 
 def storing(ax):
-    """Capacity of all eight channels at the fixed amplitude, means of eight reservoirs, with the 16 to 84 percent band for the main three."""
+    """Capacity of all eight channels at the fixed amplitude."""
     D = capacities()
-    for fam in ("dephasing", "gainloss", "exchange", "pair", "groups", "separate", "signed", "shared"):
-        g, Y = D[fam]; main = fam in C
-        if main: ax.fill_between(g, *np.percentile(Y, [16, 84], 0), color=C[fam], alpha=0.16, lw=0)
-        ax.plot(g, Y.mean(0), color=C.get(fam, GREY), lw=2.6 if main else 1.8, zorder=4 if main else 2, clip_on=fam != "dephasing")
-    ax.set_xscale("log"); ax.set_xlim(0.085, 330); logticks(ax, "x", plain=True); ax.set_xlabel(LOSS)
-    for x, y, s, c, k in ((9, 29.5, "equal", C["shared"], "right"), (290, 17.8, "opposite", C["signed"], "right"), (0.1, 5.0, "independent", C["separate"], "left"),
-                          (290, 26.6, "two groups", INK3, "right"), (290, 7.6, "pairwise", INK3, "right")):
-        note(ax, x, y, s, ha=k, c=c, fs=8.6)
+    for fam in ("dephasing", "gainloss", "exchange", "pair", "groups"):
+        g, Y = D[fam]; points(ax, g, Y, GREY, "v", lw=1.3, ms=2.8, z=2, bars=False)
+    for fam in ("separate", "signed", "shared"):
+        g, Y = D[fam]; points(ax, g, Y, C[fam], MARK[fam], ms=3.3 if fam == "signed" else 3.8, z=4)
+    ax.set_xscale("log"); ax.set_xlim(0.075, 350); logticks(ax, "x", plain=True); ax.set_xlabel(LOSS)
 
 
 def writing(ax):
-    """Exact capacity against the memory lifetime, means of eight reservoirs."""
+    """Exact capacity against the memory lifetime."""
     for fam in ("separate", "signed"):
         for fixed in (True, False):
-            t, m = orders(fam, fixed); x = np.linspace(np.log(t[0]), np.log(t[-1]), 400)
-            ax.plot(np.exp(x), PchipInterpolator(np.log(t), m)(x), color=C[fam], ls="-" if fixed else DASH, lw=2.6, zorder=3, dash_capstyle="butt")
-    ax.set_xscale("log"); ax.set_xlim(0.8, 6e3); logticks(ax, "x", plain=True); ax.set_xlabel("Memory lifetime (steps)")
-    note(ax, 4.6e3, 34.6, "scaled amplitude", ha="right", c=INK, fs=8.6); note(ax, 4.6e3, 14.6, "fixed amplitude", ha="right", c=INK, fs=8.6)
+            t, Y = orders(fam, fixed); points(ax, t, Y, C[fam], MARK[fam], scaled=not fixed, ms=3.3 if fam == "signed" else 3.8)
+    ax.set_xscale("log"); ax.set_xlim(0.75, 7e3); logticks(ax, "x", plain=True); ax.set_xlabel("Memory lifetime (steps)")
 
 
 def reading(ax):
-    """Recovered capacity against shots, means of eight reservoirs with the 16 to 84 percent band."""
+    """Recovered capacity against the number of shots."""
     rows = J("clock/replay_shots.jsonl")
-    for fam, rule, g in (("separate", "gentle_weak", 1 / 32), ("signed", "gentle_strong", 64.0), ("separate", "fixed", 1 / 32),
-                         ("signed", "fixed", 64.0), ("shared", "fixed", 64.0)):
-        S = [r for r in rows if (r["design"], r["rule"], r["gamma"]) == (fam, rule, g)]; assert len(S) == 8
-        x, Y = np.array(S[0]["shots"], float), np.array([r["memory"] for r in S])
-        ax.fill_between(x, *np.percentile(Y, [16, 84], 0), color=C[fam], alpha=0.16, lw=0)
-        ax.plot(x, Y.mean(0), color=C[fam], ls=DASH if rule != "fixed" else "-", lw=2.6, zorder=3, dash_capstyle="butt")
-    ax.set_xscale("log"); ax.set_xlim(8e2, 4e8); logticks(ax, "x")
-    ax.xaxis.set_minor_locator(ticker.NullLocator()); ax.xaxis.set_major_formatter(ticker.FuncFormatter(lambda v, _: ten(round(np.log10(v)))))
-    ax.set_xlabel("Shots per setting")
-    note(ax, 3.4e8, 36.0, "independent", ha="right", c=C["separate"], fs=8.6); note(ax, 3.4e8, 20.2, "opposite", ha="right", c=C["signed"], fs=8.6)
-    note(ax, 3.4e8, 3.6, "equal", ha="right", c=C["shared"], fs=8.6)
+    for fam, rule, g in (("separate", "fixed", 1 / 32), ("signed", "fixed", 64.0), ("shared", "fixed", 64.0),
+                         ("separate", "gentle_weak", 1 / 32), ("signed", "gentle_strong", 64.0)):
+        R = [r for r in rows if (r["design"], r["rule"], r["gamma"]) == (fam, rule, g)]; assert len(R) == 8
+        points(ax, np.array(R[0]["shots"], float), np.array([r["memory"] for r in R]), C[fam], MARK[fam], scaled=rule != "fixed", ms=3.3 if fam == "signed" else 3.8)
+    ax.set_xscale("log"); ax.set_xlim(6e2, 5.6e8); ax.set_xlabel("Shots per setting")
+    ax.set_xticks([1e4, 1e6, 1e8], [ten(k) for k in (4, 6, 8)]); ax.set_xticks([1e3, 1e5, 1e7], minor=True); ax.xaxis.set_minor_formatter(ticker.NullFormatter())
 
 
 def fig3():
-    """The three results on one capacity axis."""
-    a, l, gap = 2.06, 0.43, 0.20; fig = plt.figure(figsize=(PAGE, a + 0.64))
-    for k, (draw, t) in enumerate(((storing, "Storing"), (writing, "Writing"), (reading, "Reading"))):
-        ax = panel(fig, l + k * (a + gap), 0.41, a); units(ax); draw(ax); letter(ax, "abc"[k], t, dy=5)
-        ax.tick_params(labelleft=k == 0); ax.xaxis.set_label_coords(0.5, -0.115)
-        if k == 0: ax.set_ylabel(UNITS)
+    """The three results on one capacity axis, one column wide, with the common legend in the fourth field."""
+    a, l, b, gap, up = 1.42, 0.41, 0.59, 0.11, 0.66; h = b + 2 * a + up + 0.05; fig = plt.figure(figsize=(COL, h))
+    for k, (draw, t) in enumerate(((storing, "storing"), (writing, "writing"), (reading, "reading"))):
+        x, y = l + (k % 2) * (a + gap), b + (1 - k // 2) * (a + up)
+        ax = panel(fig, x, y, a); draw(ax); units(ax); below(fig, x + a / 2, y - 0.53, "abc"[k], t)
+        ax.tick_params(labelleft=k != 1); ax.xaxis.set_label_coords(0.5, -0.217); ax.xaxis.label.set_va("baseline")
+        if k != 1: ax.set_ylabel(UNITS)
+    rows = [key(C[f], m=MARK[f]) for f in ("shared", "signed", "separate")] + [key(GREY, m="v", lw=1.3), key(INK2, m="o"), key(INK2, DASH, "o", True)]
+    names = ["equal phases", "opposite phases", "independent decay", "other channels", "fixed amplitude", "scaled amplitude"]
+    fig.legend(rows, names, loc="center", bbox_to_anchor=((l + 1.5 * a + gap) / COL, (b + a / 2) / h), labelspacing=0.5, handlelength=2.6)
     save(fig, "fig3_capacity")
 
 
@@ -224,29 +223,32 @@ def best_amplitude(e, Z):
     return np.array(out)
 
 
-EDGE = [pe.Stroke(linewidth=3.4, foreground="#21102b", alpha=0.75), pe.Normal()]      # keeps a white line visible on white
+EDGE = [pe.Stroke(linewidth=2.9, foreground="#21102b", alpha=0.75), pe.Normal()]      # keeps a white line visible on white
 
 
 def fig4():
-    a, b0, gap = 1.62, 0.41, 0.16; W, h = 1.28 + 3 * a + 2 * gap, b0 + 2 * a + 0.66; fig = plt.figure(figsize=(W, h)); frac = {-6: "1/64", -4: "1/16", -2: "1/4", 0: "1", 2: "4", 4: "16", 6: "64"}
-    for i, fam in enumerate(("separate", "signed")):
-        for j, (key, name) in enumerate((("exact", "exact"), ("shots_100000000", r"$10^8$ shots"), ("shots_1000000", r"$10^6$ shots"))):
-            ax = panel(fig, 0.52 + j * (a + gap), b0 + (1 - i) * (a + 0.43), a); box(ax)
-            g, e, Z = landscape(fam, key); gx, ex = np.linspace(g[0], g[-1], 300), np.linspace(e[0], e[-1], 300)
-            Zf = PchipInterpolator(g, PchipInterpolator(e, Z, axis=0)(ex), axis=1)(gx)
+    """One column: a channel in each column, exact values and two numbers of shots in the rows, so that all panels share their axes."""
+    a, l, b, gx, gy = 1.08, 0.53, 0.40, 0.16, 0.09; h = b + 3 * a + 2 * gy + 0.21; fig = plt.figure(figsize=(COL, h))
+    frac = {-6: "1/64", -4: "1/16", -2: "1/4", 0: "1", 2: "4", 4: "16", 6: "64", 8: "256"}
+    for j, fam in enumerate(("separate", "signed")):
+        for i, (key_, name) in enumerate((("exact", "exact"), ("shots_100000000", r"$10^8$ shots"), ("shots_1000000", r"$10^6$ shots"))):
+            ax = panel(fig, l + j * (a + gx), b + (2 - i) * (a + gy), a); ax.tick_params(which="both", direction="out")
+            g, e, Z = landscape(fam, key_); xx, ee = np.linspace(g[0], g[-1], 300), np.linspace(e[0], e[-1], 300)
+            Zf = PchipInterpolator(g, PchipInterpolator(e, Z, axis=0)(ee), axis=1)(xx)
             im = ax.imshow(Zf, origin="lower", aspect="auto", extent=(g[0], g[-1], e[0], e[-1]), cmap=MEMORY, vmin=0, vmax=45, interpolation="bilinear")
-            ax.contour(gx, ex, Zf, levels=[10, 20, 30, 40], colors="white", linewidths=1.0)
-            x = g[[0, -1]]; ax.plot(x, (0.5 if fam == "separate" else -0.5) * x, color="white", lw=2.2, ls=(0, (2.6, 1.2)),
-                                    path_effects=EDGE)
-            if j: ax.plot(g, best_amplitude(e, Z), "o", ms=5.2, mfc="white", mec="#21102b", mew=1.2, zorder=6, clip_on=False)
+            ax.contour(xx, ee, Zf, levels=[10, 20, 30, 40], colors="white", linewidths=0.8)
+            x = g[[0, -1]]; ax.plot(x, (0.5 if fam == "separate" else -0.5) * x, color="white", lw=1.8, ls=(0, (2.6, 1.2)), path_effects=EDGE)
+            if i: ax.plot(g, best_amplitude(e, Z), "o", ms=4.2, mfc="white", mec="#21102b", mew=1.0, zorder=6, clip_on=False)
             ax.set_xlim(g[0], g[-1]); ax.set_ylim(e[0], e[-1])
-            ax.set_yticks([-6, -4, -2, 0]); ax.set_yticklabels([frac[k] for k in (-6, -4, -2, 0)])
-            t = [k for k in frac if g[0] <= k <= g[-1]]; ax.set_xticks(t); ax.set_xticklabels([frac[k] for k in t])
-            letter(ax, "abcdef"[3 * i + j], f"{('Independent', 'Opposite')[i]}, {name}", dy=6)
-            ax.tick_params(labelleft=j == 0)
-            if j == 0: ax.set_ylabel(r"Input amplitude $\eta$")
-            if i: ax.set_xlabel(LOSS)
-    cbar(fig, im, [(0.52 + 3 * a + 2 * gap + 0.13) / W, b0 / h, 0.11 / W, (2 * a + 0.43) / h], UNITS, [0, 10, 20, 30, 40], horizontal=False)
+            ax.set_yticks([-6, -4, -2, 0], [frac[k] for k in (-6, -4, -2, 0)])
+            t = [k for k in frac if g[0] <= k <= g[-1]]; ax.set_xticks(t, [frac[k] for k in t])
+            ax.tick_params(labelleft=j == 0, labelbottom=i == 2)
+            ax.text(0.95 - 0.90 * j, 0.06, f"({'abcdef'[2 * i + j]}) {name}", transform=ax.transAxes, ha="left" if j else "right", va="bottom", fontsize=8, zorder=8,
+                    bbox=dict(boxstyle="round,pad=0.22,rounding_size=0.15", fc="white", ec="#d9d9d9", lw=0.8, alpha=0.95))
+            if i == 0: ax.set_title(N[fam], pad=4)
+            if i == 2: ax.set_xlabel(LOSS, va="baseline"); ax.xaxis.set_label_coords(0.5, -0.30)
+    fig.text(0.005, (b + 1.5 * a + gy) / h, r"Input amplitude $\eta$", rotation=90, ha="left", va="center", fontsize=9)
+    cbar(fig, im, [(l + 2 * a + gx + 0.08) / COL, b / h, 0.08 / COL, (3 * a + 2 * gy) / h], UNITS, [0, 10, 20, 30, 40], horizontal=False)
     save(fig, "fig4_landscape")
 
 

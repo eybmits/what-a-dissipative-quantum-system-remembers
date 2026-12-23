@@ -218,19 +218,19 @@ Figure~\ref{fig:modes} follows these modes as the loss grows. In (a) and (b) a p
 near the center is a mode that it loses. With independent decay stronger loss draws even the slowest modes to the center. With equal
 phases the slow modes first move inward as well, but at strong loss they return to the rim. Once the loss is strong, the modes split into two groups [Fig.~\ref{fig:modes}(c)]. Most of them, the bright modes, fade ever faster. The others, the dark modes, belong to the dark states and last ever longer.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig3_capacity.pdf}
-\caption{\textbf{Storing, writing and reading a memory.} Linear memory capacity, means over eight reservoirs, with independent decay (red) and
-collective decay with equal (navy) or opposite phases (purple). Solid lines use the fixed amplitude, dashed lines the scaled one of
-Sec.~\ref{sec:mixing}. (a)~Capacity over the first 300 delays against the loss rate. The other channels are gray. Exchange and gain and loss follow
-independent decay, and dephasing stays at zero. Equal phases and two groups end at $\gamma=64$, because at stronger loss their recall reaches past
-300 delays (Appendix~\ref{app:storing}). (b)~Exact calculation over all delays against the memory lifetime, which grows toward weak loss for
-independent decay and toward strong loss for opposite phases. (c)~Capacity over the first 300 delays recovered from a finite number of shots in each of
-three measurement settings, at weak loss for independent decay ($\gamma=1/32$) and at strong loss for collective decay ($\gamma=64$). Bands in (a) and
-(c) run from the 16th to the 84th percentile.}
+\includegraphics[width=\columnwidth]{figures/fig3_capacity.pdf}
+\caption{\textbf{Storing, writing and reading a memory.} Linear memory capacity, means over eight reservoirs. Error bars of the colored curves span the 16th to
+84th percentile. The scaled amplitude is defined in Sec.~\ref{sec:mixing}.
+(a)~First 300 delays, fixed amplitude. The gray curves are, from top to bottom at $\gamma=64$, two groups, pairwise decay, exchange together with
+gain and loss, which both follow independent decay, and dephasing at zero. Equal phases and two groups end at $\gamma=64$, because beyond it their recall reaches past 300 delays
+(Appendix~\ref{app:storing}).
+(b)~Exact calculation over all delays. The lifetime grows toward weak loss for independent decay and toward strong loss for opposite phases.
+(c)~First 300 delays, from a finite number of shots per measurement setting, with $\gamma=1/32$ for independent decay and
+$\gamma=64$ for collective decay.}
 \label{fig:results}
-\end{figure*}
+\end{figure}
 
 The reason is the quantum Zeno effect. Two spins in the dark state $|10\rangle-|01\rangle$ do not decay by themselves
 [Fig.~\ref{fig:concept}(b)]. This state is lost only if the couplings to the other spins first turn it into a bright state, one that
@@ -351,14 +351,15 @@ $10^6$ shots do with equal phases.
 Where strong loss is given, the right choice is thus a collective channel that is not mode-matched to the input. A modest number of shots can
 read it, while equal phases yield almost nothing and independent decay has almost no memory left.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics{figures/fig4_landscape.pdf}
-\caption{\textbf{A finite number of shots selects an input amplitude that falls with the lifetime.} Capacity over the first 300 delays with independent
-decay (a)--(c) and collective decay with opposite phases (d)--(f), means over four reservoirs. Panels (a) and (d) use exact expectation values. Thin white lines mark 10, 20, 30 and 40 units, dashed lines the scaled amplitude, and circles the best amplitude for a finite number of shots. The lifetime is longest at the left edge of (a)--(c) and
-at the right edge of (d)--(f).}
+\includegraphics[width=\columnwidth]{figures/fig4_landscape.pdf}
+\caption{\textbf{A finite number of shots selects an input amplitude that falls with the lifetime.} Capacity over the first 300 delays, means over
+four reservoirs, for exact expectation values (a),(b) and a finite number of shots (c)--(f). Thin white lines mark 10, 20, 30 and 40 units, dashed
+lines the scaled amplitude, and circles in (c)--(f) the best amplitude at each loss rate. The lifetime is longest at the left edge for independent decay and at the
+right edge for opposite phases.}
 \label{fig:landscape}
-\end{figure*}
+\end{figure}
 
 A measurement also destroys the state, so every shot restarts the reservoir and repeats the recent
 inputs~\cite{Mujal2023,Cindrak2024}. We count all repeated steps and compare the channels at the same total budget. At the fixed amplitude, opposite phases at strong loss reach nearly the
@@ -424,8 +425,10 @@ operators, and the map of one step is interpolated between seven or ten values o
 reservoirs, each with its own couplings and input stream. After a washout of $\max(800,60\gamma)$ steps we record the 45 features
 for 2000 training, 400 validation and 1600 test inputs. The readout is a least-squares fit with an intercept on the training and
 validation inputs, and $C_\tau$ is evaluated on the test inputs. Without any recall $C_\tau$ is about $1/1600$ there, so the sum
-over 300 delays has a noise floor of about 0.2 units. Figures show the mean over the eight reservoirs, with bands from the 16th to
-the 84th percentile, unless a caption states otherwise. Curves and maps are interpolated between the computed points for display only.
+over 300 delays has a noise floor of about 0.2 units. Figures show the mean over the eight reservoirs unless a caption states
+otherwise. The colors of Figs.~\ref{fig:modes}(c) and~\ref{fig:landscape} and the contour lines of Fig.~\ref{fig:landscape} are
+interpolated between the computed points for display only. The best amplitude is the vertex of a parabola through the best computed amplitude and its two
+neighbors.
 
 The features are the expectation values of $X_i$, $Y_i$, $Z_i$ and of the pairs $X_iX_j$, $Y_iY_j$, $Z_iZ_j$. Where a caption or the text speaks of an exact
 calculation, the capacities come from the equations of Appendix~\ref{sec:order} instead, which average over all inputs and need no training data.
