@@ -40,7 +40,7 @@ tar -xzf paper_v2/data/raw_results.tar.gz     # creates results/
 python paper_v2/figures/export_snapshot.py
 ```
 
-The revised version uses the same raw records and seven more, in `paper_pra/data/new_results.tar.gz`. Unpack both at the repository
+The revised version uses the same raw records and eight more, in `paper_pra/data/new_results.tar.gz`. Unpack both at the repository
 root, then run `python paper_pra/figures/make_figures.py` for Figs. 2 to 4 and `latexmk -pdf dissipation_qrc_pra.tex` in `paper_pra/`.
 
 ## Code
