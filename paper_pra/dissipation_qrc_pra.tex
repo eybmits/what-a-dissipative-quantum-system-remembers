@@ -78,8 +78,8 @@ states, the dark states. Strong loss then holds the memory in these states throu
 thus protects what it otherwise erases. A longer memory is harder to write, because more new inputs mix with the inputs already stored. We prove
 that, for long memories, the mean number of inputs combined in a stored signal grows as the memory lifetime times the fraction of the signal that
 each new input mixes with. We also prove that this number stays finite, however long the memory lasts, if the input amplitude falls as the inverse
-square root of the lifetime. Both theorems hold for classical and quantum reservoirs. An input that is too weak, however, leaves a faint signal, which takes many
-measurements to read. The form of the dissipation, the input amplitude and the measurement budget therefore have to be chosen together.
+square root of the lifetime. Both theorems hold, under stated conditions, for classical and quantum reservoirs whose state evolves linearly at each input. An input that is too weak, however,
+leaves a faint signal, which takes many measurements to read. The form of the dissipation, the input amplitude and the measurement budget therefore have to be chosen together.
 \end{abstract}
 
 \maketitle
@@ -96,7 +96,7 @@ measurements to read. The form of the dissipation, the input amplitude and the m
 excitations to the environment, so older inputs fade (paler bars).
 (b)~Two spins at strong loss. With independent decay each spin emits into its own environment, so the emissions escape and the memory
 leaks. With collective decay both emit into the same environment. In a dark state their emissions cancel there like two opposite waves, and the
-state stays. All figures were drawn with AI-assisted code.}
+state stays.}
 \label{fig:concept}
 \end{figure*}
 
@@ -125,17 +125,18 @@ as well, because a faint quantum signal takes many repeated measurements to reso
 Memory limits and the role of the input amplitude are known for classical
 reservoirs~\cite{JaegerESP2001,White2004,Ganguli2008,Jaeger2007Leaky}, and effects of noise and protected states for quantum
 ones~\cite{Kubota2023,Fry2023,Cheamsawat2025,Akshay2026}. Closest to our work, Ref.~\cite{Sannia2024} tunes the loss rate of the reservoir we study, Ref.~\cite{Cindrak2026} finds one trade-off between memory and nonlinearity across reservoir
-schemes, and Ref.~\cite{Akshay2026} reads a reservoir from a decoherence-free subspace to classify quantum states. Two recent works share
-tools with ours. Reference~\cite{Jeanfavre2026} computes with the same covariance equations how the capacity of an independently decaying
-spin reservoir divides among products of inputs, and Ref.~\cite{CaoResponse2026} follows inputs through the modes of spin reservoirs, one of
-them with collective decay into a waveguide. The Zeno protection of dark states and the benefit of a weak input for linear memory are established. It is
-open how protection, continued input and measurement together determine what a readout recovers.
+schemes, and Ref.~\cite{Akshay2026} reads a reservoir from a decoherence-free subspace to classify quantum states. Reference~\cite{Jeanfavre2026} computes exactly, with the covariance equations used here, how the capacity of a given reservoir
+divides among products of inputs, and Ref.~\cite{CaoResponse2026} links the modes of spin reservoirs, one with
+collective decay, to their performance on tasks. The Zeno protection of dark states,
+the rule for which inputs reach them~\cite{BeigeDriving2000,Zanner2022} and the benefit of a weak input for linear memory are established. We ask what happens as the
+memory becomes long. New here, to our knowledge, are the law by which the number of mixed inputs grows with the memory lifetime, the input scaling that keeps this number
+finite, and the finding that the phases of collective decay decide how strongly inputs mix.
 
 Here we show that the form of the dissipation decides how a memory is stored, written and read
 [Fig.~\ref{fig:concept}(a)]. First, loss can protect. When the spins decay collectively, the memory sits in dark states and lasts
 longer the stronger the loss (Sec.~\ref{sec:clock}). Second, a long memory is hard to write, because every new input mixes
-with the inputs already stored. We prove how the number of mixed inputs grows with the memory lifetime, and we prove that it stays finite if the input amplitude
-falls as the inverse square root of the lifetime. Both theorems hold for classical and quantum reservoirs. With exact expectation values, weakening the input of Ref.~\cite{Sannia2024} in this way
+with the inputs already stored. We prove how the number of mixed inputs grows, and that it stays finite if the input amplitude
+falls as the inverse square root of the lifetime. Both theorems hold, under stated conditions, for classical and quantum reservoirs. With exact expectation values, weakening the input of Ref.~\cite{Sannia2024} in this way
 more than doubles the capacity for recalling single inputs, for independent decay and for one form of collective decay (Sec.~\ref{sec:mixing}). Third, storing is not reading. An input that is too weak leaves a
 faint signal, and how much the measurements recover depends on how strongly the input moves the state in which the reservoir
 settles (Sec.~\ref{sec:price}). Where strong loss is given, collective decay is the better choice, provided that the input acts on the dark
@@ -302,7 +303,7 @@ only if the mixing weakens as the lifetime grows. Two choices achieve this, the 
 input.
 
 The phases decide whether an input reaches the dark states directly. We call an input field phase-matched to a collective channel if its
-strength on each spin follows the phase factor $c_i$ with which that spin decays. Such a field cannot connect two dark states, for the same reason that
+strength on each spin follows the phase factor $c_i$ with which that spin decays. Such a field cannot connect two dark states~\cite{BeigeDriving2000,Zanner2022}, for the same reason that
 these states do not decay. It acts on them only through virtually populated bright states. This action weakens as the loss
 grows, so new inputs hardly mix with the stored signal. Any other field acts on the dark states directly. The uniform field of Eq.~\eqref{eq:H} is phase-matched to the
 equal-phase channel and not to the opposite-phase channel. What counts is the part of the field that changes with the input. The capacity is large when this part is phase-matched and small
@@ -313,7 +314,7 @@ The second choice is a weaker input. A weak input is known to favor linear memor
   \nu=\frac{\eta^2}{\epsilon} . \label{eq:nu}
 \end{equation}
 To keep it fixed, the amplitude has to fall as the inverse square root of the lifetime. We call $\eta=\sqrt{\nu\epsilon}$ at fixed $\nu$ the scaled amplitude. Our second
-theorem, which also holds for classical reservoirs, shows that this choice keeps the mean order finite.
+theorem shows that this choice keeps the mean order finite.
 
 \begin{theorem}[Scaling limit, Appendix~\ref{app:gentle}]\label{thm:gentle}
 Let one step of a reservoir be a fixed rotation, an input-dependent rotation of amplitude $\eta$ and a leak at a small rate $\epsilon$, under the conditions of Appendix~\ref{app:gentle}. If $\epsilon\to0$ at fixed $\nu=\eta^2/\epsilon$, the memory lifetime grows without limit, while the
@@ -329,9 +330,7 @@ parameter, in close agreement with the exact five-spin calculation (Appendix~\re
 examples, one qubit and three spins.
 
 A long memory for single inputs therefore needs no dark states, because weak independent decay with the scaled amplitude reaches one too. What dark states add is a
-long memory under strong loss.
-
-An even weaker input raises the capacity further, but the signal shrinks with it, which matters once
+long memory under strong loss. An even weaker input raises the capacity further, but the signal shrinks with it, which matters once
 the number of shots is finite.
 
 \begin{figure}[t]
@@ -354,14 +353,14 @@ the variation of the feature with the inputs, so a fainter signal needs more sho
 
 Storing is therefore not reading [Fig.~\ref{fig:results}(d)]. The scaled amplitude, which falls as the inverse square root of the lifetime, recovers more than the fixed amplitude $\eta=1$ only beyond $10^4$ to $10^5$ shots (Appendix~\ref{app:reading}).
 With the better of the two amplitudes, independent decay at weak
-loss recovers more than both collective channels at strong loss, at every number of shots. The equal-phase channel is the extreme case. With exact expectation values its capacity exceeds 30 [Fig.~\ref{fig:results}(a)], yet
-$10^6$ shots recover only about 2.
+loss recovers more than both collective channels at strong loss, at every number of shots. The equal-phase channel is the extreme case. Its exact capacity exceeds 30 [Fig.~\ref{fig:results}(a)], yet
+$10^6$ shots recover about 2.
 
 What sets the size of the signal is the stationary state, in which the reservoir settles at a constant input. An input leaves a lasting trace only
 if it moves this state, and only the part of the change that lies on the slow modes, which fade last, is remembered. We call the size of this part, to first
 order in the input, the linear response, in the spirit of the link between memory and optical absorption of Ref.~\cite{Goetting2025}. At equal relaxation times, the same number
-of shots recovers a larger fraction of the capacity when the linear response is larger (Appendix~\ref{app:reading}). This holds across
-channels and, except for two-body loss, also across the reservoirs of one channel.
+of shots recovers a larger fraction of the capacity when the linear response is larger (Appendix~\ref{app:reading}). This holds across channels and, except for two-body loss, within
+each channel.
 
 This explains the equal-phase channel. Its phase-matched input reaches the dark states only through bright states. It therefore mixes little with the stored
 signal, which makes the capacity large. For the same reason it hardly moves the stationary state, which makes this capacity
@@ -371,20 +370,21 @@ $10^6$ shots do with equal phases (Appendix~\ref{app:reading}).
 A measurement also destroys the state, so every shot restarts the reservoir and repeats the recent inputs, which is called the rewinding
 protocol~\cite{Mujal2023,Cindrak2024}. We count all repeated steps and compare the channels at the same budget of $10^9$ reservoir steps for every output. At the
 fixed amplitude, opposite phases at strong loss reach nearly the capacity of weak independent decay. With the scaled amplitude, weak independent decay recovers more,
-34 against 21. At equally weak loss, however, the collective channels recover about as much as independent decay (Appendix~\ref{app:reading}).
+34 against 21. At equally weak loss, however, all three channels recover about the same (Appendix~\ref{app:reading}).
 
 Where strong loss is given, the right choice is thus a collective channel that is not phase-matched to the input. A modest number of shots can
-read it, while equal phases yield almost nothing and independent decay has almost no memory left. Where the loss is weak, such a channel does about as well as independent decay.
+read it, but yields almost nothing with equal phases at
+input amplitudes up to one, and independent decay has almost no memory left.
 
 How strong should the input be? Figure~\ref{fig:landscape} maps the capacity over the loss rate and the input amplitude. With exact
-expectation values the weakest inputs reach the largest capacity or come within 1 of it. With a finite number of shots they recover less, because their signal is faint. For a long lifetime
+expectation values the weakest inputs come within 1 of the largest capacity. With finitely many shots they recover less, because their signal is faint. For a long lifetime
 the best amplitude then falls as the inverse square root of the lifetime, because only the ratio $\nu$ of Eq.~\eqref{eq:nu} matters (Appendix~\ref{app:gentle}), and
 fewer shots shift it to stronger inputs. The form of the dissipation, the input amplitude and the number of shots therefore have to be chosen together.
 
 %======================================================================
 \section{Conclusion}
 \label{sec:conclusion}
-The form of the dissipation, and not only its rate~\cite{Sannia2024,Goetting2025}, shapes what a quantum reservoir remembers, as we have shown for reservoirs of
+The form of the dissipation, and not only its rate~\cite{Sannia2024,Goetting2025}, shapes what a quantum reservoir remembers, as we have shown for
 interacting spins. At strong loss it decides whether a memory survives. Independent decay erases it. With collective decay the memory sits in dark states, in which the
 emissions of the spins cancel, and there it lasts longer the stronger the loss. Loss then turns from the cause of forgetting into what protects the memory.
 
@@ -417,7 +417,7 @@ M.B. contributed to conception, methodology, software, analysis, visualization a
 I.F. and J.W. to methodology, interpretation and editing, and C.L.-P. and J.S. to supervision and conceptual development.
 
 \section*{Data availability}
-The data and code that support the findings of this article, and the derivation and computer checks of the three-spin limits, are openly
+The data and code that support the findings of this article, including the computer checks of the three-spin limits, are openly
 available~\cite{BaumannData2026}.
 
 \section*{Conflicts of interest}
@@ -425,7 +425,7 @@ The authors declare no conflict of interest.
 
 \section*{AI use disclosure}
 Claude Code (Anthropic, models Claude Opus 5.5 and 5.6) and OpenAI Codex assisted with drafting the text, with checks of derivations and
-references, and with code for simulation, verification and plotting. The authors directed this work, tested the results against independent
+references, and with code for simulation, verification and plotting. All figures were drawn with AI-assisted code, and none is an AI-generated image. The authors directed this work, tested the results against independent
 calculations and automated tests~\cite{BaumannData2026}, reviewed all output and take responsibility for the content.
 
 \appendix
@@ -543,7 +543,7 @@ covariance $G_k$ of the parts of order $k$, taken over all input histories, ther
   \label{eq:recursion}
 \end{equation}
 a recursion that Ref.~\cite{Jeanfavre2026} derives for state-affine systems in general. Here $V$ is the covariance of $A(u)m+b(u)$, the result of one step that starts from the stationary mean $m=\mathbb E\,r_t$. The $G_k$ add up to the covariance $\Sigma$ of the stored signal. For $F$ linearly independent features $y=Mr$,
-the total capacity is $F$, and the share of order $k$ is~\cite{Dambre2012}
+the total capacity is $F$, and the share of order $k$ is~\cite{Dambre2012,Jeanfavre2026}
 \begin{equation}
   P(D=k)=\frac1F\Tr\bigl[(M\Sigma M^\T)^{-1}MG_kM^\T\bigr] .
   \label{eq:share}
@@ -635,8 +635,8 @@ $s_0$. Equation~\eqref{eq:genfun} holds uniformly for complex $z$ in a disk arou
 differentiated at $z=1$. This raises the error to $O(1)$ and gives $\bar D=s\,\tmem+O(1)$.
 \end{proof}
 
-With opposite phases the inputs generate all rotations of the ten dark states, so conditions (1) and (2) hold. Spreading a stored signal over all of
-them takes hundreds of steps or more, so Theorem~\ref{thm:law} becomes accurate at long lifetimes. Of the 45 features, 33 combinations stay linearly independent on the
+We checked numerically, for all eight reservoirs, that the inputs generate all unitaries on the ten dark states with opposite phases, and on all five spins with
+independent decay. Conditions (1) and (2) therefore hold for both, and a direct calculation confirms condition (3). With opposite phases, spreading a stored signal over all dark states takes hundreds of steps or more, so Theorem~\ref{thm:law} becomes accurate at long lifetimes. Of the 45 features, 33 combinations stay linearly independent on the
 dark states, and the theorem covers these. The other 12 respond more weakly, as $1/\gamma$ or $1/\gamma^2$, and Theorem~\ref{thm:gentle} covers
 them as well.
 
@@ -755,10 +755,10 @@ $X_1$, and the range of delays that holds 90\% of their capacity grows in propor
 
 Both statements hold for four random sets of couplings and for all couplings close to them, each within 1/32 at the fixed amplitude and within 1/512
 at the scaled one. They follow from Theorems~\ref{thm:law} and~\ref{thm:gentle} and from finitely many inequalities, which a computer checks in interval
-arithmetic, that is, with rigorous error bounds. The derivation is in a note in the repository~\cite{BaumannData2026}.
+arithmetic, that is, with rigorous error bounds. The proof is in the Supplemental Material~\cite{SupplementalMaterial}, and the programs are in the repository~\cite{BaumannData2026}.
 
 Coherence, which shapes the performance of spin reservoirs in general~\cite{Palacios2024}, here carries the memory. When dephasing in the energy
-basis of the dark states erases it after every step, the variance of $X_1$ at the scaled amplitude falls as $1/\gamma^2$ instead of staying finite.
+basis of the dark states erases it after every step, the variance of $X_1$ at the scaled amplitude falls as $1/\gamma^2$ instead of staying finite~\cite{SupplementalMaterial}.
 
 %======================================================================
 \section{Numerical details}
@@ -792,7 +792,7 @@ about 160 at $\gamma=512$.
 Any independent decay that remains limits the relaxation time. We add the jump operators $\sqrt{\gamma_{\mathrm{ind}}}\,\sigma_i^-$ to a collective
 channel. At strong loss the mean decay rate of the slow modes is then
 \begin{equation}
-  \bar\kappa=\frac{\beta}{\gamma}+1.414\,\gamma_{\mathrm{ind}} ,
+  \bar\kappa=\frac{\beta}{\gamma}+\frac{140}{99}\,\gamma_{\mathrm{ind}} ,
   \label{eq:added}
 \end{equation}
 with $\beta=2.945$ for equal and $\beta=6.310$ for opposite phases. The first term follows from Eq.~\eqref{eq:reduced}, the second from
@@ -808,8 +808,9 @@ time $\trel$ therefore requires
 \end{equation}
 A ratio of $10^4$ allows 49 and 34 steps. At the best loss rate the full master equation gives the same relaxation times to within 3\%.
 
-A readable memory survives such residual decay. With opposite phases and $\eta=4/\sqrt\gamma$, $10^6$ shots recover a capacity of 9 at a ratio of 100
-($\gamma=32$), compared with 15 without residual decay ($\gamma=128$). Independent decay alone leaves 0.5 at $\gamma=16$.
+A readable memory survives such residual decay. With opposite phases and $\eta=4/\sqrt\gamma$, $10^6$ shots recover a capacity of 15 without residual decay
+($\gamma=128$), 14 at a ratio of 1000 ($\gamma=64$) and 9 at a ratio of 100 ($\gamma=32$). The residual decay alone recovers more at the same amplitudes, 19 and 10.
+Collective decay thus pays off not as an addition to weak loss, but where strong loss cannot be avoided. There, independent decay leaves only 0.5 ($\gamma=16$, $\eta=1$).
 
 \subsection{Writing}
 \label{app:writing}

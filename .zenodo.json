@@ -1,0 +1,18 @@
+{
+  "title": "Code and data for \"The Form of Dissipation Shapes What a Quantum Reservoir Remembers\"",
+  "upload_type": "software",
+  "description": "<p>Simulation code, raw results, figure scripts and interval certificates for the paper \"The Form of Dissipation Shapes What a Quantum Reservoir Remembers\" (arXiv:2608.14181). The README explains how to reproduce every figure and number.</p>",
+  "creators": [
+    {"name": "Baumann, Markus", "affiliation": "Ludwig-Maximilians-Universität München", "orcid": "0009-0007-3575-1006"},
+    {"name": "Fink, Itamar", "affiliation": "Ludwig-Maximilians-Universität München", "orcid": "0009-0000-2262-4445"},
+    {"name": "Wittmann, Johannes", "affiliation": "Ludwig-Maximilians-Universität München", "orcid": "0009-0009-9240-7257"},
+    {"name": "Linnhoff-Popien, Claudia", "affiliation": "Ludwig-Maximilians-Universität München", "orcid": "0000-0001-6284-9286"},
+    {"name": "Stein, Jonas", "affiliation": "Ludwig-Maximilians-Universität München", "orcid": "0000-0001-5727-9151"}
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "keywords": ["quantum reservoir computing", "dissipation", "dark states", "quantum Zeno effect", "memory capacity"],
+  "related_identifiers": [
+    {"identifier": "arXiv:2608.14181", "relation": "isSupplementTo", "scheme": "arxiv"}
+  ]
+}

@@ -11,7 +11,8 @@ relaxation    the relaxation time from the spectrum of the full master equation 
 shots         linear memory capacity over 300 delays with 10^6 shots per step and setting and the protocol of the
               amplitude map (run_amplitude_map.py): opposite phases at eta = 4 / sqrt(gamma) without residual decay
               (gamma = 128) and at the ratios 1000 (gamma = 64) and 100 (gamma = 32), and independent decay alone at
-              gamma = 16 and the fixed amplitude
+              gamma = 16 and the fixed amplitude, and at the two residual rates 0.064 and 0.32 with the amplitudes of
+              the ratios 1000 and 100
 
 Run with:  python experiments/run_residual_decay.py STAGE [--workers 3]   (resumes; up to half an hour each)
            python experiments/run_residual_decay.py --analyse
@@ -34,7 +35,7 @@ FACTORS = (0.5, 1.0, 2.0)                                       # loss rate over
 BEST = {"shared": (2.945, 1.414), "signed": (6.310, 1.414)}     # only to place the loss rates of the spectra
 SHOTS = 10 ** 6
 CASES = (("signed", 128.0, 0.0, 4 / 128 ** 0.5), ("signed", 64.0, 1e-3, 0.5), ("signed", 32.0, 1e-2, 4 / 32 ** 0.5),
-         ("separate", 16.0, 0.0, 1.0))
+         ("separate", 16.0, 0.0, 1.0), ("separate", 0.32, 0.0, 4 / 32 ** 0.5), ("separate", 0.064, 0.0, 0.5))
 
 
 def coefficients_case(task):

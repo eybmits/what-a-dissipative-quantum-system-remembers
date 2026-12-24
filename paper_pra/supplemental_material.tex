@@ -1,0 +1,229 @@
+% Supplemental Material of dissipation_qrc_pra.tex (REVTeX 4.2). Build: latexmk -pdf supplemental_material.tex
+\documentclass[aps,pra,twocolumn,superscriptaddress,longbibliography,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{HTML}{1F5FBF}
+\definecolor{citemagenta}{HTML}{C0157D}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citemagenta,urlcolor=linkblue]{hyperref}
+\usepackage{orcidlink}
+\hypersetup{pdftitle={Supplemental Material for The Form of Dissipation Shapes What a Quantum Reservoir Remembers},pdfauthor={Markus Baumann, Itamar Fink, Johannes Wittmann, Claudia Linnhoff-Popien, Jonas Stein}}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tmem}{t_{\mathrm{mem}}}
+\newcommand{\T}{\mathsf{T}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\Roman{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\bibfont}{\footnotesize}
+\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
+\raggedbottom
+
+\begin{document}
+
+\title{Supplemental Material for\\``The Form of Dissipation Shapes What a Quantum Reservoir Remembers''}
+
+\author{Markus Baumann\,\orcidlink{0009-0007-3575-1006}}
+\email[Contact author: ]{markus.baumann@campus.lmu.de}
+\affiliation{Quantum Applications and Research Laboratory (QAR-Lab), Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unchen, Germany}
+\affiliation{Mobile and Distributed Systems Group, Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unchen, Germany}
+\author{Itamar Fink\,\orcidlink{0009-0000-2262-4445}}
+\affiliation{Mobile and Distributed Systems Group, Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unchen, Germany}
+\author{Johannes Wittmann\,\orcidlink{0009-0009-9240-7257}}
+\affiliation{Mobile and Distributed Systems Group, Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unchen, Germany}
+\author{Claudia Linnhoff-Popien\,\orcidlink{0000-0001-6284-9286}}
+\affiliation{Quantum Applications and Research Laboratory (QAR-Lab), Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unchen, Germany}
+\affiliation{Mobile and Distributed Systems Group, Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unchen, Germany}
+\author{Jonas Stein\,\orcidlink{0000-0001-5727-9151}}
+\affiliation{Quantum Applications and Research Laboratory (QAR-Lab), Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unchen, Germany}
+\affiliation{Mobile and Distributed Systems Group, Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unchen, Germany}
+
+\date{December 24, 2026}
+
+\begin{abstract}
+We prove the two limits for three spins at strong loss that Appendix C 2 of the paper states, one at the fixed and one at the scaled input amplitude. The proof uses Theorems 1 and 2 of the paper. Their conditions
+become finitely many strict inequalities, which a computer checks with rigorous error bounds.
+\end{abstract}
+
+\maketitle
+
+\section{Statement}
+\label{sec:statement}
+Three spins evolve under the Hamiltonian of the paper,
+\begin{equation}
+  H(u)=\sum_{i<j}J_{ij}X_iX_j+\tfrac12\sum_i\bigl\{Z_i+\bigl[\tfrac32+\eta(u-\tfrac12)\bigr]X_i\bigr\},
+  \label{eq:H}
+\end{equation}
+with inputs $u=0$ or 1 at random, steps of length $\Delta t=1/2$ and the jump operator
+$\sqrt\gamma\,(\sigma_1^--\sigma_2^--\sigma_3^-)$. The readout measures $X_1$. We take the four sets of couplings of Table~\ref{tab:couplings}, drawn at
+random from $[-1,1]$, and all couplings in a box around each of them, in which every $J_{ij}$ differs from its central value by at most $\delta$.
+As the loss rate $\gamma$ grows, two limits hold.
+\begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=2pt,topsep=3pt]
+\item At the fixed amplitude $\eta=1$, with $\delta=1/32$, the distribution of $D/\gamma$, where $D$ is the order of the signal in $X_1$, becomes exponential, and the
+  variance of $X_1$ falls as $1/\gamma$.
+\item At the scaled amplitude $\eta=8/\sqrt\gamma$, with $\delta=1/512$, the share of single inputs in the capacity of $X_1$ converges to a positive value. The
+  range of delays that holds 90\% of their capacity grows in proportion to $\gamma$.
+\end{enumerate}
+Both are limits for each set of couplings. They do not give a loss rate from which on they are accurate.
+
+\begin{table}[b]
+\caption{The four sets of couplings, rounded to four decimals, and the limits at the center of each box: the mean order $\bar D$ at the fixed amplitude, and the share of single inputs and
+the range $\tau_{90}$ of delays that holds 90\% of their capacity at the scaled amplitude.}
+\label{tab:couplings}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$J_{12}$ & $J_{13}$ & $J_{23}$ & $\bar D/\gamma$ & Share & $\tau_{90}/\gamma$\\
+\hline
+$-0.2421$ & $\phantom{-}0.6290$ & $\phantom{-}0.2516$ & 0.0127 & 0.809 & 0.501\\
+$-0.0508$ & $-0.7898$ & $-0.4236$ & 0.0109 & 0.293 & 0.177\\
+$\phantom{-}0.0276$ & $\phantom{-}0.2640$ & $-0.0158$ & 0.0163 & 0.085 & 0.237\\
+$\phantom{-}0.5766$ & $\phantom{-}0.9840$ & $\phantom{-}0.9171$ & 0.0075 & 0.141 & 0.503\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\section{One step at strong loss}
+\label{sec:step}
+Both proofs start from the same expansion of one step in $\epsilon=1/\gamma$. The jump operator annihilates three states, the dark states
+\begin{equation}
+  |000\rangle,\quad \frac{|010\rangle-|001\rangle}{\sqrt2},\quad \frac{2|100\rangle+|010\rangle+|001\rangle}{\sqrt6} .
+  \label{eq:dark}
+\end{equation}
+The dissipation leaves the nine linearly independent operators on them unchanged, and all other operators decay. As in Appendix A 2 of the paper, $\mathcal P$ projects onto these nine
+operators, $\mathcal D$ is the dissipator at unit loss rate, and $\mathcal H(u)$ is the commutator with $H(u)$. We write
+\begin{equation}
+  G(u)=\mathcal P\mathcal H(u)\mathcal P,\quad K(u)=-\mathcal P\mathcal H(u)\,\mathcal D^{-1}\mathcal H(u)\mathcal P
+  \label{eq:GK}
+\end{equation}
+for the motion within the dark states and for the leak.
+
+Let $\mathcal E(u)$ be one step of the full master equation. It acts on the dark part of the state as
+\begin{equation}
+  \mathcal P\mathcal E(u)\mathcal P=e^{\Delta t\,[G(u)+\epsilon K(u)]}+O(\epsilon^2) .
+  \label{eq:slowstep}
+\end{equation}
+To see this, let $\mathcal P_\epsilon=\mathcal P+\epsilon\mathcal P_1+\dots$ project onto the nine slowest modes of the full generator. The other modes decay
+at rates of order $\gamma$, so after one step they are exponentially small. The first-order change of the projection obeys $\mathcal P\mathcal P_1\mathcal P=0$ and therefore
+drops out of Eq.~\eqref{eq:slowstep}. The bright part of the state is of order $\epsilon$. It enters the dark part of the next step only through $\mathcal P\mathcal P_1$, that is, at order
+$\epsilon^2$.
+
+Let the vector $r$ hold the eight coordinates of the dark part in an orthonormal basis of traceless operators, measured from the equal mixture $\rho_{\mathrm D}$ of
+the three dark states. Equation~\eqref{eq:slowstep} then becomes the step that Theorem 1 assumes,
+\begin{equation}
+  r\to\bigl[O(u)+\epsilon A_1(u)\bigr]r+\epsilon\,b_1(u)+O(\epsilon^2) .
+  \label{eq:affine}
+\end{equation}
+The rotation $O(u)$ comes from $G(u)$ alone, and $A_1(u)$ and $b_1(u)$ are the first-order effect of the leak on $r$ and on $\rho_{\mathrm D}$. On the dark states $X_1$ has the
+eigenvalues 0 and $\pm\sqrt{2/3}$, so the vector $a$ of its coordinates has $a^\T a=4/3$. The signal in $X_1$ is $a^\T r$ up to corrections that vanish
+relative to it.
+
+Both theorems also assume that the memory fades for every small $\epsilon>0$. This follows from their conditions. The map $\mathcal T$, which advances a covariance by one
+step, takes covariances to covariances, so its spectral radius is itself an eigenvalue. It tends to one as $\epsilon\to0$, and under the conditions every eigenvalue close to one lies inside the unit circle.
+
+\section{Fixed amplitude}
+\label{sec:fixed}
+At $\eta=1$ the inputs $u=0$ and 1 give two different rotations $O(0)$ and $O(1)$. We check the three conditions of Theorem 1 on the $d=8$ coordinates, beginning with
+the second, because the first follows from it.
+
+Condition (2) requires that the inputs rotate the signal into all directions. If the average of $O(0)XO(0)^\T$ and $O(1)XO(1)^\T$ equals $X$, then each of them equals $X$, because both have
+the same norm as $X$. It is therefore enough that the map
+\begin{equation}
+  X\mapsto\tfrac12\bigl(X-O(0)XO(0)^\T,\;X-O(1)XO(1)^\T\bigr)
+  \label{eq:stack}
+\end{equation}
+has a smallest singular value $\sigma>0$ on the traceless symmetric matrices. The computer divides the box into small cells and bounds $\sigma$ from below at the center of each. Within a cell of half-width $\delta'$ the
+Hamiltonian changes by at most $3\delta'$ in operator norm. Each rotation then changes by at most $3\delta'$ and $\sigma$ by at most $\sqrt{18}\,\delta'$. The bound at the center is larger than this in every cell.
+
+Condition (1) requires that the mean step forgets. Suppose that the mean rotation had an eigenvalue of modulus one, with the eigenvector $x$. Both rotations would then multiply $x$ by the same phase. The real part of $xx^\dagger$ would be
+a symmetric matrix of rank one or two that both leave unchanged, against condition (2).
+
+Condition (3) requires that the leak removes and the input writes. The strength $g$ of the leak and the fraction $s_0$ of the signal that each input mixes with are
+\begin{equation}
+  \begin{aligned}
+    g&=-\frac18\sum_{u=0,1}\Tr\bigl[A_1(u)\,O(u)^\T\bigr],\\
+    s_0&=\frac1{32}\Tr\bigl[\bigl(O(1)-O(0)\bigr)\bigl(O(1)-O(0)\bigr)^\T\bigr] .
+  \end{aligned}
+  \label{eq:gs}
+\end{equation}
+The computer encloses both on every cell and finds $g>0$ and $s_0>0$.
+
+The writing strength $v$ follows from an energy argument. The stationary mean is $\epsilon m_1$ to leading order, and one step moves it by $\epsilon z(u)$ with
+\begin{equation}
+  z(u)=\bigl[O(u)-1\bigr]m_1+b_1(u),\qquad z(0)=-z(1),
+  \label{eq:z}
+\end{equation}
+because the two steps leave the mean unchanged on average. Hence $v=z^\T z$. Let $e(u)$ hold the coordinates of the Hamiltonian $H(u)$ restricted to the dark states. The rotation $O(u)$ conserves this energy, so the first term of $z(u)$ drops out and
+\begin{equation}
+  e(u)^\T z(u)=\Delta t\Tr\bigl[H(u)\,K(u)\rho_{\mathrm D}\bigr] .
+  \label{eq:energy}
+\end{equation}
+The input therefore writes, $v>0$, if for one of the two inputs the leak changes the mean energy of the equal mixture. The computer finds this on every cell.
+
+All conditions hold, and Theorem 1 applies with the lifetime $\tmem=\gamma/g$ to leading order. The distribution of $D/\gamma$ becomes exponential with the mean $s_0/g$, and the variance of $X_1$ is
+\begin{equation}
+  \operatorname{Var}X_1=\frac{v}{6g}\,\frac1\gamma
+  \label{eq:varfixed}
+\end{equation}
+to leading order. This proves limit (a).
+
+\section{Scaled amplitude}
+\label{sec:scaled}
+At $\eta=8/\sqrt\gamma$ the ratio $\nu=\eta^2\gamma$ is 64, and both inputs give the same rotation $O_0$ to leading order. Theorem~2 then applies under two conditions, which we state in the
+eigenbasis of the Hamiltonian at the mean input, restricted to the dark states. Let $E_i$ be its three energies.
+
+The rotation $O_0$ keeps the populations of the three energy states, which are two independent coordinates because their sum is fixed. It turns
+the coherence of each pair of states in its own plane by the angle ${\Delta t(E_i-E_j)}$. The computer shows that the six phase factors
+$e^{\pm i\Delta t(E_i-E_j)}$ differ from each other and from one. The symmetric matrices that commute with $O_0$ then form a space of six dimensions, three for the covariances of
+the populations and one for each plane.
+
+Condition (1) requires that the memory fades in the limit. On this space, with $\Pi$ and $\mathcal Q_z$ as in the paper, $\Pi\mathcal Q_1\Pi$ is a matrix with six rows and columns. The computer shows on every cell that its symmetric part is positive definite, so all its
+eigenvalues have a positive real part.
+
+Condition (2) requires that the input writes. The stationary mean $m_0$ commutes with the restricted Hamiltonian and is fixed by the three populations $p_i$. On the dark states the input field is proportional to $X_1$, because $X_1-X_2-X_3$ vanishes
+there. A weak input turns the populations into a coherence of size proportional to
+\begin{equation}
+  |p_i-p_j|\,|\langle i|X_1|j\rangle| .
+  \label{eq:writes}
+\end{equation}
+The computer finds a pair of states for which this is positive on every cell.
+
+The share of single inputs follows. By Theorem 2 the covariance $S(z)$ of the stored signal converges. Its part of order one is $G_1=\lim_{z\to0}S(z)/z$, and the full covariance is $\Sigma=S(1)$. The share of single inputs in the capacity of $X_1$ therefore tends to
+\begin{equation}
+  \frac{a^\T G_1a}{a^\T\Sigma\,a} .
+  \label{eq:sharelimit}
+\end{equation}
+It is positive, because in the plane of a pair with a positive value~\eqref{eq:writes} $G_1$ is a positive multiple of the identity and $X_1$ has a component. All other contributions are nonnegative.
+
+The range of delays needs one more step. For inputs with two values, every function of a single input is linear in it, so the share of single inputs is the linear memory. The averaging over $O_0$ in the proof of Theorem 2 also gives the fraction of it that lies beyond the delay $t\gamma$,
+\begin{equation}
+  F(t)=\frac{a^\T\bigl[e^{-t\,\Pi\mathcal Q_0\Pi}G_1\bigr]a}{a^\T G_1a} .
+  \label{eq:tail}
+\end{equation}
+This function starts at 1 and tends to 0. It never increases, because it is a limit of sums of nonnegative terms, and it is analytic. It therefore crosses 0.1 at exactly one time $t_{90}$, and the range of delays that holds 90\% of the capacity grows as $t_{90}\gamma$. This
+proves limit (b).
+
+\section{Coherence carries the memory}
+\label{sec:coherence}
+At the scaled amplitude an input first writes a coherence between energy states [Eq.~\eqref{eq:writes}]. What happens if this coherence is erased after every step? We return the bright part of the state to the dark states with $\mathcal P$ after every step and then
+dephase the state in the energy basis.
+
+Only the populations remain, and they follow a slow dynamics at the rate $\epsilon$. To first order in $\eta$ an input changes only coherences, and terms of order $\eta^2$ are the same for both inputs. The populations therefore depend on the input only through terms of order
+$\eta\,\epsilon$ and $\eta^3$, that is, $\epsilon^{3/2}$. Each input adds a variance of order $\epsilon^3$, and over a lifetime of order $1/\epsilon$ this gives $\epsilon^2$. The variance of $X_1$ falls as $1/\gamma^2$.
+
+A calculation with the full master equation confirms this for all four sets of couplings. From $\gamma=2^{10}$ to $2^{14}$ the variance falls by a factor of about 250 with the dephasing, close to $4^4=256$, and changes by less than 4\%
+without it.
+
+\section{Computer checks}
+\label{sec:checks}
+The programs compute in ball arithmetic (Arb through python-flint 0.9.0). Every number is a ball that encloses the exact value, and all rounding errors are included, so an inequality that holds for the balls is proved. The boxes are divided into 64 to 512 cells, which together fill them completely. A second
+program, in ordinary floating-point arithmetic, shares no routine with the first. It builds the full step at finite loss rates, extrapolates to infinite loss and agrees with the values at the centers of the boxes. All programs, their inputs and their outputs are
+available~\cite{BaumannData2026}.
+
+\bibliography{references}
+
+\end{document}
