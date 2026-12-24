@@ -71,15 +71,14 @@
 \date{December 24, 2026}
 
 \begin{abstract}
-A quantum reservoir computer stores its past inputs in the state of a driven quantum system. Dissipation sets how long they last, and its
-rate is the usual control. Here we show, for reservoirs of interacting spins, that the form of the dissipation decides whether a memory survives strong loss.
-When the spins decay independently, stronger loss shortens the memory. When they decay collectively, their emissions cancel in certain joint
-states, the dark states. Strong loss then holds the memory in these states through the quantum Zeno effect, and stronger loss prolongs it. Loss
-thus protects what it otherwise erases. A longer memory is harder to write, because more new inputs mix with the inputs already stored. We prove
-that, for long memories, the mean number of inputs combined in a stored signal grows as the memory lifetime times the fraction of the signal that
-each new input mixes with. We also prove that this number stays finite, however long the memory lasts, if the input amplitude falls as the inverse
-square root of the lifetime. Both theorems hold, under stated conditions, for classical and quantum reservoirs whose state evolves linearly at each input. An input that is too weak, however,
-leaves a faint signal, which takes many measurements to read. The form of the dissipation, the input amplitude and the measurement budget therefore have to be chosen together.
+Every system that processes a stream of information has to keep the past while the present keeps arriving. In a quantum reservoir computer, dissipation sets how long the past
+lasts, and its rate is the usual control. Here we show, for interacting spins, that the form of the dissipation decides whether a memory survives strong loss. When the spins decay
+independently, strong loss erases the memory. When they decay collectively, their emissions can cancel, and strong loss holds the memory in such dark states through the quantum Zeno effect. Loss
+then protects what it otherwise erases. A long memory has a price, because every new input mixes with the inputs already stored. We prove a simple law for how this
+mixing grows with the memory lifetime, and we prove how to limit it. If the input amplitude falls as the inverse square root of the lifetime, the mixing stays finite, however long
+the memory lasts. Both theorems hold, under stated conditions, for classical and quantum reservoirs. An input that is too weak, however, takes many
+measurements to read. The form of the dissipation, the input amplitude and the measurement budget therefore have to be chosen together. Dissipation thus turns from
+a limit on memory into a tool for designing it.
 \end{abstract}
 
 \maketitle
