@@ -92,11 +92,11 @@ measurements to read. The form of the dissipation, the input amplitude and the m
 \centering
 \includegraphics[width=0.885\textwidth]{figures/fig1_concept.pdf}
 \caption{\textbf{A quantum reservoir is a memory, and the form of the dissipation matters.}
-(a)~Interacting spins store the inputs in their state, and a linear readout recovers them. The spins also
-lose excitations to the environment, so older inputs fade (paler bars).
-(b)~Two spins at strong loss. With independent decay each spin emits into its own environment, so every emission escapes and the memory
-leaks. With collective decay both emit into the same environment. In a dark state their emissions meet there like two opposite waves and cancel, so
-nothing gets out and the state stays. All figures were drawn with AI-assisted code.}
+(a)~Interacting spins store the inputs (bars, time runs from left to right), and a linear readout recovers them. The spins also lose
+excitations to the environment, so older inputs fade (paler bars).
+(b)~Two spins at strong loss. With independent decay each spin emits into its own environment, so the emissions escape and the memory
+leaks. With collective decay both emit into the same environment. In a dark state their emissions cancel there like two opposite waves, and the
+state stays. All figures were drawn with AI-assisted code.}
 \label{fig:concept}
 \end{figure*}
 
@@ -105,9 +105,10 @@ fixed dynamical system, and a trained weighted sum of measured quantities, the l
 output~\cite{Maass2002,JaegerESP2001}. In quantum reservoir computing (QRC) the driven system is quantum
 mechanical~\cite{Fujii2017}. A reservoir has to forget its initial state, which is called the echo state property, and its old inputs, which is called fading
 memory~\cite{Maass2002,JaegerESP2001}. In a quantum reservoir dissipation provides both~\cite{ChenNurdin2019}. Dissipation has therefore become a resource for
-QRC~\cite{ChenNurdin2019,Chen2020,Sannia2024,Ricci2026,Domingo2023,Goetting2025,Mujal2023,Franceschetto2026,KobayashiFeedback2024,Cindrak2024,Sannia2026Memory,Paparelle2026}.
-Some reservoirs perform best at an intermediate loss rate~\cite{Sannia2024,Goetting2025}, and input, interactions and loss
-rate can be optimized together~\cite{MartinezPenaPRL2021,Baumann2026}. The form of the dissipation, how the environment acts
+QRC~\cite{ChenNurdin2019,Chen2020,Sannia2024,Ricci2026,Domingo2023,Goetting2025,Sannia2026Memory}, and measurement, feedback and restarts
+also control its memory~\cite{Mujal2023,Franceschetto2026,KobayashiFeedback2024,Cindrak2024,Paparelle2026}.
+Some reservoirs perform best at an intermediate loss rate~\cite{Sannia2024,Goetting2025} or near a dynamical phase
+transition~\cite{MartinezPenaPRL2021}, and input, interactions and loss rate can be optimized together~\cite{Baumann2026}. The form of the dissipation, how the environment acts
 and not only how strongly, is a separate design choice that can prepare and protect quantum
 states~\cite{Poyatos1996,Verstraete2009,Pastawski2011,Harrington2022}. Which traces of the past does each form of
 dissipation keep?
@@ -119,7 +120,7 @@ state that decays, but stronger loss slows this leak, the dissipative quantum Ze
 A long-lived state is not yet a usable memory, because each new input changes the state that stores the past. A signal that
 first depends on one input comes to depend on products of several inputs. This mixing of inputs makes the reservoir nonlinear, which some
 tasks need, but it reduces the capacity for recalling single inputs~\cite{Dambre2012,Inubushi2017,Cindrak2026}. Reading has a cost
-as well, because a faint quantum signal takes many repeated measurements to resolve~\cite{Mujal2023,Cindrak2024,Hu2023}.
+as well, because a faint quantum signal takes many repeated measurements to resolve~\cite{Mujal2023,Hu2023}.
 
 Memory limits and the role of the input amplitude are known for classical
 reservoirs~\cite{JaegerESP2001,White2004,Ganguli2008,Jaeger2007Leaky}, and effects of noise and protected states for quantum
@@ -230,12 +231,12 @@ split into two kinds [Fig.~\ref{fig:modes}(c)]. Most of them, the bright modes, 
 \caption{\textbf{Storing, writing and reading a memory.}
 A capacity of 1 is one past input recalled perfectly. Equal and opposite refer to the phases of collective decay. Filled symbols stand for the fixed input
 amplitude $\eta=1$ and open symbols for the scaled one, $\eta=\sqrt\gamma$ with independent and $1/\sqrt\gamma$ with collective decay. Except in (b), symbols are means over eight reservoirs, with bars from the 16th to 84th percentile.
-(a)~Stronger loss erases the memory with independent decay, but not with equal or opposite phases. The gray curves are, from top to bottom at $\gamma=64$,
-two groups, two-body loss, incoherent hopping together with gain and loss, and dephasing at zero. Equal phases and two groups end at $\gamma=64$, because their memory then
-outlasts the 300 delays counted (Appendix~\ref{app:storing}).
-(b)~A long memory mixes many inputs into every stored signal. Their mean number, the mean order $\bar D$, follows Theorem~\ref{thm:law} at long lifetimes. Each symbol is one reservoir at one loss rate, with two reservoirs at the two longest lifetimes.
-(c)~In an exact calculation over all delays, a very long memory recalls little at the fixed amplitude and about 40 inputs at the scaled one.
-(d)~More shots recover more of the memory, here for 300 delays, with $\gamma=1/32$ for independent decay and 64 for collective decay. Equal phases, which store the most in (a), are the hardest to read.}
+(a)~Stronger loss erases the memory with independent decay, but not with equal or opposite phases. With opposite phases the capacity falls beyond $\gamma=64$, as more inputs mix. The gray curves are, from top to bottom at $\gamma=64$,
+two groups, two-body loss, incoherent hopping together with gain and loss, and dephasing at zero. Equal phases and two groups end at $\gamma=64$, where their memory outlasts the 300 delays counted.
+(b)~A long memory mixes many inputs into every stored signal. Their mean number, the mean order $\bar D$, follows Theorem~\ref{thm:law} at long lifetimes. Symbols are single reservoirs, two at the two longest lifetimes.
+(c)~Calculated exactly over all delays, a very long memory recalls little at the fixed amplitude and about 40 inputs at the scaled one.
+(d)~More shots recover more, here for 300 delays with the rewinding protocol
+(Appendix~\ref{sec:methods-sampling}), $\gamma=1/32$ for independent and 64 for collective decay. Equal phases, which store the most in (a), are the hardest to read.}
 \label{fig:results}
 \end{figure*}
 
@@ -307,7 +308,7 @@ grows, so new inputs hardly mix with the stored signal. Any other field acts on 
 equal-phase channel and not to the opposite-phase channel. What counts is the part of the field that changes with the input. The capacity is large when this part is phase-matched and small
 when it is not, whatever the constant part (Appendix~\ref{app:writing}). This explains why only one of the two collective channels doubles its capacity at the fixed amplitude.
 
-The second choice is a weaker input. A weak input is known to favor linear memory~\cite{Jaeger2007Leaky,Inubushi2017,Cindrak2026}, and Theorem~\ref{thm:law} tells how weak it has to be. The fraction $s$ grows as $\eta^2$, and the lifetime grows as $1/\epsilon$, where the leak rate $\epsilon$ sets how fast the stored signal decays. The mixing is therefore set by a single ratio,
+The second choice is a weaker input. A weak input is known to favor linear memory~\cite{Dambre2012,Inubushi2017}, and Theorem~\ref{thm:law} tells how weak it has to be. The fraction $s$ grows as $\eta^2$, and the lifetime grows as $1/\epsilon$, where the leak rate $\epsilon$ sets how fast the stored signal decays. The mixing is therefore set by a single ratio,
 \begin{equation}
   \nu=\frac{\eta^2}{\epsilon} . \label{eq:nu}
 \end{equation}
@@ -330,8 +331,8 @@ examples, one qubit and three spins.
 A long memory for single inputs therefore needs no dark states, because weak independent decay with the scaled amplitude reaches one too. What dark states add is a
 long memory under strong loss.
 
-An even weaker input raises the capacity further, but the signal shrinks with it. This costs nothing as long as expectation
-values are exact. In an experiment they are not.
+An even weaker input raises the capacity further, but the signal shrinks with it, which matters once
+the number of shots is finite.
 
 \begin{figure}[t]
 \centering
@@ -341,7 +342,7 @@ Darker colors mean that more past inputs are recalled.
 (a),(b)~With exact expectation values the weakest inputs are the best or nearly the best.
 (c)--(f)~With a finite number of shots a very weak input recovers less, because its signal is faint. For a long memory the best amplitude, marked by circles, therefore lies in between. It falls as the
 memory gets longer, toward the left edge for independent decay and toward the right edge for opposite phases.
-Dashed lines show the scaled amplitude, and thin white lines mark a capacity of 10, 20, 30 and 40. All values are means over four reservoirs and count the first 300 delays.}
+Dashed lines show the scaled amplitude, and thin white lines mark a capacity of 10, 20, 30 and 40. All values are means over four reservoirs for 300 delays, without rewinding (Appendix~\ref{sec:methods-sampling}).}
 \label{fig:landscape}
 \end{figure}
 
@@ -396,8 +397,8 @@ Storing is not reading, however, because an input that is too weak leaves a fain
 spins decay with equal phases, an input that acts equally on all spins reaches the dark states only indirectly. At strong loss and a fixed input amplitude this form of decay stores the most and is the
 hardest to read. When some spins decay with the opposite phase, the input acts on the dark states directly, and the signal can be read but mixes with new inputs. Where the
 loss can be made weak, independent and collective decay perform alike, and a weakened input recovers the most, once there are enough measurements. Where strong loss
-is given, as for emitters that share a waveguide or a cavity, collective decay keeps a readable memory that independent decay loses, provided that the input acts on the
-dark states directly.
+is given, as for emitters that share a waveguide or a cavity, collective decay keeps a readable memory
+that independent decay loses, if the input acts on the dark states directly.
 
 Three limits remain. Our calculations cover three to six spins, and in larger reservoirs the measured values can depend so weakly on the input that exponentially many
 measurements are needed~\cite{Sannia2025Concentration}. Residual independent decay limits how long the dark states protect a memory. We study the recall of single inputs,
@@ -408,19 +409,24 @@ still be read? How should an input be shaped to reach the dark states? Does the 
 conditions explicitly, so they can be tested on other reservoirs.
 
 \begin{acknowledgments}
-We thank LMU Munich for institutional support. M.B. contributed to conception, methodology, software, analysis, visualization and writing,
-I.F. and J.W. to methodology, interpretation and editing, and C.L.-P. and J.S. to supervision and conceptual development. The authors declare
-no competing interests.
+We thank LMU Munich for institutional support.
 \end{acknowledgments}
+
+\section*{Author contributions}
+M.B. contributed to conception, methodology, software, analysis, visualization and writing,
+I.F. and J.W. to methodology, interpretation and editing, and C.L.-P. and J.S. to supervision and conceptual development.
+
+\section*{Data availability}
+The data and code that support the findings of this article, and the derivation and computer checks of the three-spin limits, are openly
+available~\cite{BaumannData2026}.
+
+\section*{Conflicts of interest}
+The authors declare no conflict of interest.
 
 \section*{AI use disclosure}
 Claude Code (Anthropic, models Claude Opus 5.5 and 5.6) and OpenAI Codex assisted with drafting the text, with checks of derivations and
 references, and with code for simulation, verification and plotting. The authors directed this work, tested the results against independent
 calculations and automated tests~\cite{BaumannData2026}, reviewed all output and take responsibility for the content.
-
-\section*{Data availability}
-The data and code that support the findings of this article, and the derivation and computer checks of the three-spin limits, are openly
-available~\cite{BaumannData2026}.
 
 \appendix
 % no single lines at column breaks, no formulas broken at the equals sign
@@ -438,7 +444,7 @@ This appendix describes the simulations, the decay rates of the modes and the sa
 \label{sec:methods-shapes}
 We use the field strength $h=1/2$, steps of length $\Delta t=1/2$, inputs $u$ drawn uniformly from $[0,1]$ and couplings $J_{ij}$ drawn
 uniformly from $[-1,1]$. Every channel uses the same eight reservoirs, each with its own couplings and input stream. Figures show the mean
-over these reservoirs unless a caption states otherwise.
+over these reservoirs unless a caption states otherwise. The simulation code was written with AI assistance.
 
 The 45 features are the expectation values of $X_i$, $Y_i$, $Z_i$ and of the pairs $X_iX_j$, $Y_iY_j$, $Z_iZ_j$. We discard the first
 $\max(800,60\gamma)$ steps, in which the reservoir forgets its initial state, and record the features for 2000 training, 400 validation and 1600 test inputs. The readout is a least-squares fit with an
