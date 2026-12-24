@@ -23,7 +23,7 @@ MARK = {"separate": "s", "shared": "o", "signed": "D"}                         #
 N = {"separate": "independent decay", "exchange": "exchange", "gainloss": "gain and loss", "dephasing": "dephasing",
      "pair": "pairwise decay", "signed": "opposite phases", "groups": "two groups", "shared": "equal phases"}
 ORDER = ("separate", "shared", "signed", "dephasing", "groups", "pair", "exchange", "gainloss")
-LOSS, UNITS, STEPS = r"Loss rate $\gamma$", "Capacity (units)", "(steps)"
+LOSS, UNITS, STEPS = r"Loss rate $\gamma$", "Capacity", "(steps)"
 DASH = (0, (3.0, 1.3))
 ramp = lambda name, stops: mc.LinearSegmentedColormap.from_list(name, stops)
 RAMP = {"separate": ramp("terra", ["#f7d9cf", "#e79a84", "#c8553d", "#8d2f1d", "#4f150b"]),

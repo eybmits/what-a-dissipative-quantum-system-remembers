@@ -8,15 +8,15 @@ dissipation decides whether a memory survives strong loss, and how it is stored,
 
 - **Storing.** With collective decay, the quantum Zeno effect holds the memory in dark states, and it lasts longer
   the stronger the loss.
-- **Writing.** Two theorems. The mixing law gives the number of inputs that mix into a stored signal, and the
-  scaling limit shows that a weaker input, scaled to the lifetime, keeps this number fixed however long the memory
-  lasts.
+- **Writing.** Two theorems. The first gives the mean number of inputs that a stored signal combines, and the second
+  shows that a weaker input, scaled to the lifetime, keeps this number finite however long the memory lasts.
 - **Reading.** The stationary state decides how much of a memory a finite number of measurements recovers.
 
 - Revised version: [paper](paper_pra/dissipation_qrc_pra.pdf), LaTeX source and figure script in `paper_pra/`
 - arXiv version 2: [paper](paper_v2/dissipation_qrc.pdf), LaTeX source in `paper_v2/`
 - Data behind every figure: `paper_v2/data/snapshot.json`; raw records: `paper_v2/data/raw_results.tar.gz`
-- Three-spin limits (Appendix D): derivation in `paper_v2/certificates/three_spin_limits.pdf`, interval
+- Three-spin limits (Appendix C 2 of the revised version, Appendix D of arXiv version 2): derivation in
+  `paper_v2/certificates/three_spin_limits.pdf`, which uses the appendix numbers and terms of arXiv version 2, interval
   certificates in `paper_v2/certificates/spin_certificates.zip`; its `README.txt` explains how to run them
 
 Sections 3.1 and 3.2 of the paper use exact expectation values; Sec. 3.3 counts measurements with the
@@ -61,12 +61,12 @@ The raw records come from these scripts; each one documents its stages, and they
 | `experiments/run_spin_orders.py` | three-spin order shares at a fixed and at a scaled amplitude; prefactor scan |
 | `experiments/theory/order_law/reconstruct.py` | exact check of the mixing law for reset reservoirs (Appendix B.3) |
 | `experiments/run_equal_phase_exact.py` | revised version: exact capacity of the equal-phase channel up to large loss |
-| `experiments/run_lifetime.py` | revised version: memory lifetime, mixing fraction, mean order and capacity (Figs. 3b and 3c) |
+| `experiments/run_lifetime.py` | revised version: memory lifetime, fraction of the signal that each input mixes with, mean order and capacity (Figs. 3b and 3c) |
 | `experiments/run_field_control.py` | revised version: constant and input part of the field reversed separately |
 | `experiments/run_residual_decay.py` | revised version: added independent decay with equal and opposite phases |
 | `experiments/run_weak_loss.py` | revised version: three channels at equally weak loss and a fixed budget |
 | `experiments/run_shot_noise.py` | revised version: best input amplitude at a finite number of shots and long lifetimes |
-| `experiments/check_input_rotations.py` | revised version: conditions (1) and (2) of the mixing law for the five spins |
+| `experiments/check_input_rotations.py` | revised version: conditions (1) and (2) of Theorem 1 for the five spins |
 | `experiments/referee_checks/` | training-set, prefactor and principal-direction checks |
 
 The scripts share an independent Pauli-basis simulator and shot sampler

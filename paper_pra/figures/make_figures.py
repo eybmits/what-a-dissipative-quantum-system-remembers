@@ -192,7 +192,7 @@ def mixing(ax):
         R = [r for r in J("lifetime/lifetime.jsonl") + J("lifetime/far.jsonl") if r["design"] == fam and r["eta"] == 1.0 and "t_mem" in r]
         ax.plot([r["s"] * r["t_mem"] for r in R], [r["mean_order"] for r in R], ls="none", marker=MARK[fam], ms=3.0 if fam == "signed" else 3.2, mfc=C[fam], mec="white", mew=0.3, zorder=3)
     ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlim(4e-4, 1500); ax.set_ylim(0.65, 1000); logticks(ax, "x", 2, plain=True); logticks(ax, "y", plain=True)
-    ax.set_xlabel(r"Predicted number $s\,t_{\mathrm{mem}}$"); ax.set_ylabel(r"Combined inputs $\bar D$", labelpad=0)
+    ax.set_xlabel(r"Predicted number $s\,t_{\mathrm{mem}}$"); ax.set_ylabel(r"Mean order $\bar D$", labelpad=0)
     legend(ax, [("opposite", key(C["signed"], "D", ls="none")), ("independent", key(C["separate"], "s", ls="none")), ("Theorem 1", key(INK2, lw=1.2))])
 
 
