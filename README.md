@@ -16,7 +16,7 @@ dissipation decides whether a memory survives strong loss, and how it is stored,
 - arXiv version 2: [paper](paper_v2/dissipation_qrc.pdf), LaTeX source in `paper_v2/`
 - Data behind every figure: `paper_v2/data/snapshot.json`; raw records: `paper_v2/data/raw_results.tar.gz`
 - Three-spin limits (Appendix C 2 of the revised version, Appendix D of arXiv version 2): proof in
-  [`paper_pra/supplemental_material.pdf`](paper_pra/supplemental_material.pdf), interval certificates in `paper_v2/certificates/spin_certificates.zip`.
+  [`proofs/three_spin_proof.pdf`](proofs/three_spin_proof.pdf), interval certificates in `paper_v2/certificates/spin_certificates.zip`.
   Its `README.txt` explains how to run them. `paper_v2/certificates/three_spin_limits.pdf` is the earlier note for arXiv version 2
 
 Sections 3.1 and 3.2 of the paper use exact expectation values; Sec. 3.3 counts measurements with the
@@ -41,7 +41,7 @@ python paper_v2/figures/export_snapshot.py
 ```
 
 The revised version uses the same raw records and seven more, in `paper_pra/data/new_results.tar.gz`. Unpack both at the repository
-root, then run `python paper_pra/figures/make_figures.py` for Figs. 2 to 4 and `latexmk -pdf dissipation_qrc_pra.tex supplemental_material.tex` in `paper_pra/`.
+root, then run `python paper_pra/figures/make_figures.py` for Figs. 2 to 4 and `latexmk -pdf dissipation_qrc_pra.tex` in `paper_pra/`.
 
 ## Code
 

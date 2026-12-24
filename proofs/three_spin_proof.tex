@@ -1,4 +1,4 @@
-% Supplemental Material of dissipation_qrc_pra.tex (REVTeX 4.2). Build: latexmk -pdf supplemental_material.tex
+% Proof of the three-spin limits (REVTeX 4.2). Build: latexmk -pdf three_spin_proof.tex
 \documentclass[aps,pra,twocolumn,superscriptaddress,longbibliography,nofootinbib,floatfix]{revtex4-2}
 
 \usepackage[T1]{fontenc}
@@ -11,25 +11,20 @@
 \definecolor{citemagenta}{HTML}{C0157D}
 \usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citemagenta,urlcolor=linkblue]{hyperref}
 \usepackage{orcidlink}
-\hypersetup{pdftitle={Supplemental Material for The Form of Dissipation Shapes What a Quantum Reservoir Remembers},pdfauthor={Markus Baumann, Itamar Fink, Johannes Wittmann, Claudia Linnhoff-Popien, Jonas Stein}}
+\hypersetup{pdftitle={Proof of the Three-Spin Limits in The Form of Dissipation Shapes What a Quantum Reservoir Remembers},pdfauthor={Markus Baumann, Itamar Fink, Johannes Wittmann, Claudia Linnhoff-Popien, Jonas Stein}}
 
 \newcommand{\Tr}{\operatorname{Tr}}
 \newcommand{\tmem}{t_{\mathrm{mem}}}
 \newcommand{\T}{\mathsf{T}}
-\renewcommand{\theequation}{S\arabic{equation}}
-\renewcommand{\thetable}{S\Roman{table}}
-\renewcommand{\thesection}{S\arabic{section}}
-\renewcommand{\bibfont}{\footnotesize}
 \AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}}
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=10000
 \raggedbottom
 
 \begin{document}
 
-\title{Supplemental Material for\\``The Form of Dissipation Shapes What a Quantum Reservoir Remembers''}
+\title{Proof of the Three-Spin Limits in\\``The Form of Dissipation Shapes What a Quantum Reservoir Remembers''}
 
 \author{Markus Baumann\,\orcidlink{0009-0007-3575-1006}}
-\email[Contact author: ]{markus.baumann@campus.lmu.de}
 \affiliation{Quantum Applications and Research Laboratory (QAR-Lab), Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unchen, Germany}
 \affiliation{Mobile and Distributed Systems Group, Ludwig-Maximilians-Universit\"at M\"unchen, Oettingenstra\ss e 67, 80538 M\"unchen, Germany}
 \author{Itamar Fink\,\orcidlink{0009-0000-2262-4445}}
@@ -47,7 +42,7 @@
 
 \begin{abstract}
 We prove the two limits for three spins at strong loss that Appendix C 2 of the paper states, one at the fixed and one at the scaled input amplitude. The proof uses Theorems 1 and 2 of the paper. Their conditions
-become finitely many strict inequalities, which a computer checks with rigorous error bounds.
+become finitely many strict inequalities, which a computer checks with rigorous error bounds. The numbers of theorems and appendices refer to the revised version of the paper of December 2026.
 \end{abstract}
 
 \maketitle
@@ -222,8 +217,6 @@ without it.
 \label{sec:checks}
 The programs compute in ball arithmetic (Arb through python-flint 0.9.0). Every number is a ball that encloses the exact value, and all rounding errors are included, so an inequality that holds for the balls is proved. The boxes are divided into 64 to 512 cells, which together fill them completely. A second
 program, in ordinary floating-point arithmetic, shares no routine with the first. It builds the full step at finite loss rates, extrapolates to infinite loss and agrees with the values at the centers of the boxes. All programs, their inputs and their outputs are
-available~\cite{BaumannData2026}.
-
-\bibliography{references}
+in this repository, in the file \texttt{spin\_certificates.zip} in the folder \texttt{paper\_v2/certificates}.
 
 \end{document}
