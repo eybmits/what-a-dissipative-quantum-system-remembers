@@ -64,6 +64,7 @@ The raw records come from these scripts; each one documents its stages, and they
 | `experiments/run_lifetime.py` | revised version: memory lifetime, fraction of the signal that each input mixes with, mean order and capacity (Figs. 3b and 3c) |
 | `experiments/run_field_control.py` | revised version: constant and input part of the field reversed separately |
 | `experiments/run_residual_decay.py` | revised version: added independent decay with equal and opposite phases, and independent decay alone at the same rates |
+| `experiments/run_equal_phase_input.py` | revised version: stronger inputs at strong loss for equal phases, opposite phases and independent decay |
 | `experiments/run_weak_loss.py` | revised version: three channels at equally weak loss and a fixed budget |
 | `experiments/run_shot_noise.py` | revised version: best input amplitude at a finite number of shots and long lifetimes |
 | `experiments/check_input_rotations.py` | revised version: conditions (1) and (2) of Theorem 1 for the five spins |

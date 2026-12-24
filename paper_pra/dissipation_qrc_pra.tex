@@ -75,9 +75,7 @@ Every system that processes a stream of information has to keep the past while t
 lasts, and its rate is the usual control. Here we show, for interacting spins, that the form of the dissipation decides whether a memory survives strong loss. When the spins decay
 independently, strong loss erases the memory. When they decay collectively, their emissions can cancel, and strong loss holds the memory in such dark states through the quantum Zeno effect. Loss
 then protects what it otherwise erases. A long memory has a price, because every new input mixes with the inputs already stored. We prove a simple law for how this
-mixing grows with the memory lifetime, and we prove how to limit it. If the input amplitude falls as the inverse square root of the lifetime, the mixing stays finite, however long
-the memory lasts. Both theorems hold, under stated conditions, for classical and quantum reservoirs. An input that is too weak, however, takes many
-measurements to read. The form of the dissipation, the input amplitude and the measurement budget therefore have to be chosen together. Dissipation thus turns from
+mixing grows with the memory lifetime, and we prove how to limit it. Both theorems hold, under stated conditions, for classical and quantum reservoirs. The form of the dissipation, the input amplitude and the measurement budget have to be chosen together. Dissipation thus turns from
 a limit on memory into a tool for designing it.
 \end{abstract}
 
@@ -137,8 +135,8 @@ with the inputs already stored. We prove how the number of mixed inputs grows, a
 falls as the inverse square root of the lifetime. Both theorems hold, under stated conditions, for classical and quantum reservoirs. With exact expectation values, weakening the input of Ref.~\cite{Sannia2024} in this way
 more than doubles the capacity for recalling single inputs, for independent decay and for one form of collective decay (Sec.~\ref{sec:mixing}). Third, storing is not reading. An input that is too weak leaves a
 faint signal, and how much the measurements recover depends on how strongly the input moves the state in which the reservoir
-settles (Sec.~\ref{sec:price}). Where strong loss is given, collective decay is the better choice, provided that the input acts on the dark
-states directly. Where the loss can be made weak, independent and collective decay perform alike, and a weakened input recovers the most, once
+settles (Sec.~\ref{sec:price}). Where strong loss is given, collective decay is the better choice. The input only has to be strong enough to reach the dark
+states. Where the loss can be made weak, independent and collective decay perform alike, and a weakened input recovers the most, once
 there are enough measurements.
 
 %======================================================================
@@ -339,14 +337,14 @@ as the memory gets longer. Dashed lines show the scaled amplitude. Details are i
 
 \subsection{Reading: the stationary state sets the signal size}
 \label{sec:price}
-How much of a stored memory can an experiment read? Each feature is estimated from repeated preparations and measurements, called shots. Three measurement settings
+How much of a stored memory can an experiment read? Each feature is estimated from repeated preparations and measurements, called shots~\cite{Baumann2026Shots}. Three measurement settings
 give all 45 features, and we state the number of shots per setting. The statistical error, called shot noise, has to stay below
 the variation of the feature with the inputs, so a fainter signal needs more shots.
 
 Storing is therefore not reading [Fig.~\ref{fig:results}(d)]. The scaled amplitude, which falls as the inverse square root of the lifetime, recovers more than the fixed amplitude $\eta=1$ only beyond $10^4$ to $10^5$ shots (Appendix~\ref{app:reading}).
 With the better of the two amplitudes, independent decay at weak
-loss recovers more than both collective channels at strong loss, at every number of shots. The equal-phase channel is the extreme case. Its exact capacity exceeds 30 [Fig.~\ref{fig:results}(a)], yet
-$10^6$ shots recover about 2.
+loss recovers more than both collective channels at strong loss, at every number of shots. The equal-phase channel is the extreme case. Its exact capacity exceeds 30 [Fig.~\ref{fig:results}(a)], yet at the fixed
+amplitude $10^6$ shots recover about 2.
 
 What sets the size of the signal is the stationary state, in which the reservoir settles at a constant input. An input leaves a lasting trace only
 if it moves this state, and only the part of the change that lies on the slow modes, which fade last, is remembered. We call the size of this part, to first
@@ -364,13 +362,13 @@ protocol~\cite{Mujal2023,Cindrak2024}. We count all repeated steps and compare t
 fixed amplitude, opposite phases at strong loss reach nearly the capacity of weak independent decay. With the scaled amplitude, weak independent decay recovers more,
 34 against 21. At equally weak loss, however, all three channels recover about the same (Appendix~\ref{app:reading}).
 
-Where strong loss is given, the right choice is thus a collective channel that is not phase-matched to the input. A modest number of shots can
-read it, but yields almost nothing with equal phases at
-input amplitudes up to one, and independent decay has almost no memory left.
+Where strong loss is given, a collective channel is thus the right choice. Its memory can be read. Independent decay has
+almost no memory left. With opposite phases the fixed amplitude is enough. Equal phases need a stronger input, because the
+loss weakens it.
 
-How strong should the input be? Figure~\ref{fig:landscape} maps the capacity over the loss rate and the input amplitude. With exact
-expectation values the weakest inputs come within 1 of the largest capacity. With finitely many shots they recover less, because their signal is faint. For a long lifetime
-the best amplitude then falls as the inverse square root of the lifetime, because only the ratio $\nu$ of Eq.~\eqref{eq:nu} matters (Appendix~\ref{app:gentle}), and
+How strong should the input be? Figure~\ref{fig:landscape} maps the capacity over the loss rate and the input amplitude for
+independent decay and opposite phases. With exact
+expectation values the weakest inputs come within 1 of the largest capacity. With finitely many shots they recover less, because their signal is faint. For a long lifetime their best amplitude then falls as the inverse square root of the lifetime, because only the ratio $\nu$ of Eq.~\eqref{eq:nu} matters (Appendix~\ref{app:gentle}), and
 fewer shots shift it to stronger inputs. The form of the dissipation, the input amplitude and the number of shots therefore have to be chosen together.
 
 %======================================================================
@@ -388,9 +386,8 @@ reservoir that meets their conditions. The longer the memory, the weaker the inp
 Storing is not reading, however, because an input that is too weak leaves a faint signal. A long lifetime, little mixing and a readable signal pull against each other. When all
 spins decay with equal phases, an input that acts equally on all spins reaches the dark states only indirectly. At strong loss and a fixed input amplitude this form of decay stores the most and is the
 hardest to read. When some spins decay with the opposite phase, the input acts on the dark states directly, and the signal can be read but mixes with new inputs. Where the
-loss can be made weak, independent and collective decay perform alike, and a weakened input recovers the most, once there are enough measurements. Where strong loss
-is given, as for emitters that share a waveguide or a cavity, collective decay keeps a readable memory
-that independent decay loses, if the input acts on the dark states directly.
+loss can be made weak, independent and collective decay perform alike, and a weakened input recovers the most, once there are enough measurements. Where strong loss is given, as for emitters that share a waveguide or a cavity, independent decay loses the memory.
+Collective decay keeps it readable, if the input is strong enough to reach the dark states.
 
 Three limits remain. Our calculations cover three to six spins, and in larger reservoirs the measured values can depend so weakly on the input that exponentially many
 measurements are needed~\cite{Sannia2025Concentration}. Residual independent decay limits how long the dark states protect a memory. We study the recall of single inputs,
@@ -496,8 +493,8 @@ Figure~\ref{fig:results}(d) and the comparison at one budget use the rewinding p
 restarted in $|00000\rangle$ and the last $\tau_{90}$ inputs are repeated, where the first $\tau_{90}$ delays hold 90\% of the linear memory
 capacity with exact expectation values. One output step then costs $3n\tau_{90}$ reservoir steps, so a budget of $10^9$ steps sets the number of shots.
 
-Figure~\ref{fig:landscape}, the runs with residual independent decay in Appendix~\ref{app:storing} and the comparison at one relaxation time in
-Appendix~\ref{app:reading} use the state after the full input history instead. The two protocols differ at the same number of shots. Rewinding
+Figure~\ref{fig:landscape}, the runs with residual independent decay in Appendix~\ref{app:storing} and the comparisons at the best amplitude of each
+channel and at one relaxation time in Appendix~\ref{app:reading} use the state after the full input history instead. The two protocols differ at the same number of shots. Rewinding
 enlarges a faint signal, which helps at the scaled amplitude, and it drops the oldest inputs, which costs capacity at the fixed one.
 
 \subsection{Details of the figures}
@@ -856,8 +853,11 @@ single inputs leave in the features vanishes in proportion to $\nu$.
 The scaled amplitude pays off only with enough shots. For the channels and loss rates of Fig.~\ref{fig:results}(d) it overtakes the fixed
 amplitude between $10^4$ and $3\times10^4$ shots with independent decay and between $10^5$ and $3\times10^5$ with opposite phases. At the fixed
 amplitude, which the figure shows only for equal phases, $10^3$ and $10^4$ shots recover 8 and 11 with independent decay and 5 and 8
-with opposite phases. At strong loss equal phases need no scaled amplitude, because their phase-matched input already writes more weakly as the
-loss grows. Independent decay at $\gamma=64$ stays at the noise floor for every number of shots.
+with opposite phases. At strong loss equal phases need a stronger input, because the loss weakens it. They then become readable as well. At
+moderately strong loss they recover about as much as opposite phases. With $10^6$ shots and the best amplitude of each channel, both recover
+about 10 at $\gamma=16$, while equal phases recover 9 and opposite phases 15 at $\gamma=64$. The best amplitudes are $\eta=8$ and 16 with equal
+phases and between 0.5 and 1 with opposite phases. Independent decay at $\gamma=64$ stays at the noise floor
+for every number of shots and every amplitude up to 16.
 
 The linear response measures how far an input moves the stationary state along the slow modes. Let $\rho_*$ be the stationary state at the mean
 input. To first order the input field moves it in proportion to~\cite{CaoResponse2026}
@@ -880,7 +880,7 @@ and the scaled amplitude, the best loss rates give $33.7\pm1.1$ with independent
 ($\gamma=64$). At the fixed amplitude they give $12.8\pm0.7$ ($\gamma=1/8$) and $12.0\pm0.7$ ($\gamma=16$). At equally weak loss,
 $\gamma=1/64$ and $\eta=1/8$, the same budget recovers 35.0 with equal phases, 33.4 with opposite phases and 33.7 with independent decay.
 
-The best amplitude falls as the inverse square root of the lifetime. In Fig.~\ref{fig:landscape}, from a relaxation time of five steps on, it
+With independent decay and opposite phases the best amplitude falls as the inverse square root of the lifetime. In Fig.~\ref{fig:landscape}, from a relaxation time of five steps on, it
 falls with fitted exponents between $-0.40$ and $-0.55$ in the relaxation time for $10^6$ to $10^8$ shots. At long lifetimes only $\nu$ matters
 (Appendix~\ref{app:gentle}), and an exact calculation over all delays for four reservoirs confirms this. At $10^6$ and $10^8$ shots the best $\nu$ changes by less
 than 8\% between $\gamma=256$ and 4096 with opposite phases, and by less than 10\% between $\gamma=1/64$ and 1/4096 with independent decay.
