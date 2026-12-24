@@ -414,9 +414,8 @@ available~\cite{BaumannData2026}.
 The authors declare no conflict of interest.
 
 \section*{AI use disclosure}
-Claude Code (Anthropic, models Claude Opus 5.5 and 5.6) and OpenAI Codex assisted with drafting the text, with checks of derivations and
-references, and with code for simulation, verification and plotting. All figures were drawn with AI-assisted code, and none is an AI-generated image. The authors directed this work, tested the results against independent
-calculations and automated tests~\cite{BaumannData2026}, reviewed all output and take responsibility for the content.
+Claude Opus 5.5 (Anthropic) assisted with manuscript preparation, checks of derivations and references, and simulation and plotting code. Markus Baumann
+reviewed the outputs and takes responsibility for the final content.
 
 \appendix
 % no single lines at column breaks, no formulas broken at the equals sign
@@ -434,7 +433,7 @@ This appendix describes the simulations, the decay rates of the modes, the sampl
 \label{sec:methods-shapes}
 We use the field strength $h=1/2$, steps of length $\Delta t=1/2$, inputs $u$ drawn uniformly from $[0,1]$ and couplings $J_{ij}$ drawn
 uniformly from $[-1,1]$. Every channel uses the same eight reservoirs, each with its own couplings and input stream. Figures show the mean
-over these reservoirs unless stated otherwise. The simulation code was written with AI assistance.
+over these reservoirs unless stated otherwise.
 
 The 45 features are the expectation values of $X_i$, $Y_i$, $Z_i$ and of the pairs $X_iX_j$, $Y_iY_j$, $Z_iZ_j$. We discard the first
 $\max(800,60\gamma)$ steps, in which the reservoir forgets its initial state, and record the features for 2000 training, 400 validation and 1600 test inputs. The readout is a least-squares fit with an
