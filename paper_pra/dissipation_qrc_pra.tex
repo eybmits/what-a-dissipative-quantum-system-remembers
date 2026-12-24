@@ -92,11 +92,10 @@ leaves a faint signal, which takes many measurements to read. The form of the di
 \centering
 \includegraphics[width=0.885\textwidth]{figures/fig1_concept.pdf}
 \caption{\textbf{A quantum reservoir is a memory, and the form of the dissipation matters.}
-(a)~Interacting spins store the inputs (bars, time runs from left to right), and a linear readout recovers them. The spins also lose
-excitations to the environment, so older inputs fade (paler bars).
-(b)~Two spins at strong loss. With independent decay each spin emits into its own environment, so the emissions escape and the memory
-leaks. With collective decay both emit into the same environment. In a dark state their emissions cancel there like two opposite waves, and the
-state stays.}
+(a)~Inputs are written into interacting spins, stored there and read out later. Time runs from left to right. The spins lose excitations to the environment, so older inputs
+fade (paler bars).
+(b)~With independent decay each spin emits into its own environment, and the memory leaks. With collective decay both spins share one
+environment. In a dark state their emissions cancel like two opposite waves, and the state stays.}
 \label{fig:concept}
 \end{figure*}
 
@@ -185,13 +184,11 @@ spins can store. They differ only in how the loss is spread.
 \begin{figure*}[t]
 \centering
 \includegraphics{figures/fig2_modes.pdf}
-\caption{\textbf{Strong collective decay splits off modes that last.}
-(a),(b)~Each point is a mode, a pattern stored in the spins. At the rim a mode survives one step without fading, and at the center it is lost at once. With
-independent decay stronger loss pulls even the slowest modes to the center. With equal phases strong loss brings them back to the rim. The points are eigenvalues of
-one step, averaged over the inputs, for the 99 slowest modes of each of eight reservoirs at ten loss rates from
-$\gamma=0.1$ to 64. The inner ring marks eigenvalues of modulus one half, and the open circle the stationary state.
-(c)~How long all 1023 modes of one reservoir last. As the loss grows, the dark modes last ever longer and the bright modes fade ever faster. Darker shades mean more modes, on a separate
-scale for each group. The red line is the slowest mode with independent decay.}
+\caption{\textbf{Strong collective decay makes some modes last longer.}
+In (a) and (b) each point is a mode, a pattern stored in the spins. Modes at the rim are kept, and modes at the center are lost.
+(a)~With independent decay, stronger loss moves even the slowest modes to the center.
+(b)~With equal phases, strong loss brings them back to the rim.
+(c)~As the loss grows, the dark modes last ever longer, while the bright modes fade ever faster. Details are in Appendix~\ref{sec:methods-figures}.}
 \label{fig:modes}
 \end{figure*}
 
@@ -230,14 +227,11 @@ split into two kinds [Fig.~\ref{fig:modes}(c)]. Most of them, the bright modes, 
 \centering
 \includegraphics{figures/fig3_capacity.pdf}
 \caption{\textbf{Storing, writing and reading a memory.}
-A capacity of 1 is one past input recalled perfectly. Equal and opposite refer to the phases of collective decay. Filled symbols stand for the fixed input
-amplitude $\eta=1$ and open symbols for the scaled one, $\eta=\sqrt\gamma$ with independent and $1/\sqrt\gamma$ with collective decay. Except in (b), symbols are means over eight reservoirs, with bars from the 16th to 84th percentile.
-(a)~Stronger loss erases the memory with independent decay, but not with equal or opposite phases. With opposite phases the capacity falls beyond $\gamma=64$, as more inputs mix. The gray curves are, from top to bottom at $\gamma=64$,
-two groups, two-body loss, incoherent hopping together with gain and loss, and dephasing at zero. Equal phases and two groups end at $\gamma=64$, where their memory outlasts the 300 delays counted.
-(b)~A long memory mixes many inputs into every stored signal. Their mean number, the mean order $\bar D$, follows Theorem~\ref{thm:law} at long lifetimes. Symbols are single reservoirs, two at the two longest lifetimes.
-(c)~Calculated exactly over all delays, a very long memory recalls little at the fixed amplitude and about 40 inputs at the scaled one.
-(d)~More shots recover more, here for 300 delays with the rewinding protocol
-(Appendix~\ref{sec:methods-sampling}), $\gamma=1/32$ for independent and 64 for collective decay. Equal phases, which store the most in (a), are the hardest to read.}
+A capacity of 1 means that one past input is recalled perfectly. Open symbols stand for the weaker, scaled input amplitude.
+(a)~Strong loss erases the memory with independent decay, but not with equal or opposite phases of collective decay. Gray curves show the other channels.
+(b)~The longer the memory, the more inputs mix in it. Their mean number approaches the prediction of Theorem~\ref{thm:law}.
+(c)~A very long memory recalls many past inputs only if the input is weak.
+(d)~More shots recover more. Equal phases store the most in (a) but are the hardest to read. Details are in Appendix~\ref{sec:methods-figures}.}
 \label{fig:results}
 \end{figure*}
 
@@ -337,11 +331,10 @@ the number of shots is finite.
 \centering
 \includegraphics[width=\columnwidth]{figures/fig4_landscape.pdf}
 \caption{\textbf{With a finite number of shots, a longer memory needs a weaker input.}
-Darker colors mean that more past inputs are recalled.
-(a),(b)~With exact expectation values the weakest inputs are the best or nearly the best.
-(c)--(f)~With a finite number of shots a very weak input recovers less, because its signal is faint. For a long memory the best amplitude, marked by circles, therefore lies in between. It falls as the
-memory gets longer, toward the left edge for independent decay and toward the right edge for opposite phases.
-Dashed lines show the scaled amplitude, and thin white lines mark a capacity of 10, 20, 30 and 40. All values are means over four reservoirs for 300 delays, without rewinding (Appendix~\ref{sec:methods-sampling}).}
+Darker colors mean that more past inputs are recalled. The memory gets longer toward the left with independent decay and toward the right with opposite phases.
+(a),(b)~With exact expectation values, very weak inputs work well.
+(c)--(f)~With a finite number of shots, an input that is too weak leaves only a faint signal. The best amplitude (circles) lies in between and falls
+as the memory gets longer. Dashed lines show the scaled amplitude. Details are in Appendix~\ref{sec:methods-figures}.}
 \label{fig:landscape}
 \end{figure}
 
@@ -436,24 +429,21 @@ calculations and automated tests~\cite{BaumannData2026}, reviewed all output and
 %======================================================================
 \section{Methods}
 \label{sec:methods}
-This appendix describes the simulations, the decay rates of the modes and the sampling with a finite number of shots.
+This appendix describes the simulations, the decay rates of the modes, the sampling with a finite number of shots and the details of the figures.
 
 \subsection{Simulation}
 \label{sec:methods-shapes}
 We use the field strength $h=1/2$, steps of length $\Delta t=1/2$, inputs $u$ drawn uniformly from $[0,1]$ and couplings $J_{ij}$ drawn
 uniformly from $[-1,1]$. Every channel uses the same eight reservoirs, each with its own couplings and input stream. Figures show the mean
-over these reservoirs unless a caption states otherwise. The simulation code was written with AI assistance.
+over these reservoirs unless stated otherwise. The simulation code was written with AI assistance.
 
 The 45 features are the expectation values of $X_i$, $Y_i$, $Z_i$ and of the pairs $X_iX_j$, $Y_iY_j$, $Z_iZ_j$. We discard the first
 $\max(800,60\gamma)$ steps, in which the reservoir forgets its initial state, and record the features for 2000 training, 400 validation and 1600 test inputs. The readout is a least-squares fit with an
 intercept on the training and validation inputs, and $C_\tau$ is evaluated on the test inputs. Without any memory $C_\tau$ is still about $1/1600$
 there, so the sum over 300 delays has a noise floor of about 0.2.
 
-Figures~\ref{fig:results}(b) and~\ref{fig:results}(c) and the exact calculations of Appendix~\ref{app:numerics} use the equations of
+The exact calculations of Appendix~\ref{app:numerics} use the equations of
 Appendix~\ref{sec:order} instead, which average over all inputs and need no training data.
-
-The colors of Figs.~\ref{fig:modes}(c) and~\ref{fig:landscape} and the contour lines of Fig.~\ref{fig:landscape} are interpolated between the
-computed points for display only. The best amplitude is the vertex of a parabola through the best computed amplitude and its two neighbors.
 
 \subsection{Decay rates and slow modes}
 \label{sec:methods-slow}
@@ -479,8 +469,7 @@ $\kappa_j=-\operatorname{Re}\lambda_j$ is the decay rate of mode $j$. The commut
 contributes $-2^N\Tr L_k^\dagger L_k$ to the trace of $\mathcal L$. The mean decay rate of all modes is therefore
 $\sum_k\Tr L_k^\dagger L_k/2^N$, whatever the Hamiltonian. At five spins it is $\tfrac52\gamma$ for every channel.
 
-Mode $j$ has the relaxation time $1/(\kappa_j\,\Delta t)$ in steps. Figure~\ref{fig:modes}(c) shows these times at the mean input $u=1/2$. The
-points in Figs.~\ref{fig:modes}(a) and \ref{fig:modes}(b) are the eigenvalues of the mean step, the map of one step averaged over the inputs.
+Mode $j$ has the relaxation time $1/(\kappa_j\,\Delta t)$ in steps.
 
 The slow modes grow out of the operators that the dissipation alone leaves unchanged. For $N$ spins a collective channel has
 $\binom{N}{\lfloor N/2\rfloor}$ dark states, ten for five spins, and leaves the 100 linearly independent operators on them unchanged. One
@@ -512,6 +501,24 @@ capacity with exact expectation values. One output step then costs $3n\tau_{90}$
 Figure~\ref{fig:landscape}, the runs with residual independent decay in Appendix~\ref{app:storing} and the comparison at one relaxation time in
 Appendix~\ref{app:reading} use the state after the full input history instead. The two protocols differ at the same number of shots. Rewinding
 enlarges a faint signal, which helps at the scaled amplitude, and it drops the oldest inputs, which costs capacity at the fixed one.
+
+\subsection{Details of the figures}
+\label{sec:methods-figures}
+Figures~\ref{fig:modes}(a) and~\ref{fig:modes}(b) show eigenvalues of the mean step, the map of one step averaged over the inputs. They belong to the 99 slowest
+modes of each of the eight reservoirs at ten loss rates from $\gamma=0.1$ to 64. The inner ring marks modulus one half, and the open circle marks the stationary state.
+Figure~\ref{fig:modes}(c) shows the relaxation times of all 1023 modes of one reservoir at the mean input $u=1/2$. Darker shades mean more modes, on a
+separate scale for each group. The red line is the slowest mode with independent decay.
+
+In Fig.~\ref{fig:results}, filled symbols stand for the fixed amplitude $\eta=1$ and open ones for the scaled amplitude. Bars run from the 16th to
+the 84th percentile of the eight reservoirs. The gray curves in Fig.~\ref{fig:results}(a) are, from top to bottom at $\gamma=64$, two groups, two-body
+loss, incoherent hopping together with gain and loss, and dephasing at zero. Equal phases and two groups end at $\gamma=64$, where their memory
+outlasts the 300 delays counted. Figures~\ref{fig:results}(b) and~\ref{fig:results}(c) are exact calculations over all delays. The symbols in
+Fig.~\ref{fig:results}(b) are single reservoirs, two at the two longest lifetimes. Figure~\ref{fig:results}(d) counts 300 delays, at $\gamma=1/32$ for independent
+and 64 for collective decay.
+
+Figure~\ref{fig:landscape} shows means over four reservoirs for 300 delays. White lines mark a capacity of 10, 20, 30 and 40. The best amplitude is the vertex of a parabola through
+the best computed amplitude and its two neighbors. The colors of Figs.~\ref{fig:modes}(c) and~\ref{fig:landscape} and the white lines are interpolated between the
+computed points for display only.
 
 %======================================================================
 \section{Proofs of the two theorems}
