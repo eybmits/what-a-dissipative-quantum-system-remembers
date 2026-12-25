@@ -2,7 +2,6 @@ import numpy as np
 
 from qrc import reservoirs as res
 from qrc import readout
-from qrc import operators as op
 
 
 def test_fn_preserves_trace_and_runs():

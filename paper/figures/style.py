@@ -16,14 +16,13 @@ PAGE, COL = 510 / 72.27, 246 / 72.27                      # text width and colum
 
 # One rule for all figures. The three main decay channels keep their colours, orange is the input and the bright modes.
 # Solid lines with filled symbols are the fixed amplitude, dashed lines with open symbols the scaled one.
-INK, INK2, INK3, FRAME = "#1a1a1a", "#3f3f3f", "#6b6b6b", "#333333"
+INK, INK2, FRAME = "#1a1a1a", "#3f3f3f", "#333333"
 C = {"separate": "#c8553d", "shared": "#16325c", "signed": "#7b5ea7"}      # every other channel is grey
 GREY = "#a6a6a6"
 MARK = {"separate": "s", "shared": "o", "signed": "D"}                         # one symbol per main channel
 N = {"separate": "independent decay", "exchange": "exchange", "gainloss": "gain and loss", "dephasing": "dephasing",
      "pair": "pairwise decay", "signed": "opposite phases", "groups": "two groups", "shared": "equal phases"}
-ORDER = ("separate", "shared", "signed", "dephasing", "groups", "pair", "exchange", "gainloss")
-LOSS, UNITS, STEPS = r"Loss rate $\gamma$", "Capacity", "(steps)"
+LOSS, UNITS = r"Loss rate $\gamma$", "Capacity"
 DASH = (0, (3.0, 1.3))
 ramp = lambda name, stops: mc.LinearSegmentedColormap.from_list(name, stops)
 RAMP = {"separate": ramp("terra", ["#f7d9cf", "#e79a84", "#c8553d", "#8d2f1d", "#4f150b"]),
@@ -61,17 +60,6 @@ def halo(w=2.2, c="white"):
 def below(fig, x, y, l, t):
     """Panel letter and name, centred under the panel, at x and y in inches."""
     w, h = fig.get_size_inches(); fig.text(x / w, y / h, f"({l}) {t}", ha="center", va="baseline", fontsize=9, color=INK)
-
-
-def note(ax, x, y, s, ha="left", va="center", c=INK2, fs=7, coords="data", box=False, **k):
-    k.setdefault("path_effects", halo(2.4) if not box else None)
-    return ax.text(x, y, s, ha=ha, va=va, color=c, fontsize=fs,
-                   transform=ax.transData if coords == "data" else ax.transAxes, **k)
-
-
-def pow2(v):
-    v = float(v)
-    return f"{v:g}" if v >= 1 or v == 0.1 or v == 0.5 else rf"$1/{round(1 / v)}$" if abs(1 / v - round(1 / v)) < 1e-6 else f"{v:g}"
 
 
 def logticks(ax, which="x", every=1, plain=False):

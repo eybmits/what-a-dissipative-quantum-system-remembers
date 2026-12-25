@@ -20,7 +20,7 @@ the discrete-time propagator over a step ``dt`` is ``expm(Lsuper * dt)``.
 
 from __future__ import annotations
 
-from typing import Iterable, Sequence, Tuple
+from typing import Iterable, Tuple
 
 import numpy as np
 from scipy.linalg import expm

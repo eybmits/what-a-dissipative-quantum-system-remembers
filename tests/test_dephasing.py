@@ -1,4 +1,4 @@
-"""Mathematical regression checks for the driven-dephasing proof."""
+"""Dephasing with a drive contracts every traceless operator."""
 
 from __future__ import annotations
 

@@ -20,8 +20,6 @@ import numpy as np
 from scipy.linalg import expm
 
 from .operators import (
-    SMINUS,
-    embed,
     input_state,
     pauli_op,
     sminus,
@@ -35,10 +33,8 @@ from .liouvillian import (
     evolve_step,
     lindbladian,
     propagator,
-    vec,
-    unvec,
 )
-from .readout import Observable, features_from_states
+from .readout import Observable
 
 
 # --- Hamiltonian building blocks ------------------------------------------

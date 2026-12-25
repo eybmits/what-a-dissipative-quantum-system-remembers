@@ -1,30 +1,3 @@
 {
-  "purpose": "Finite-rate sensitivity of measured population linear past recall and its 90% horizon to input exponent and prefactor. Fixed prospectively before calculating the sensitivity grid; the previously published a=1 comparison is already known.",
-  "model": "Full three-spin XX binary Lindblad maps in ../spin/replay.py. Mixed signs (1,-1,-1) and paired aligned signs (1,1,1), with identical Hamiltonians and drive.",
-  "seeds": [8675309, 424242, 97531, 123457],
-  "pivot": 64,
-  "gain": "eta = a (gamma/64)^(-alpha). a=1,alpha=1/2 recovers 8/sqrt(gamma).",
-  "signed": {
-    "rates": [64, 1024, 4096, 16384, 65536, 262144],
-    "prefactors": [0.25, 0.5, 1, 2, 4],
-    "exponents": [0, 0.25, 0.375, 0.5, 0.625, 0.75, 1]
-  },
-  "aligned": {
-    "rates": [4096, 16384, 65536, 262144],
-    "prefactors": [0.5, 1, 2],
-    "exponents": [0, 0.5]
-  },
-  "measurement": "Stationary 18-feature readout, containing single spins and same-basis pairs. Grouped X,Y,Z readout, 1000 preparations per basis and 3000 per recorded state. Exact stationary noise covariance. No finite regression enters this calculation.",
-  "endpoints": [
-    "R = all strictly past linear recall, with exact infinite sum, and H = first integer delay at which cumulative recall reaches 90% of R.",
-    "For every seed and prefactor report final R, H and final/initial ratios R(262144)/R(16384) and H(262144)/H(16384). Compare with the factor of 16 in loss rate. Also report earliest rate and all other rates.",
-    "Report prefactor effects and within-Hamiltonian means/ranges or medians, including any case that works better than alpha=0.5 at finite loss. Do not select a single best exponent using the test Hamiltonians.",
-    "Report aligned control recall and horizon for every Hamiltonian. No claim is made that the finite grid proves uniqueness of an exponent or optimality of a prefactor for Lindblad reservoirs."
-  ],
-  "checks": [
-    "Compare overlapping signed a=1 rows to frozen spin population records. Cross-check corresponding scalar X1 values against the original gamma=262144 scalar matched finite-rate records.",
-    "Track finite-map covariance solve residuals and a positive Lyapunov metric whose unit decrement checks mean-square stability. Check stationary density, trace preservation, positive total feature covariance, and no excluded runs.",
-    "Verify distinct gain labels at the same loss and equal gain return the same result. Use independent finite-map propagation and an alternative moment calculation on the highest-rate matched primary cells; report discrepancies."
-  ],
-  "policy": "Preserve and report a failed cell. Any change of numerical algorithm retains the declared conditions. All intervals are step units and measurements are simulations."
+  "seeds": [8675309, 424242, 97531, 123457]
 }
