@@ -1,4 +1,4 @@
-"""Enclose Appendix C's matched-drive positivity conditions for 2 <= c <= 32."""
+"""Enclose the matched-drive positivity conditions of three_spin_proof.pdf for 2 <= c <= 32."""
 
 import hashlib
 import itertools

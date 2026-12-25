@@ -1,8 +1,8 @@
-Reader's guide to the spin proofs and their verification
+Guide to the checks of the three-spin proof
 
 Setup
-Unzip the package, install certificate-requirements.txt in a Python 3.13
-environment, then run python verify_certificates.py. The optional argument
+From the folder proofs/programs, in the environment described in its
+README.txt, run python verify_certificates.py. The optional argument
 --receipt local.json saves the reconstruction. An assertion-enabled Python
 build is required. The inputs are four Hamiltonians with three exact bond coefficients each,
 the stated mixed-sign loss, and a scalar spin readout.
@@ -41,12 +41,9 @@ conditions for each fixed g in [2,32]. The coefficient test is rerun at 256
 and 512 bits. It establishes positivity of limiting recall and scaled horizon
 throughout this interval, without asserting equal performance for every g.
 
-Scope of this audit
+Scope of these checks
 These are reproducible computer-assisted numerical and exact arithmetic
 checks, plus a mathematical explanation of what each check is used for.
 The full-step residual test in evidence/reduction_check/ uses direct
 exponentials and ordered quadratures to check the expansion before projecting
-to a particular readout. Specialist assessment of the analytic proofs remains
-separate from these computational checks.
-The compact PDF attachment covers the certificates for the four three-spin
-Hamiltonians.
+to a particular readout. The proof itself is in three_spin_proof.pdf.

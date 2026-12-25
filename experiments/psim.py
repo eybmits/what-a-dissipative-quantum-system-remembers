@@ -168,12 +168,6 @@ def initial_vector():
     return r
 
 
-def mixed_vector():
-    r = np.zeros(DIM)
-    r[0] = 1.0
-    return r
-
-
 # ---- read-out indices -------------------------------------------------------
 
 def single_axis_string(axis, subset_mask):
@@ -213,14 +207,11 @@ def probabilities(r_rows):
     return out
 
 
-def run(design, gamma, seed, n_steps, wash, nodes=14, every=None, drive=1.0, r0=None,
-        keep_all=True, h=H_FIELD, J=None, s=None, prop=None):
+def run(design, gamma, seed, n_steps, wash, nodes=14):
     """Return rows of the full Pauli vector after step index >= wash, and the inputs."""
-    if J is None:
-        J, s = couplings_and_inputs(seed, n_steps)
-    G0, G1 = generators(design, gamma, J, drive=drive, h=h)
-    p = prop or Propagator(G0, G1, nodes=nodes)
-    r = initial_vector() if r0 is None else r0.copy()
+    J, s = couplings_and_inputs(seed, n_steps)
+    p = Propagator(*generators(design, gamma, J), nodes=nodes)
+    r = initial_vector()
     rows = np.empty((n_steps - wash, DIM))
     for k in range(n_steps):
         r = p.step(r, s[k])

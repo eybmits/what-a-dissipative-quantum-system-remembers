@@ -14,7 +14,7 @@ or comparison against arbitrary classical encoders is assumed.
 
 The protocol/hash records the four known Hamiltonians, all six loss rates,
 both interventions and 1000 physical X1 shots per endpoint. From the
-extracted numerical environment, run
+folder proofs/programs, run
 
   python evidence/coherence_control/run.py
 
@@ -24,7 +24,7 @@ eight real traceless qutrit coordinates, or two diagonal traceless coordinates.
 results.json includes the two scores, exact numerical model settings, measured
 noise, linear-response Gramian, stationary signal variance and residuals.
 
-From the python-flint certificate environment, run
+In the environment with python-flint, run
 
   python evidence/coherence_control/check_balls.py
 

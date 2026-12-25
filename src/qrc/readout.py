@@ -12,7 +12,7 @@ Training, validation and test splits are always kept separate by the caller.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Sequence, Tuple
+from typing import List, Sequence
 
 import numpy as np
 
@@ -100,7 +100,7 @@ def predict(X: np.ndarray, w: np.ndarray) -> np.ndarray:
 def capacity(y: np.ndarray, yhat: np.ndarray) -> float:
     """Squared correlation capacity ``C = cov(y, yhat)^2 / (var(y) var(yhat))``.
 
-    Lies in ``[0, 1]``; this is the memory-capacity metric used in the paper.
+    Lies in ``[0, 1]``; this is the memory-capacity metric used here.
     """
     y = np.asarray(y, float)
     yhat = np.asarray(yhat, float)

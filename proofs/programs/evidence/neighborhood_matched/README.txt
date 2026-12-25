@@ -1,6 +1,6 @@
 Matched-drive neighborhood certificate
 
-Run in the pinned certificate environment with normal Python (assertions on):
+From the folder proofs/programs, in the environment described in its README.txt, run:
 
   python evidence/neighborhood_matched/verify.py --receipt matched-boxes.json
   python evidence/neighborhood_matched/verify.py --bits 512 --receipt matched-boxes-512.json
@@ -55,7 +55,7 @@ of vv^T cannot increase its Frobenius norm. The extra noise term in the
 measured denominator is at most 1/1000. A cell falls back to the bound one
 whenever interval inversion does not improve it. The verified worst-case
 limiting recall exceeds 5e-8 in every box. The sharper center values are in
-the manuscript; the box bound is a conservative lower bound.
+three_spin_proof.pdf; the box bound is a conservative lower bound.
 
 As shown in the paper, the normalized limiting tail is analytic,
 nonincreasing, starts at one, and tends to zero. It crosses one tenth at a

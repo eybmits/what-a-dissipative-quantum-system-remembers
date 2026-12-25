@@ -1,6 +1,6 @@
 Full-map check of the limiting spin reduction
 
-From the extracted data or standalone certificate root:
+From the folder proofs/programs, run:
   python evidence/reduction_check/check.py --receipt my-reduction.json
 
 The model builder constructs the full 64-coordinate dissipator independently

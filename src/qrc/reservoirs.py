@@ -5,7 +5,7 @@
   Lindblad evolution.
 * :class:`LindbladReservoir`     - generic dissipative reservoir with an
   input-affine Liouvillian ``L(s) = base + s * drive``.
-* :func:`continuous_dissipation` - the continuous-dissipation (CD) model of Sannia et al..
+* :func:`continuous_dissipation` - the continuous-dissipation (CD) model of Sannia et al.
 
 Both reservoir families share the :meth:`Reservoir.run` interface, which streams
 an input sequence and returns the readout feature matrix (with optional time
@@ -483,7 +483,7 @@ def continuous_dissipation(
     cache_propagators: bool = False,
     quantize: Optional[int] = None,
 ) -> LindbladReservoir:
-    """The paper's CD model.
+    """The continuous-dissipation model of Sannia et al., Quantum 8, 1291 (2024).
 
     Hamiltonian ``H'_k = H0 + h (s_k + 1) sum_i sigma^x_i`` with
     ``H0 = sum_{i<j} J_ij sigma^x_i sigma^x_j + h sum_i sigma^z_i``, and local

@@ -1,4 +1,4 @@
-"""Replay the Appendix C interval calculations and run a separate finite-rate check."""
+"""Repeat the interval calculations of three_spin_proof.pdf and run a separate finite-rate check."""
 
 import argparse
 import hashlib

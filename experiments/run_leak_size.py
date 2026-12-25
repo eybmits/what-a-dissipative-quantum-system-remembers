@@ -57,7 +57,6 @@ def dissipator(L):
 
 
 def leak(n, seeds):
-    d = 2 ** n
     xs = [site(X, i, n) for i in range(n)]
     sum_x = sum(xs)
     sum_z = sum(site(Z, i, n) for i in range(n))

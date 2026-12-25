@@ -31,7 +31,6 @@ OUT = ec.HERE.parent / "results" / "residual_decay"
 CHANNELS = ("shared", "signed")
 DARK = 99
 RATIOS = (100.0, 1000.0, 10000.0)
-FACTORS = (0.5, 1.0, 2.0)                                       # loss rate over the best one
 BEST = {"shared": (2.945, 1.414), "signed": (6.310, 1.414)}     # only to place the loss rates of the spectra
 SHOTS = 10 ** 6
 CASES = (("signed", 128.0, 0.0, 4 / 128 ** 0.5), ("signed", 64.0, 1e-3, 0.5), ("signed", 32.0, 1e-2, 4 / 32 ** 0.5),

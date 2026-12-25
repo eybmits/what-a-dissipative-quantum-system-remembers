@@ -1,7 +1,7 @@
 Fixed-drive coupling neighborhoods for the three-spin order law
 
-From the extracted reviewer-materials root in the provided certificate
-environment, run:
+From the folder proofs/programs, in the environment described in its
+README.txt, run:
 
   python evidence/neighborhood_fixed/certify_boxes.py
 

@@ -137,7 +137,7 @@ def case(task):
     shares = np.array(shares)
     mean_order = float(np.sum(np.arange(1, len(shares) + 1) * shares) / shares.sum())
     # 90% range of the single-input recall
-    target, h, P = 0.1 * float(a @ past @ a), 0, A.copy()
+    target = 0.1 * float(a @ past @ a)
     lo, hi = 0, 1
     tail = lambda t: float(a @ np.linalg.matrix_power(A, t) @ past @ np.linalg.matrix_power(A, t).T @ a)
     while tail(hi) > target:

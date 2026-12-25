@@ -13,7 +13,6 @@ RIDGES = (0.0, 1e-10, 1e-8, 1e-6, 1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 100.0, 1000
 SINGLES = [psim.bit(i) for i in range(psim.N)]
 PAIRS = [psim.bit(i) | psim.bit(j) for i in range(psim.N) for j in range(i + 1, psim.N)]
 ORDER45 = [(a, m) for a in range(3) for m in SINGLES] + [(a, m) for a in range(3) for m in PAIRS]
-ORDER93 = [(a, m) for a in range(3) for m in range(1, 32)]
 
 
 def tree_counts(p, n, rng):
@@ -56,7 +55,7 @@ def svd_fit(X, Y):
     return U.T @ Y, s, Vt
 
 
-def weights(fit, ridge, X=None, Y=None):
+def weights(fit, ridge, X):
     UY, s, Vt = fit
     if ridge == np.inf:
         W = Vt.T @ (s[:, None] * UY)
@@ -89,31 +88,10 @@ def selected(X, post, delays, tr=480, va=120, te=400, ridges=RIDGES):
     fit = svd_fit(Xb[:a], Y[:a])
     best, pick = -1.0, None
     for ridge in ridges:
-        w = weights(fit, ridge, Xb[:a], Y[:a])
+        w = weights(fit, ridge, Xb[:a])
         v = float(np.sum(r2(Y[a:b], Xb[a:b] @ w)))
         if v > best:
             best, pick = v, ridge
     fit = svd_fit(Xb[:b], Y[:b])
-    w = weights(fit, pick, Xb[:b], Y[:b])
+    w = weights(fit, pick, Xb[:b])
     return r2(Y[b:c], Xb[b:c] @ w), pick
-
-
-def two_scores(X, post):
-    c20, r20 = selected(X, post, tuple(range(1, 21)))
-    c60, r60 = selected(X, post, tuple(range(1, 61)))
-    return float(c20.sum()), float(c60.sum()), r20, r60
-
-
-def noise_cov(P, order=ORDER45):
-    """Time-averaged single-shot covariance of the features.  P (T, 3, 32)."""
-    p = len(order)
-    C = np.zeros((p, p))
-    for a in range(3):
-        idx = [i for i, (ax, _) in enumerate(order) if ax == a]
-        masks = [order[i][1] for i in idx]
-        E = psim.HAD[:, masks]                       # (32, 15)
-        pa = P[:, a, :]
-        second = (E.T * pa.mean(axis=0)) @ E
-        mean = pa @ E
-        C[np.ix_(idx, idx)] = second - mean.T @ mean / P.shape[0]
-    return C

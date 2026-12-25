@@ -1,4 +1,4 @@
-"""Diagnostic quantities for dissipative reservoirs (Phase 4).
+"""Diagnostic quantities for dissipative reservoirs.
 
 These connect dynamical properties of the Liouvillian to task performance:
 spectral gap, mixing time, trace-distance forgetting, stationary-state
@@ -7,7 +7,7 @@ separability, feature-matrix effective rank and condition number.
 
 from __future__ import annotations
 
-from typing import List, Tuple
+from typing import List
 
 import numpy as np
 
@@ -86,11 +86,9 @@ def unitality_defect(jumps) -> float:
 
     A dissipator is *unital* (`D[I]=0`) iff this is zero, since
     `D[L](I) = L L^dag - L^dag L = [L, L^dag]`.  Unital dissipators (dephasing
-    `σ^z`, exchange `σ^-σ^+`) relax to the maximally mixed state `I/2^N`, which no
-    Hamiltonian input drive can shift — so they are **input-blind and useless for
-    QRC**.  Non-unital dissipators (amplitude damping `σ^-`, collective `Σc_iσ^-`)
-    have a non-trivial steady state and can encode the input.  This predicts
-    QRC-usefulness from the jump operators alone, before any simulation.
+    `σ^z`, exchange `σ^-σ^+`) relax to the maximally mixed state `I/2^N`, which is
+    then a fixed point for every input.  Non-unital dissipators (amplitude damping `σ^-`, collective `Σc_iσ^-`)
+    have a non-trivial steady state and can encode the input.
     """
     if not jumps:
         return 0.0

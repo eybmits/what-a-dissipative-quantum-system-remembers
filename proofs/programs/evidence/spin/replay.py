@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""Independent population reconstruction from the equations and seeds in V2 Appendix H.
-
-Run with Python, NumPy, and SciPy. There is no need to sample input histories.
-The Table 3 source transcription is used only by check_endpoints.py after the run.
+"""Three- and four-spin model and its exact stationary moments. Imported by bridge/spin_bridge.py.
 """
 import argparse
 import csv

@@ -50,7 +50,7 @@ def narma_target(
               + 0.1
 
     The recursion is run on the rescaled input ``hat_s = input_scale * s`` to keep
-    it bounded (the paper rescales the input to avoid divergence).  ``input_scale``
+    it bounded (Sannia et al. rescale the input to avoid divergence).  ``input_scale``
     should be made smaller for larger ``order``.
     """
     n = order

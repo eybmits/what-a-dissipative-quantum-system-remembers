@@ -3,6 +3,7 @@
 at a fixed amplitude, over the loss rate; the order recursion and the mixing law are those of run_five_spin_orders.py.
 
 Run with:  python experiments/run_equal_phase_exact.py [--workers 3] [--threads 3]   (resumes)
+The stored records cover equal phases up to gamma = 256.
 """
 import argparse, json, sys
 from multiprocessing import get_context

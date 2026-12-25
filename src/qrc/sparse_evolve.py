@@ -2,8 +2,7 @@
 
 This module mirrors :mod:`qrc.liouvillian` exactly in column-stacking convention,
 but returns CSR sparse matrices and evolves states with ``expm_multiply`` on the
-sparse Liouvillian.  It is intentionally additive: the validated dense builders
-and :class:`qrc.reservoirs.LindbladReservoir` are not modified.
+sparse Liouvillian.
 """
 
 from __future__ import annotations

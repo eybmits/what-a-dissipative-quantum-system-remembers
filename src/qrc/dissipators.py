@@ -35,14 +35,14 @@ def uniform_rates(n: int, gamma: float) -> np.ndarray:
 
 def loguniform_rates(n: int, lo: float, hi: float, rng: np.random.Generator,
                      mean: Optional[float] = None) -> np.ndarray:
-    """Random heterogeneous rates ``gamma_i ~ logU[lo, hi]`` (A1)."""
+    """Random heterogeneous rates ``gamma_i ~ logU[lo, hi]``."""
     g = np.exp(rng.uniform(np.log(lo), np.log(hi), size=n))
     return normalize_rates(g, mean) if mean is not None else g
 
 
 def degree_rates(J: np.ndarray, scale: float = 1.0, eps: float = 1e-9,
                  mean: Optional[float] = None) -> np.ndarray:
-    """Structured rate ``gamma_i ∝ deg(i)`` (number of nonzero couplings) (A2)."""
+    """Structured rate ``gamma_i ∝ deg(i)`` (number of nonzero couplings)."""
     deg = np.sum(np.abs(J) > eps, axis=1).astype(float)
     g = scale * (deg + eps)
     return normalize_rates(g, mean) if mean is not None else g
@@ -51,7 +51,7 @@ def degree_rates(J: np.ndarray, scale: float = 1.0, eps: float = 1e-9,
 def coupling_rates(J: np.ndarray, scale: float = 1.0, eps: float = 1e-9,
                    mean: Optional[float] = None) -> np.ndarray:
     """Structured rate ``gamma_i ∝ sum_j |J_ij|`` (strongly coupled => faster
-    forgetting) (A2)."""
+    forgetting)."""
     strength = np.sum(np.abs(J), axis=1)
     g = scale * (strength + eps)
     return normalize_rates(g, mean) if mean is not None else g
@@ -60,7 +60,7 @@ def coupling_rates(J: np.ndarray, scale: float = 1.0, eps: float = 1e-9,
 def inverse_coupling_rates(J: np.ndarray, eps: float = 1e-1,
                            mean: Optional[float] = None) -> np.ndarray:
     """Opposite profile ``gamma_i ∝ 1 / (eps + sum_j |J_ij|)`` (strongly coupled
-    => slower forgetting) (A2)."""
+    => slower forgetting)."""
     strength = np.sum(np.abs(J), axis=1)
     g = 1.0 / (eps + strength)
     return normalize_rates(g, mean) if mean is not None else g
@@ -71,12 +71,12 @@ def softplus(x: np.ndarray) -> np.ndarray:
 
 
 def rates_from_theta(theta: np.ndarray) -> np.ndarray:
-    """A3: ``gamma_i = softplus(theta_i)`` (unconstrained optimisation param)."""
+    """Rates ``gamma_i = softplus(theta_i)`` (unconstrained optimisation param)."""
     return softplus(np.asarray(theta, float))
 
 
 def adaptive_rates(s: float, a: np.ndarray, b: np.ndarray) -> np.ndarray:
-    """A4: input-adaptive ``gamma_i(s) = softplus(a_i s + b_i)``."""
+    """Input-dependent rates ``gamma_i(s) = softplus(a_i s + b_i)``."""
     return softplus(np.asarray(a, float) * s + np.asarray(b, float))
 
 

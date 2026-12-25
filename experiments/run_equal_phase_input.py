@@ -14,7 +14,6 @@ Run with:  python experiments/run_equal_phase_input.py [--workers 5]   (resumes)
            python experiments/run_equal_phase_input.py --check | --analyse
 """
 import argparse
-import json
 import time
 
 import exact_capacity as ec  # sets the BLAS threads from --threads

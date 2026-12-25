@@ -72,7 +72,7 @@ def steps(name, gamma, eta, seed, pattern="uniform"):
     return H0, H1, H0 + gamma * dissipator(name)
 
 
-# --------------------------------------------------------------------------------------------- run A: the clock
+# --------------------------------------------------------------------------------------------- relaxation time
 def clock_case(task, pattern="uniform"):
     seed, name, gamma, amp = task
     H0, H1, G = steps(name, gamma, amp, seed, pattern)
@@ -85,7 +85,7 @@ def clock_case(task, pattern="uniform"):
             "slowest": float(rates[0])}
 
 
-# ------------------------------------------------------------------------------------------ run B: sampling
+# ---------------------------------------------------------------------------------------------------- sampling
 def simulate(seed, name, gamma, eta, pattern="uniform", extra=0, full=False):
     """Outcome distributions of the three settings along a run, after the washout; `extra` steps with inputs of
     their own run before it (a longer washout with the same recorded inputs); full=True also returns the
@@ -188,7 +188,6 @@ def budget_low_case(task):
     return out
 
 
-# -------------------------------------------------------------------------------------- run C: polarization
 # ------------------------------------------------------------------------------ replay and washout checks
 REPLAY_BUDGET = 1e9
 REPLAY_BUDGETS = (1e8, 1e9, 1e10)
