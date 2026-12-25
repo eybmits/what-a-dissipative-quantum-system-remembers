@@ -28,20 +28,20 @@
 
 
 % space between floats, captions and text
-\setlength{\textfloatsep}{16pt plus 2pt minus 3pt}
-\setlength{\dbltextfloatsep}{16pt plus 2pt minus 3pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\dbltextfloatsep}{13pt plus 2pt minus 3pt}
 \setlength{\dblfloatsep}{14pt plus 2pt minus 2pt}
 \setlength{\abovecaptionskip}{6pt}
 
 % slightly less white space around headings
 \usepackage{etoolbox}
 \makeatletter
-\patchcmd{\section}{0.8cm}{0.62cm}{}{\errmessage{section}}\patchcmd{\section}{0.5cm}{0.32cm}{}{\errmessage{section}}
-\patchcmd{\subsection}{.8cm}{0.55cm}{}{\errmessage{subsection}}\patchcmd{\subsection}{.5cm}{0.28cm}{}{\errmessage{subsection}}
+\patchcmd{\section}{0.8cm}{0.55cm}{}{\errmessage{section}}\patchcmd{\section}{0.5cm}{0.32cm}{}{\errmessage{section}}
+\patchcmd{\subsection}{.8cm}{0.48cm}{}{\errmessage{subsection}}\patchcmd{\subsection}{.5cm}{0.28cm}{}{\errmessage{subsection}}
 \makeatother
 
 % and around displayed equations
-\AtBeginDocument{\setlength{\abovedisplayskip}{7pt plus 2pt minus 3pt}\setlength{\belowdisplayskip}{7pt plus 2pt minus 3pt}}
+\AtBeginDocument{\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}}
 
 % references in the small type of the journal
 \renewcommand{\bibfont}{\footnotesize}
@@ -75,8 +75,8 @@ Every system that processes a stream of information has to keep the past while t
 lasts, and its rate is the usual control. Here we show, for interacting spins, that the form of the dissipation decides whether a memory survives strong loss. When the spins decay
 independently, strong loss erases the memory. When they decay collectively, their emissions can cancel, and strong loss holds the memory in such dark states through the quantum Zeno effect. Loss
 then protects what it otherwise erases. A long memory has a price, because every new input mixes with the inputs already stored. We prove a simple law for how this
-mixing grows with the memory lifetime, and we prove how to limit it. Both theorems hold, under stated conditions, for classical and quantum reservoirs. The form of the dissipation, the input amplitude and the measurement budget have to be chosen together. Dissipation thus turns from
-a limit on memory into a tool for designing it.
+mixing grows with the memory lifetime, and we prove how to limit it. Both theorems hold, under stated conditions, for classical and quantum reservoirs whose state evolves linearly at each input. The form of the dissipation, the input amplitude and the measurement budget have to be chosen together. Where strong loss cannot be avoided,
+collective decay thus keeps a readable memory that independent decay loses.
 \end{abstract}
 
 \maketitle
@@ -112,6 +112,7 @@ dissipation keep?
 Consider interacting spins. When each spin couples to its own environment, the spins decay independently. When they share one environment, such as a
 waveguide or a cavity, they decay collectively, and in certain joint states, called dark states, the emissions cancel~\cite{Dicke1954,AsenjoGarcia2017,Facchinetti2016} [Fig.~\ref{fig:concept}(b)]. The interactions can still turn a dark state into a
 state that decays, but stronger loss slows this leak, the dissipative quantum Zeno effect~\cite{FacchiPascazio2002,Zanardi2014,Burgarth2019,Reiter2012}.
+In a waveguide or a cavity such loss comes with the platform. We show that it can hold a memory instead of erasing it.
 
 A long-lived state is not yet a usable memory, because each new input changes the state that stores the past. A signal that
 first depends on one input comes to depend on products of several inputs. This mixing of inputs makes the reservoir nonlinear, which some
@@ -129,10 +130,10 @@ memory becomes long. New here, to our knowledge, are the law by which the number
 finite, and the finding that the phases of collective decay decide how strongly inputs mix.
 
 Here we show that the form of the dissipation decides how a memory is stored, written and read
-[Fig.~\ref{fig:concept}(a)]. First, loss can protect. When the spins decay collectively, the memory sits in dark states and lasts
+[Fig.~\ref{fig:concept}(a)]. First, strong loss can protect. When the spins decay collectively, the memory sits in dark states and lasts
 longer the stronger the loss (Sec.~\ref{sec:clock}). Second, a long memory is hard to write, because every new input mixes
 with the inputs already stored. We prove how the number of mixed inputs grows, and that it stays finite if the input amplitude
-falls as the inverse square root of the lifetime. Both theorems hold, under stated conditions, for classical and quantum reservoirs. With exact expectation values, weakening the input of Ref.~\cite{Sannia2024} in this way
+falls as the inverse square root of the lifetime. Both theorems hold, under stated conditions, for classical and quantum reservoirs whose state evolves linearly at each input. With exact expectation values, weakening the input of Ref.~\cite{Sannia2024} in this way
 more than doubles the capacity for recalling single inputs, for independent decay and for one form of collective decay (Sec.~\ref{sec:mixing}). Third, storing is not reading. An input that is too weak leaves a
 faint signal, and how much the measurements recover depends on how strongly the input moves the state in which the reservoir
 settles (Sec.~\ref{sec:price}). Where strong loss is given, collective decay is the better choice. The input only has to be strong enough to reach the dark
@@ -171,6 +172,8 @@ $\sigma_i^-=|0\rangle\langle1|$ removes an excitation of spin $i$. With collecti
   \label{eq:collective}
 \end{equation}
 The phase factors $c_i$ are all 1 in the equal-phase channel. In the opposite-phase channel they are 1 for spins 1 to 3 and $-1$ for spins 4 and 5.
+Emitters in a waveguide realize both cases when their distances are multiples of half a wavelength, and the exchange through the waveguide then
+vanishes~\cite{Lalumiere2013}.
 In certain joint states, the dark states, the emissions of all spins cancel, so collective decay leaves these states untouched. For five spins they span a
 decoherence-free subspace of ten dimensions.
 
@@ -285,9 +288,9 @@ Let one step of a reservoir be a rotation set by the input and a small leak, und
 Nothing in the proof is quantum, and the theorem also covers classical reservoirs in which each step is an
 affine map of the state~\cite{GrigoryevaOrtegaSAS2018}, under the same conditions.
 Our five-spin reservoirs follow it closely, with independent decay as well as with opposite phases, once
-their memory is long [Fig.~\ref{fig:results}(b)].
+their memory is long [Fig.~\ref{fig:results}(b)]. At strong loss equal phases escape this law, because their input does not reach the dark states directly and hardly any inputs mix.
 
-Theorem~\ref{thm:law} explains why a longer memory is not always a better one. With these two channels at the fixed amplitude, the linear memory
+Theorem~\ref{thm:law} explains why a longer memory is not always a better one. With independent decay and opposite phases at the fixed amplitude, the linear memory
 capacity first rises with the lifetime and then falls to a small value [Fig.~\ref{fig:results}(c)]. The past inputs are still in the state, but as products of many inputs. The
 product $s\,\tmem$ thus sets the trade-off between memory and nonlinearity~\cite{Dambre2012,Inubushi2017,Cindrak2026}. Single inputs can still be recalled
 only if the mixing weakens as the lifetime grows. Two choices achieve this, the phases of the collective channel and the amplitude of the
@@ -383,7 +386,7 @@ lifetime times the fraction of the signal that each new input mixes with. An inp
 finite. Both statements are theorems for classical and quantum reservoirs, and calculations with five spins agree with them. They give a design rule for every
 reservoir that meets their conditions. The longer the memory, the weaker the input has to be to keep single inputs apart.
 
-Storing is not reading, however, because an input that is too weak leaves a faint signal. A long lifetime, little mixing and a readable signal pull against each other. When all
+Storing is not reading, because an input that is too weak leaves a faint signal. The scaled amplitude avoids both extremes if the input acts on the memory directly. However long the memory then lasts, the mixing stays bounded and the signal does not vanish. When all
 spins decay with equal phases, an input that acts equally on all spins reaches the dark states only indirectly. At strong loss and a fixed input amplitude this form of decay stores the most and is the
 hardest to read. When some spins decay with the opposite phase, the input acts on the dark states directly, and the signal can be read but mixes with new inputs. Where the
 loss can be made weak, independent and collective decay perform alike, and a weakened input recovers the most, once there are enough measurements. Where strong loss is given, as for emitters that share a waveguide or a cavity, independent decay loses the memory.
