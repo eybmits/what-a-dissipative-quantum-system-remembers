@@ -28,20 +28,20 @@
 
 
 % space between floats, captions and text
-\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
-\setlength{\dbltextfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 3pt}
 \setlength{\dblfloatsep}{14pt plus 2pt minus 2pt}
 \setlength{\abovecaptionskip}{6pt}
 
 % slightly less white space around headings
 \usepackage{etoolbox}
 \makeatletter
-\patchcmd{\section}{0.8cm}{0.55cm}{}{\errmessage{section}}\patchcmd{\section}{0.5cm}{0.32cm}{}{\errmessage{section}}
-\patchcmd{\subsection}{.8cm}{0.48cm}{}{\errmessage{subsection}}\patchcmd{\subsection}{.5cm}{0.28cm}{}{\errmessage{subsection}}
+\patchcmd{\section}{0.8cm}{0.52cm}{}{\errmessage{section}}\patchcmd{\section}{0.5cm}{0.32cm}{}{\errmessage{section}}
+\patchcmd{\subsection}{.8cm}{0.45cm}{}{\errmessage{subsection}}\patchcmd{\subsection}{.5cm}{0.28cm}{}{\errmessage{subsection}}
 \makeatother
 
 % and around displayed equations
-\AtBeginDocument{\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}}
+\AtBeginDocument{\setlength{\abovedisplayskip}{5pt plus 2pt minus 2pt}\setlength{\belowdisplayskip}{5pt plus 2pt minus 2pt}}
 
 % references in the small type of the journal
 \renewcommand{\bibfont}{\footnotesize}
@@ -91,8 +91,8 @@ collective decay thus keeps a readable memory that independent decay loses.
 \caption{\textbf{A quantum reservoir is a memory, and the form of the dissipation matters.}
 (a)~Inputs are written into interacting spins, stored there and read out later. Time runs from left to right. The spins lose excitations to the environment, so older inputs
 fade (paler bars).
-(b)~With independent decay each spin emits into its own environment, and the memory leaks. With collective decay both spins share one
-environment. In a dark state their emissions cancel like two opposite waves, and the state stays.}
+(b)~With independent decay each spin emits into its own environment, and the memory leaks. With collective decay both spins share one.
+In a dark state their emissions cancel like two opposite waves, and the state stays.}
 \label{fig:concept}
 \end{figure*}
 
@@ -173,7 +173,8 @@ $\sigma_i^-=|0\rangle\langle1|$ removes an excitation of spin $i$. With collecti
 \end{equation}
 The phase factors $c_i$ are all 1 in the equal-phase channel. In the opposite-phase channel they are 1 for spins 1 to 3 and $-1$ for spins 4 and 5.
 Emitters in a waveguide realize both cases when their distances are multiples of half a wavelength, and the exchange through the waveguide then
-vanishes~\cite{Lalumiere2013}.
+vanishes~\cite{Lalumiere2013}. The input acts through separate control lines, because a drive through the waveguide cannot reach the dark states
+directly~\cite{Zanner2022}.
 In certain joint states, the dark states, the emissions of all spins cancel, so collective decay leaves these states untouched. For five spins they span a
 decoherence-free subspace of ten dimensions.
 
@@ -188,7 +189,7 @@ spins can store. They differ only in how the loss is spread.
 In (a) and (b) each point is a mode, a pattern stored in the spins. Modes at the rim are kept, and modes at the center are lost.
 (a)~With independent decay, stronger loss moves even the slowest modes to the center.
 (b)~With equal phases, strong loss brings them back to the rim.
-(c)~As the loss grows, the dark modes last ever longer, while the bright modes fade ever faster. Details are in Appendix~\ref{sec:methods-figures}.}
+(c)~As the loss grows, the dark modes last ever longer, while the bright modes fade ever faster. See Appendix~\ref{sec:methods-figures}.}
 \label{fig:modes}
 \end{figure*}
 
@@ -229,9 +230,9 @@ split into two kinds [Fig.~\ref{fig:modes}(c)]. Most of them, the bright modes, 
 \caption{\textbf{Storing, writing and reading a memory.}
 A capacity of 1 means that one past input is recalled perfectly. Open symbols stand for the weaker, scaled input amplitude.
 (a)~Strong loss erases the memory with independent decay, but not with equal or opposite phases of collective decay. Gray curves show the other channels.
-(b)~The longer the memory, the more inputs mix in it. Their mean number approaches the prediction of Theorem~\ref{thm:law}.
+(b)~The longer the memory, the more inputs mix in it. Their mean number approaches that of Theorem~\ref{thm:law}.
 (c)~A very long memory recalls many past inputs only if the input is weak.
-(d)~More shots recover more. Equal phases store the most in (a) but are the hardest to read. Details are in Appendix~\ref{sec:methods-figures}.}
+(d)~More shots recover more. Equal phases store the most in (a) but are the hardest to read. See Appendix~\ref{sec:methods-figures}.}
 \label{fig:results}
 \end{figure*}
 
@@ -256,7 +257,7 @@ collective to independent decay has to grow as the square of this time. With opp
 (Appendix~\ref{app:storing}). In experiments with superconducting qubits in a waveguide, a four-qubit dark state outlives the decay of
 a single qubit into the waveguide by more than two orders of magnitude~\cite{Zanner2022}, and qubits decay into the waveguide about 100 times faster than
 they lose coherence in all other ways~\cite{Mirhosseini2019}. A ratio of 100 allows three to five steps and, with opposite phases, still leaves a readable
-memory (Appendix~\ref{app:storing}).
+memory (Appendix~\ref{app:storing}). The residual decay alone would recover more, so the gain is over strong independent decay and not over weak loss.
 
 Strong loss thus erases a memory when the spins decay independently and prolongs it when they decay collectively. This protection holds against decay, but not
 against the inputs that follow. With opposite phases the memory also sits in dark states, and yet the capacity does not double. The reason lies in how new
@@ -334,7 +335,7 @@ the number of shots is finite.
 Darker colors mean that more past inputs are recalled. The memory gets longer toward the left with independent decay and toward the right with opposite phases.
 (a),(b)~With exact expectation values, very weak inputs work well.
 (c)--(f)~With a finite number of shots, an input that is too weak leaves only a faint signal. The best amplitude (circles) lies in between and falls
-as the memory gets longer. Dashed lines show the scaled amplitude. Details are in Appendix~\ref{sec:methods-figures}.}
+as the memory gets longer. Dashed lines show the scaled amplitude. See Appendix~\ref{sec:methods-figures}.}
 \label{fig:landscape}
 \end{figure}
 
@@ -344,7 +345,7 @@ How much of a stored memory can an experiment read? Each feature is estimated fr
 give all 45 features, and we state the number of shots per setting. The statistical error, called shot noise, has to stay below
 the variation of the feature with the inputs, so a fainter signal needs more shots.
 
-Storing is therefore not reading [Fig.~\ref{fig:results}(d)]. The scaled amplitude, which falls as the inverse square root of the lifetime, recovers more than the fixed amplitude $\eta=1$ only beyond $10^4$ to $10^5$ shots (Appendix~\ref{app:reading}).
+Storing is therefore not reading [Fig.~\ref{fig:results}(d)]. The scaled amplitude, which falls as the inverse square root of the lifetime, recovers more than the fixed amplitude $\eta=1$ only beyond $10^4$ to $3\times10^5$ shots (Appendix~\ref{app:reading}).
 With the better of the two amplitudes, independent decay at weak
 loss recovers more than both collective channels at strong loss, at every number of shots. The equal-phase channel is the extreme case. Its exact capacity exceeds 30 [Fig.~\ref{fig:results}(a)], yet at the fixed
 amplitude $10^6$ shots recover about 2.
@@ -383,7 +384,7 @@ emissions of the spins cancel, and there it lasts longer the stronger the loss. 
 
 A long memory is harder to write, because more new inputs mix with the stored signal. For long memories the mean number of inputs it combines grows as the memory
 lifetime times the fraction of the signal that each new input mixes with. An input amplitude that falls as the inverse square root of the lifetime keeps this number
-finite. Both statements are theorems for classical and quantum reservoirs, and calculations with five spins agree with them. They give a design rule for every
+finite. Under the stated conditions, both statements are theorems for classical and quantum reservoirs whose state evolves linearly at each input, and calculations with five spins agree with them. They give a design rule for every
 reservoir that meets their conditions. The longer the memory, the weaker the input has to be to keep single inputs apart.
 
 Storing is not reading, because an input that is too weak leaves a faint signal. The scaled amplitude avoids both extremes if the input acts on the memory directly. However long the memory then lasts, the mixing stays bounded and the signal does not vanish. When all
