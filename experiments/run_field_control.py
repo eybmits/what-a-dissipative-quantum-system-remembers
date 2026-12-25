@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Which part of the transverse field decides over the capacity with equal phases, the constant one or the input?
+"""Which part of the field decides over the capacity with equal phases, the constant one or the input?
 
 Equal-phase channel at gamma = 64 and the fixed amplitude eta = 1. The constant part and the input part of the field are
-each uniform (mode-matched to the channel) or reversed on spins 4 and 5 (not mode-matched). With both parts reversed this
+each uniform (phase-matched to the channel) or reversed on spins 4 and 5 (not phase-matched). With both parts reversed this
 is the opposite-phase channel, up to the signs of the couplings between the two groups. Exact covariances, all delays,
 eight reservoirs, and the same with 10^6 shots per step and setting.
 
@@ -13,7 +13,7 @@ import argparse
 import time
 
 import exact_capacity as ec  # sets the BLAS threads from --threads
-import run_final_scaling as rfs
+import common
 
 OUT = ec.HERE.parent / "results" / "field_control" / "control.jsonl"
 GAMMA = 64.0
@@ -49,6 +49,6 @@ if __name__ == "__main__":
     p.add_argument("--analyse", action="store_true")
     a = p.parse_args()
     if not a.analyse:
-        tasks = [(s, c, i) for s in rfs.deterministic_seeds(8) for c in SIGNS for i in SIGNS]
+        tasks = [(s, c, i) for s in common.deterministic_seeds(8) for c in SIGNS for i in SIGNS]
         ec.resume(OUT, tasks, case, ("seed", "constant", "input"), a.workers)
     analyse()

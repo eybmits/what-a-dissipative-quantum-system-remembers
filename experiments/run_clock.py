@@ -1,36 +1,26 @@
 #!/usr/bin/env python3
-"""The input must follow the clock: five-spin runs for paper_v2.
+"""Reading: capacity with a finite number of shots, and the relaxation times that go with it (Fig. 3(d), Appendix D 3).
 
-clock         time to forget of the input-averaged step (Fig. 3a) for local loss and opposite phases at input
-              amplitudes 1, 1/2, 1/4 and 1/8 along the loss rate; tests the collapse onto a^2 t_f against
-              gamma/a^2 (local) and gamma a^2 (opposite phases).
-sampling      memory from exact features and from n preparations per setting and step (three grouped settings,
-              ridge chosen on the validation inputs) along the gentle-writing lines of local loss and opposite phases,
-              with fixed-amplitude baselines at the same loss rates; also local loss at gamma = 64.
-line          the gentle line of local loss at gamma = 1/2 and 1/4, for Fig. 2c.
-pattern_clock, pattern_sampling
-              the clock and the sampling test with the input on spin 1 only, instead of on all spins.
-budget        memory at a fixed budget of preparations times replayed steps: memory at preparations per setting and
-              step from 10^5 to 10^8.5 and the range tau_90 that holds 90% of the exact recall, along the gentle lines
-              and the full-amplitude lines of local loss and opposite phases and for the equal-phase shared channel.
-polarization  all eight shapes at a matched clock and input amplitude: feature variance and memory against
-              the stationary state's response to the input, -i[H_in, rho*], on the slow modes.
-budget_low    the lines compared in the text at 10^3 to 10^4.5 preparations per setting and step (own random stream).
-replay        the budget points of the capacity table with the replay that the budget charges: every output step replays its
-              last tau_90 inputs from |00000>, and the features come from that state; memory at 10^9 preparations
-              times replayed steps, next to the same estimate from the state with the full history.
-washout       exact memory of local loss with gentle writing at the weakest loss rates, after the usual washout and
-              after five times it (same recorded inputs).
-budget_replay the budget points with the features of that replay: memory at budgets of 10^8, 10^9 and 10^10
-              preparations times replayed steps, n = B / (3 tau_90) preparations per setting and step, when every
-              output step replays its last tau_90 inputs from |00000> (Fig. 4a and the capacity table).
-replay_shots, pattern_replay_shots
-              memory against preparations per setting and step, 10^3 to 10^8.5, with the features of that replay, at
-              the crossings of Sec. 3.4 (local loss at 1/32, opposite phases at 64; gentle and full amplitude) and
-              at strong loss with the full amplitude (equal phases and local loss at 64), with the input on all spins
-              and on spin 1 only.
+Stored names: "separate" is independent decay, "shared" equal phases and "signed" opposite phases. The rule "fixed" is the
+amplitude eta = 1. "gentle_weak" and "gentle_strong" are the scaled amplitudes gamma^(1/2) and gamma^(-1/2), at most 1.
+"Replay" is the rewinding protocol: for each output step the reservoir restarts in |00000> and repeats its last tau_90 inputs.
+The first tau_90 delays hold 90% of the exact capacity.
 
-Run with:  python experiments/run_clock.py STAGE [--seeds 4] [--workers 7]   (resumes; four reservoirs by default)
+clock           relaxation time of the mean step over the loss rate at the amplitudes 1, 1/2, 1/4 and 1/8
+sampling        capacity from exact features and from n shots per setting and step, at the fixed and the scaled amplitude
+line            two more loss rates of independent decay at the scaled amplitude
+polarization    all eight channels at one relaxation time and amplitude: linear response of the stationary state, variance of
+                the features and capacity
+replay_shots    capacity against 10^3 to 10^8.5 shots per setting and step with the rewinding protocol (Fig. 3(d))
+budget_replay   capacity at budgets of 10^8, 10^9 and 10^10 reservoir steps per output step with the rewinding protocol
+budget          the same budgets, with the state after the full input history
+budget_low      the same with 10^3 to 10^4.5 shots
+replay          comparison of the two protocols at a budget of 10^9 steps
+washout         capacity at the weakest loss rates after the usual washout and after five times as many steps
+pattern_clock, pattern_sampling, pattern_replay_shots
+                the same with the input on spin 1 only
+
+Run with:  python experiments/run_clock.py STAGE [--seeds 4] [--workers 7]   (resumes)
 """
 from __future__ import annotations
 
@@ -47,25 +37,23 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE / "theory" / "finite_shots_vs_gamma"))
 
-import _paths  # noqa: F401,E402
 import numpy as np  # noqa: E402
 
 import pscore  # noqa: E402
 import psim  # noqa: E402
 import run_dark_projection as rdp  # noqa: E402
-import run_final_scaling as rfs  # noqa: E402
+import common  # noqa: E402
 import run_jump_families as rjf  # noqa: E402
-import run_review_runs as rrr  # noqa: E402
+import run_strong_loss as rsl  # noqa: E402
 
 OUT = HERE.parent / "results" / "clock"
 AMPLITUDES = (1.0, 0.5, 0.25, 0.125)
-CLOCK_GAMMAS = {"separate": tuple(float(2.0 ** k) for k in range(-8, 7)),      # beyond, t_f is below one step
+CLOCK_GAMMAS = {"separate": tuple(float(2.0 ** k) for k in range(-8, 7)),      # beyond, less than one step
                 "signed": tuple(float(2.0 ** k) for k in range(-2, 13))}
 SHOTS = (10 ** 6, 10 ** 7, 10 ** 8)
-TARGET = 32.0                      # matched leak time (steps) for the polarization stage
-T0 = 4.0                           # leak time at which the gentle amplitude reaches one
+TARGET = 32.0                      # relaxation time (steps) of the polarization stage
+T0 = 4.0                           # relaxation time at which the scaled amplitude reaches one
 
 
 def dissipator(name):
@@ -91,7 +79,7 @@ def clock_case(task, pattern="uniform"):
     p = psim.Propagator(G, H1, nodes=rdp.NODES)
     lam = np.sort(np.abs(np.linalg.eigvals(rdp.mean_step(p))))[::-1]
     rates = -np.log(np.maximum(lam[1:], 1e-300)) / psim.DT
-    slow = rrr.KERNEL[name] - 1
+    slow = rsl.KERNEL[name] - 1
     kappa = float(np.mean(rates[:slow])) if slow > 0 else float(rates[0])
     return {"seed": seed, "design": name, "gamma": gamma, "amplitude": amp, "forget": 1.0 / (psim.DT * kappa),
             "slowest": float(rates[0])}
@@ -336,15 +324,15 @@ def generator_modes(name, gamma, seed):
 def leak_time(name, gamma, seed):
     _, H1, G = steps(name, gamma, 1.0, seed)
     rates = np.sort(-np.linalg.eigvals(G + 0.5 * H1).real)[1:]
-    slow = rrr.KERNEL[name] - 1
+    slow = rsl.KERNEL[name] - 1
     kappa = float(np.mean(rates[:slow])) if slow > 0 else float(rates[0])
     return 1.0 / (psim.DT * kappa)
 
 
 def matched_gamma(name, seed, target=TARGET):
-    """Loss rate at which the leak time equals the target: weak loss for shapes whose clock slows with weaker
-    loss, strong loss for shapes whose clock slows with stronger loss."""
-    strong = rrr.KERNEL[name] > 1
+    """Loss rate at which the relaxation time equals the target: weak loss for channels whose memory lasts
+    longer at weaker loss, strong loss for those whose memory lasts longer at stronger loss."""
+    strong = rsl.KERNEL[name] > 1
     lo, hi = (8.0, 4096.0) if strong else (1.0 / 4096, 1.0)
     for _ in range(24):
         mid = np.sqrt(lo * hi)
@@ -365,7 +353,7 @@ def polarization_case(task):
     _, H1 = rdp.hamiltonian(psim.couplings_and_inputs(seed, 10)[0])
     write = H1 @ stationary                                 # -i[H_in, rho*] per unit input, Pauli coordinates
     coeff = Lv @ write
-    slow = rrr.KERNEL[name] - 1 if rrr.KERNEL[name] > 1 else int(np.sum(rates[1:] <= 4 * rates[1]))
+    slow = rsl.KERNEL[name] - 1 if rsl.KERNEL[name] > 1 else int(np.sum(rates[1:] <= 4 * rates[1]))
     on_slow = np.real(Rv[:, 1:slow + 1] @ coeff[1:slow + 1])
     eta = float(min(1.0, np.sqrt(T0 / TARGET)))
     P, post = simulate(seed, name, gamma, eta)
@@ -402,7 +390,7 @@ def jobs(stage, seeds):
     if stage == "pattern_sampling":
         return ([(s, "signed", 64.0, r) for r in ("gentle_strong", "fixed") for s in seeds]
                 + [(s, "separate", 0.03125, r) for r in ("gentle_weak", "fixed") for s in seeds])
-    if stage == "budget_low":       # the lines that the text compares at few preparations
+    if stage == "budget_low":       # few shots
         return [(s, n, g, r) for n, g in (("signed", 64.0), ("separate", 0.03125), ("separate", 0.0625))
                 for r in ("gentle_strong" if n == "signed" else "gentle_weak", "fixed") for s in seeds]
     if stage in ("budget", "budget_replay"):   # the most expensive first, so that no long run starts last
@@ -423,9 +411,9 @@ def jobs(stage, seeds):
         return [(s, n, g, r) for n, r, g in WASHOUT_POINTS for s in seeds]
     if stage in ("replay_shots", "pattern_replay_shots"):
         return [(s, n, g, r) for n, g, r in REPLAY_LINES for s in seeds]
-    if stage == "line":             # the rest of the gentle line of local loss, for Fig. 2c
+    if stage == "line":             # two more loss rates at the scaled amplitude
         return [(s, "separate", g, "gentle_weak") for g in (0.5, 0.25) for s in seeds]
-    return [(s, n) for n in rrr.FAMILIES for s in seeds]
+    return [(s, n) for n in rsl.FAMILIES for s in seeds]
 
 
 def main() -> None:
@@ -436,7 +424,7 @@ def main() -> None:
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{args.stage}.jsonl"
-    tasks = jobs(args.stage, rfs.deterministic_seeds(8)[:args.seeds])
+    tasks = jobs(args.stage, common.deterministic_seeds(8)[:args.seeds])
     key = lambda t: json.dumps(list(t))
     fields = {"clock": ("seed", "design", "gamma", "amplitude"), "pattern_clock": ("seed", "design", "gamma", "amplitude"),
               "polarization": ("seed", "design")}

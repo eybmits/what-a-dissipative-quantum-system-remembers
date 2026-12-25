@@ -21,12 +21,12 @@ import exact_capacity as ec  # sets the BLAS threads from --threads
 import numpy as np
 import run_clock as rc
 import run_dark_projection as rdp
-import run_final_scaling as rfs
+import common
 
 psim = ec.psim
 OUT = ec.HERE.parent / "results" / "equal_phase_input"
 SHOTS = tuple(10 ** k for k in range(4, 9))
-SEEDS = rfs.deterministic_seeds(8)
+SEEDS = common.deterministic_seeds(8)
 GRID = {("shared", 16.0): (1.0, 2.0, 4.0, 8.0, 16.0), ("shared", 64.0): (1.0, 2.0, 4.0, 8.0, 16.0, 32.0),
         ("shared", 256.0): (16.0, 32.0), ("signed", 16.0): (0.5, 1.0, 2.0, 4.0), ("signed", 64.0): (0.5, 1.0, 2.0, 4.0),
         ("separate", 16.0): (1.0, 4.0, 16.0), ("separate", 64.0): (1.0, 4.0, 16.0)}

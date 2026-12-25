@@ -1,7 +1,7 @@
 {
   "title": "Code and data for \"The Form of Dissipation Shapes What a Quantum Reservoir Remembers\"",
   "upload_type": "software",
-  "description": "<p>Simulation code, raw results, figure scripts and interval certificates for the paper \"The Form of Dissipation Shapes What a Quantum Reservoir Remembers\" (arXiv:2608.14181). The README explains how to reproduce every figure and number.</p>",
+  "description": "<p>Simulation code, raw results, figure scripts and the computer-checked three-spin proof for the paper \"The Form of Dissipation Shapes What a Quantum Reservoir Remembers\" (arXiv:2608.14181). The README explains how to reproduce every figure and number.</p>",
   "creators": [
     {"name": "Baumann, Markus", "affiliation": "Ludwig-Maximilians-Universität München", "orcid": "0009-0007-3575-1006"},
     {"name": "Fink, Itamar", "affiliation": "Ludwig-Maximilians-Universität München", "orcid": "0009-0000-2262-4445"},

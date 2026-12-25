@@ -5,7 +5,7 @@ __pycache__/
 build/
 .pytest_cache/
 
-# raw records unpacked from paper_v2/data/raw_results.tar.gz, and new runs
+# records unpacked from data/results.tar.gz, and new runs
 results/
 
 # LaTeX build files
@@ -20,3 +20,7 @@ results/
 
 # macOS
 .DS_Store
+
+# environment and output of the proof programs
+.cert/
+verified.json

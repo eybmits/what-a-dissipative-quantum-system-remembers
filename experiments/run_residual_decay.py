@@ -24,7 +24,7 @@ import exact_capacity as ec  # sets the BLAS threads from --threads
 import numpy as np
 import run_clock as rc
 import run_dark_projection as rdp
-import run_final_scaling as rfs
+import common
 
 psim = ec.psim
 OUT = ec.HERE.parent / "results" / "residual_decay"
@@ -83,7 +83,7 @@ def best_gamma(name, ratio, factor=1.0):
     return round(factor * float(np.sqrt(a * ratio / b)), 2)
 
 
-SEEDS = rfs.deterministic_seeds(8)
+SEEDS = common.deterministic_seeds(8)
 STAGES = {
     "coefficients": (coefficients_case, [(s, n) for n in CHANNELS for s in SEEDS], ("seed", "design")),
     "relaxation": (relaxation_case,

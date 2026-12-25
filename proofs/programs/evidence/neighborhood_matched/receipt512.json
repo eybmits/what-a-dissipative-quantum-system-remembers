@@ -1,0 +1,116 @@
+{
+  "precision_bits": 512,
+  "gain_prefactor": 8,
+  "shots": 1000,
+  "common_box_halfwidth": "2^-9",
+  "rows": [
+    {
+      "seed": 8675309,
+      "central_bonds": [
+        [
+          -1090478450182955,
+          4503599627370496
+        ],
+        [
+          2832861110130415,
+          4503599627370496
+        ],
+        [
+          141655331140389,
+          562949953421312
+        ]
+      ],
+      "leaf_count": 64,
+      "cells_by_depth": {
+        "2": 64
+      },
+      "measured_recall_lower": "[0.0007573576492561602917734 +/- 7.17e-28]",
+      "phase_separation_lower": "[0.4161863974295556545258 +/- 4.33e-23]",
+      "population_tree_lower": "[1.097651847857110930367 +/- 9.83e-23]",
+      "stationary_probability_lower": "[0.1208145730197429656982 +/- 4.23e-23]",
+      "mean_dissipation_pivot_lower": "[7.947340509155765175819 +/- 3.98e-22]",
+      "same_input_dissipation_pivot_lower": "[5.157561304778937483206 +/- 3.93e-22]"
+    },
+    {
+      "seed": 424242,
+      "central_bonds": [
+        [
+          -228811193997493,
+          4503599627370496
+        ],
+        [
+          -3557054499308761,
+          4503599627370496
+        ],
+        [
+          -953802368422637,
+          2251799813685248
+        ]
+      ],
+      "leaf_count": 64,
+      "cells_by_depth": {
+        "2": 64
+      },
+      "measured_recall_lower": "[6.458240280179481004654e-5 +/- 4.01e-28]",
+      "phase_separation_lower": "[0.3356616529636085033417 +/- 2.53e-23]",
+      "population_tree_lower": "[0.8661479421982240278985 +/- 4.98e-23]",
+      "stationary_probability_lower": "[0.1594429588876664638519 +/- 2.89e-23]",
+      "mean_dissipation_pivot_lower": "[6.712757062661694362760 +/- 4.11e-22]",
+      "same_input_dissipation_pivot_lower": "[4.119540451908960676519 +/- 2.02e-22]"
+    },
+    {
+      "seed": 97531,
+      "central_bonds": [
+        [
+          124473200352059,
+          4503599627370496
+        ],
+        [
+          148623594061319,
+          562949953421312
+        ],
+        [
+          -35536706477349,
+          2251799813685248
+        ]
+      ],
+      "leaf_count": 512,
+      "cells_by_depth": {
+        "3": 512
+      },
+      "measured_recall_lower": "[5.232800097095224048182e-8 +/- 4.56e-30]",
+      "phase_separation_lower": "[0.3655448830686509609222 +/- 4.14e-23]",
+      "population_tree_lower": "[0.1183655198271356796986 +/- 2.99e-24]",
+      "stationary_probability_lower": "[0.1731172399595379829407 +/- 2.63e-23]",
+      "mean_dissipation_pivot_lower": "[1.581253573989670258015 +/- 3.96e-22]",
+      "same_input_dissipation_pivot_lower": "[1.307244963029986420894 +/- 1.70e-22]"
+    },
+    {
+      "seed": 123457,
+      "central_bonds": [
+        [
+          2596893165695549,
+          4503599627370496
+        ],
+        [
+          553939027337317,
+          562949953421312
+        ],
+        [
+          129075501521047,
+          140737488355328
+        ]
+      ],
+      "leaf_count": 512,
+      "cells_by_depth": {
+        "3": 512
+      },
+      "measured_recall_lower": "[1.047823197987955471434e-5 +/- 3.96e-27]",
+      "phase_separation_lower": "[0.4512011366896331310272 +/- 2.18e-23]",
+      "population_tree_lower": "[0.07050869674978185059621 +/- 2.28e-24]",
+      "stationary_probability_lower": "[0.05151239864062517881393 +/- 4.34e-24]",
+      "mean_dissipation_pivot_lower": "[1.741782927871099673212 +/- 4.27e-22]",
+      "same_input_dissipation_pivot_lower": "[1.688723611164758825470 +/- 4.09e-22]"
+    }
+  ]
+}

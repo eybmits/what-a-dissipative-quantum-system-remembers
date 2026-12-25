@@ -1,0 +1,22 @@
+The analytic and executable parts are intended to be read together.
+
+Fixed drive. Appendix C derives the full step to first order from the isolated
+dark subspace. The operator comparison in this directory checks that expansion
+against direct exponentials before fitting or choosing a spin observable.
+The interval calculation verifies mixing of the mean, uniqueness of the
+invariant covariance, positive writing and visible scalar readout. The
+order-generating calculation then supplies the distribution. A finite-rate
+slope in the operator comparison is a numerical diagnostic, not an interval
+bound on the remainder.
+
+Matched drive. Appendix C derives the population and covariance equations
+after the two signed branches approach the same leading rotation. The
+certificates check phase separation, stability, writing and visibility;
+the analytic tail argument gives the scaled horizon. Interval enclosures
+at the centers for continuous prefactors and parameter-box enclosures at
+the selected prefactor describe different domains.
+
+The full dataset, source and pinned software environment are supplied in
+the scientific package. A run of verify_certificates.py is a local
+reproduction of its computer-assisted components. Independent review of
+the derivation by a specialist is a separate step.

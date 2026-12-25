@@ -39,7 +39,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-import _paths  # noqa: F401,E402
 import run_five_spin_orders as rfo  # noqa: E402   sets the BLAS threads from --threads, so it comes before numpy
 import numpy as np  # noqa: E402
 import scipy.linalg as la  # noqa: E402
@@ -47,7 +46,7 @@ import scipy.sparse as sp  # noqa: E402
 import scipy.sparse.linalg  # noqa: F401,E402
 
 import run_dark_projection as rdp  # noqa: E402
-import run_final_scaling as rfs  # noqa: E402
+import common  # noqa: E402
 
 OUT = HERE.parent / "results" / "lifetime"
 OLD = HERE.parent / "results" / "five_spin_orders" / "orders.jsonl"
@@ -224,7 +223,7 @@ def run(stage, workers):
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / ("lifetime.jsonl" if stage == "grid" else "far.jsonl")
     done = {key(r) for r in map(json.loads, path.open())} if path.exists() else set()
-    tasks = [t for t in jobs(stage, rfs.deterministic_seeds(8)) if t not in done]
+    tasks = [t for t in jobs(stage, common.deterministic_seeds(8)) if t not in done]
     print(f"{len(tasks)} tasks left", flush=True)
     with get_context("spawn").Pool(workers) as pool, path.open("a") as handle:
         for i, r in enumerate(pool.imap_unordered(case, tasks), 1):

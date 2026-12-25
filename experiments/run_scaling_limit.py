@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""The scaling limit of a long memory, evaluated for the five-spin reservoir (paper_v2, Sec. 3.3 and
-Appendices B.4 and E.3).
+"""The scaling limit of a long memory, evaluated for the five-spin reservoir (Theorem 2, Appendices B 3 and D 2).
 
 A reservoir step r' = A(u) r + b(u) on the traceless coordinates of the state that expands as
 
@@ -30,7 +29,7 @@ Stages:
   limit   the limit on a grid of nu for four reservoirs and both channels: shares of orders one and two in the
           capacity of the 45 features, mean order, mixing number rho(F)/(1 - rho(F)) and the variance of the features
           carried by single inputs (limit.jsonl)
-  exact   the order recursion of Methods for the full five-spin master equation at nu = 1/16 ... 64: two reservoirs
+  exact   the order recursion of Appendix B 1 for the full five-spin master equation at nu = 1/16 ... 64: two reservoirs
           at the weakest leak (gamma = 1/4096 and 4096), the first also at a leak four times larger (exact.jsonl)
   dark    the recursion for the strong-loss generator against its limit, gamma = 2^6 ... 2^18 (dark.jsonl)
 
@@ -55,9 +54,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE / "theory" / "finite_shots_vs_gamma"))
 
-import _paths  # noqa: F401,E402
 import numpy as np  # noqa: E402
 import scipy.linalg as la  # noqa: E402
 
@@ -73,8 +70,8 @@ WEAKEST = {"separate": 1 / 4096, "signed": 4096.0}
 
 
 def seeds():
-    import run_final_scaling as rfs
-    return rfs.deterministic_seeds(8)[:4]
+    import common
+    return common.deterministic_seeds(8)[:4]
 
 
 # ------------------------------------------------------------------------------------------------ the models
@@ -144,7 +141,7 @@ def effective_readout(M0, M1, tol=1e-9):
     return np.vstack([U[:, :r].T @ M0, U[:, r:].T @ M1]), r
 
 
-# ------------------------------------------------------------------------------- the order recursion of Methods
+# ------------------------------------------------------------------------------- the order recursion
 class Stein:
     """X - A X A^T = C through the eigenvectors of A."""
 

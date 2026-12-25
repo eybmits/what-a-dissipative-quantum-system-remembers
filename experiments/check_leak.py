@@ -18,7 +18,7 @@ import sys
 import check_input_rotations as cir
 import exact_capacity as ec
 import numpy as np
-import run_final_scaling as rfs
+import common
 import scipy.linalg as la
 
 OUT = ec.HERE.parent / "results" / "input_rotations" / "leak.jsonl"
@@ -80,7 +80,7 @@ def main():
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w") as f:
-        for seed in rfs.deterministic_seeds(8):
+        for seed in common.deterministic_seeds(8):
             H0, H1 = cir.hamiltonians(seed, "separate")
             K0, K1 = real(commutator(H0), full, full), real(commutator(H1), full, full)
             Ks = [K0 + xi * K1 for xi in x]

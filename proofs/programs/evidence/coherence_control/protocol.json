@@ -1,0 +1,10 @@
+{
+  "question":"For each full matched Lindblad step, compare a common loss-only stationary recovery with and without an unrecorded dephasing in the dark static-energy eigenbasis. The contrast tests temporal coherence in these controlled channels.",
+  "design":"Frozen after the matched spin limits were identified, before computing the paired interventions. Apply the same dark embedding, complete finite-rate spin step, and infinite-time loss-only recovery on each interval. In the dephased arm also remove every inter-energy coherence after each recovery; discard the dephasing outcome. Both arms measure physical Pauli X1 only after the final recovery/dephasing.",
+  "seeds":[8675309,424242,97531,123457],
+  "gamma":[256,1024,4096,16384,65536,262144],
+  "gain_prefactor":8,
+  "shots":1000,
+  "observables":"Stationary population regression, scalar full-spin X1 binary readout using 1000 independent shots; total strictly-past linear recall, signal variance, noise, stationary innovation norm, and their scaling. No finite-training or recovery-time efficiency inference.",
+  "checks":"Retain all forty-eight arm results. Verify trace preservation, Choi positivity to numerical precision, and moment errors. Cross-check small dephased scores at every center and loss with a different basis/validated finite-rate balls; separate these checks from the analytical zero-limit proof."
+}

@@ -22,9 +22,9 @@ import scipy.linalg as sla
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import run_final_scaling as rfs  # noqa: E402
+import common  # noqa: E402
 
-OUT = HERE.parent / "results" / "review_runs" / "leak_size.json"
+OUT = HERE.parent / "results" / "strong_loss" / "leak_size.json"
 H_FIELD = 0.5
 X = np.array([[0, 1], [1, 0]], dtype=complex)
 Z = np.diag([1.0, -1.0]).astype(complex)
@@ -88,7 +88,7 @@ def leak(n, seeds):
 
 
 def main() -> None:
-    seeds = rfs.deterministic_seeds(8)
+    seeds = common.deterministic_seeds(8)
     record = {}
     for n in (3, 4, 5, 6):
         protected, values = leak(n, seeds)

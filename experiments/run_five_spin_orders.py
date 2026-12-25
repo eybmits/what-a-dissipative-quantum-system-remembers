@@ -1,22 +1,17 @@
 #!/usr/bin/env python3
-"""Order of the memory of the five-spin reservoir from exact moments (paper_v2, Sec. 2.4, Methods, Appendix A).
+"""Writing: how many inputs the memory of the five-spin reservoir combines, from exact covariances.
 
-For local loss and opposite phases on a grid of loss rates (powers of four) and input amplitudes (powers of two, and the
-gentle-writing amplitude), this computes for the readout of the 45 features of the paper:
+For independent decay and opposite phases, on a grid of loss rates and input amplitudes, for the readout of the 45 features:
 
-  orders      share of the capacity carried by products of k inputs, from the order recursion of Methods,
-              G_1 = (1-B)^{-1} V, G_{k+1} = (1-B)^{-1} K G_k, continued by its geometric tail once the ratio of
-              successive orders has settled
-  mean_order  mean order of the capacity; single: share of single past inputs (delays 1, 2, ...)
-  memory300   linear recall summed over delays 1 to 300, from exact moments (no finite test set); memory: all delays
-  tau90       the delay below which 90% of that recall lies
-  t_mem, s    (full amplitude and gentle writing) the mixing law: t_mem = 1/(1 - lambda) from the slowest
-              covariance mode lambda of the full step T X = E[A X A^T] (right eigenvector Q, left eigenvector l, two
-              steps of inverse iteration), and the mixing fraction s = l(K Q) / l(Q), so that the law predicts the
-              mean order s t_mem (Appendix A, physical channels)
+  orders      share of the capacity carried by products of k inputs, from the recursion G_1 = (1 - T0)^(-1) V,
+              G_{k+1} = (1 - T0)^(-1) F G_k of Appendix B 1, continued by its geometric tail
+  mean_order  mean number of inputs; single: share of single past inputs
+  memory300   linear memory capacity over the delays 1 to 300; memory: over all delays
+  tau90       the delays that hold 90% of memory300
+  t_mem, s    lifetime and mixing fraction of the slowest covariance after two steps of inverse iteration. The paper uses the
+              definition of run_lifetime.py instead
 
-Inputs u are uniform on [0, 1]; expectations over u use Gauss-Legendre quadrature, and every step map is an exact
-matrix exponential at a quadrature node. The input amplitude is scaled as in run_clock.py.
+Inputs are uniform on [0, 1]. Averages over them use Gauss-Legendre quadrature.
 
 Run with:  python experiments/run_five_spin_orders.py [--seeds 4] [--workers 2] [--threads 5]   (resumes)
 """
@@ -37,16 +32,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE / "theory" / "finite_shots_vs_gamma"))
 
-import _paths  # noqa: F401,E402
 import numpy as np  # noqa: E402
 import scipy.linalg as la  # noqa: E402
 
 import psim  # noqa: E402
 import run_clock as rc  # noqa: E402
 import run_dark_projection as rdp  # noqa: E402
-import run_final_scaling as rfs  # noqa: E402
+import common  # noqa: E402
 
 OUT = HERE.parent / "results" / "five_spin_orders"
 NODES = 6                                  # Gauss-Legendre nodes in u; 5 and 12 agree to six digits
@@ -197,9 +190,9 @@ def case(task):
 
 
 # the grid: loss rates in powers of four and amplitudes in powers of two put the collapse variables gamma eta^2
-# and gamma / eta^2 on one grid of powers of four for every amplitude; the gentle lines eta = gamma^(-1/2) (opposite
-# phases) and gamma^(1/2) (local loss) are on it as well. The full amplitude reaches s t_mem >> 1, where the law is
-# asymptotic: up to gamma = 16384 for opposite phases and down to 1/4096 for local loss.
+# and gamma / eta^2 on one grid of powers of four for every amplitude; the scaled amplitudes eta = gamma^(-1/2) (opposite
+# phases) and gamma^(1/2) (independent decay) are on it as well. The full amplitude reaches s t_mem >> 1, where the law is
+# asymptotic: up to gamma = 16384 for opposite phases and down to 1/4096 for independent decay.
 AMPS = (1.0, 0.5, 0.25, 0.125)
 GRID = {"signed": tuple(float(4.0 ** k) for k in range(0, 8)),             # 1 ... 16384
         "separate": tuple(float(4.0 ** -k) for k in range(-1, 7))}         # 4 ... 1/4096
@@ -210,7 +203,7 @@ WITH_REST = "--rest" in sys.argv
 
 
 def jobs(seeds, collapse_seeds):
-    """First the law: full amplitude and gentle writing on all seeds (on the collapse seeds at the extreme loss
+    """First the fixed and the scaled amplitude on all seeds (on the collapse seeds at the extreme loss
     rates); then the other amplitudes, for the collapse of the recall range, on the collapse seeds."""
     law, rest = [], []
     for name in ("signed", "separate"):
@@ -237,7 +230,7 @@ def main():
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "orders.jsonl"
-    seeds = rfs.deterministic_seeds(8)
+    seeds = common.deterministic_seeds(8)
     tasks = jobs(seeds[:args.seeds], seeds[:args.collapse_seeds])
     if args.only:
         tasks = [t for t in tasks if t[1] == args.only]

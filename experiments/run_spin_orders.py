@@ -1,21 +1,14 @@
 #!/usr/bin/env python3
-"""Exact memory of the three-spin reservoir with one shared jump, without shot noise.
+"""Three spins with the jump operator sqrt(gamma) (s1 - s2 - s3): how many inputs the signal in X_1 combines (Appendix C 2).
 
-For each Hamiltonian, loss rate and input strength this computes, for the
-physical observable X_1 and from stationary moments only:
+Exact covariances, with H = sum_{i<j} J_ij X_i X_j + Z/2 + (3 + eta u) X / 4, steps of 1/2 and binary inputs u = +-1:
 
-  orders      share of the ideal memory carried by products of k input times,
-              k = 1..K, from the order recursion G_{k+1} = (I - B)^{-1} D G_k D^T
+  orders      share of the capacity carried by products of k inputs, from the recursion G_{k+1} = (1 - B)^(-1) D G_k D^T
   mean order  sum_k k C_k
-  single      share of strictly past single inputs, a^T A G_1 A^T a / a^T S a
-  size        signal variance a^T S a of X_1
-  range       delays that hold 90% of the single-input recall
-
-Model as in the Nov 2026 manuscript: H = sum_{i<j} J_ij X_i X_j + Z/2 + (3 + eta u) X / 4,
-one jump sqrt(gamma) (s1 - s2 - s3), steps of 1/2, binary inputs u = +-1.
-
-prefactor   share of single past inputs and signal size against the prefactor c of the gentle-writing amplitude
-            eta = c / sqrt(gamma), at gamma = 4096
+  single      share of single past inputs
+  size        variance of X_1
+  range       delays that hold 90% of the capacity of single inputs
+  prefactor   the same shares against the prefactor c of the scaled amplitude eta = c / sqrt(gamma), at gamma = 4096
 
 Run with:  python experiments/run_spin_orders.py [extra | prefactor]
 """

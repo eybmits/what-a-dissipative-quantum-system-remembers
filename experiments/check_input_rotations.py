@@ -20,7 +20,7 @@ import argparse
 
 import exact_capacity as ec  # sets the BLAS threads from --threads
 import numpy as np
-import run_final_scaling as rfs
+import common
 import scipy.linalg as la
 from run_leak_size import LOWER, X, Z, couplings, site
 
@@ -122,6 +122,6 @@ if __name__ == "__main__":
     p.add_argument("--analyse", action="store_true")
     a = p.parse_args()
     if not a.analyse:
-        ec.resume(OUT, [(s, n) for n in ("signed", "shared", "separate") for s in rfs.deterministic_seeds(8)], case,
+        ec.resume(OUT, [(s, n) for n in ("signed", "shared", "separate") for s in common.deterministic_seeds(8)], case,
                   ("seed", "design"), a.workers)
     analyse()

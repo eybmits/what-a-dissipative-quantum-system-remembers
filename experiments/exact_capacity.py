@@ -28,9 +28,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE / "theory" / "finite_shots_vs_gamma"))
 
-import _paths  # noqa: F401,E402
 import numpy as np  # noqa: E402
 import scipy.linalg as la  # noqa: E402
 from scipy.sparse.linalg import LinearOperator, gmres  # noqa: E402

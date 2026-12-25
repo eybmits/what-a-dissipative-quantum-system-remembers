@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Linear memory capacity over loss rate and input amplitude: is there a best amplitude? (Appendix E.4)
+"""Linear memory capacity over loss rate and input amplitude: the best amplitude (Fig. 4, Appendix D 3)
 
 The five-spin reservoir of run_clock.py with the uniform input, for independent decay ("separate") at
 gamma = 2^-8 ... 2^-2 and 1 and for the opposite-phase channel ("signed") at gamma = 1, 4 and 2^3 ... 2^8, at fifteen
 amplitudes eta = 2^-7 ... 1 in steps of sqrt(2), on the first four reservoirs. Features are exact or sampled with
-10^6, 10^7 and 10^8 preparations per setting and step from the state with the full history. The lifetime of a loss
-rate is the single-input recall time at eta = 2^-8, where mixing is negligible (geometric mean over the reservoirs).
+10^6, 10^7 and 10^8 shots per setting and step from the state with the full history. The lifetime of a loss
+rate is the relaxation time at eta = 2^-8, where hardly any inputs mix (geometric mean over the reservoirs).
 
 The analysis reports, for the loss rates with a lifetime of at least four steps:
   exact readout     the amplitude of the largest capacity, and how the largest amplitude that keeps 90% of it scales
@@ -35,7 +35,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE / "theory" / "finite_shots_vs_gamma"))
 
 import numpy as np  # noqa: E402
 
@@ -61,8 +60,8 @@ def case(task):
 
 
 def run(workers):
-    import run_final_scaling as rfs
-    seeds = rfs.deterministic_seeds(8)[:4]
+    import common
+    seeds = common.deterministic_seeds(8)[:4]
     OUT.mkdir(parents=True, exist_ok=True)
     done = set()
     for kind in ("map", "lifetime"):
@@ -151,7 +150,7 @@ def analyse():
                 tracked = rows.max(axis=1)
                 j = int(np.argmax(rows.mean(axis=0)))
                 share = rows[:, j] / tracked
-                print(f"    optimum, {n:.0e} preparations: exponent {exponent(t[keep], [peak(c) for c in rows])}; "
+                print(f"    optimum, {n:.0e} shots: exponent {exponent(t[keep], [peak(c) for c in rows])}; "
                       f"eta = {ETAS[j]:.3f} at every loss rate keeps {share.min():.2f}-{share.max():.2f} "
                       f"(mean {share.mean():.3f}) of the tracked optimum; best capacity {tracked.max():.1f} tracked, "
                       f"{rows[:, j].max():.1f} with this amplitude")

@@ -1,12 +1,10 @@
-"""Rate profiles (Track A) and jump-operator families (Track B).
+"""Jump operators and loss rates.
 
-Track A keeps the jump operators fixed at local loss ``L_i = sigma^-_i`` and only
-changes the per-qubit rates ``gamma_i``.  Track B changes the actual jump
-operators.  All builders return a list of ``(L, rate)`` pairs consumable by
-``LindbladReservoir.from_terms`` (or a ``gamma`` array for the CD factory).
+The families of jump operators return a list of ``(L, rate)`` pairs for ``LindbladReservoir.from_terms``. The rate
+profiles change the rates of independent decay from qubit to qubit.
 
-Every comparison must control the *total* dissipative strength so that gains
-cannot be attributed simply to more dissipation; see :func:`normalize_rates`.
+Compare channels at the same total strength, so that a difference does not come from more dissipation alone; see
+:func:`normalize_jump_strength` and :func:`normalize_rates`.
 """
 from __future__ import annotations
 
@@ -18,7 +16,7 @@ from .operators import SMINUS, SPLUS, sminus, splus, pauli_op, two_site_op
 
 
 # ==========================================================================
-# Track A - per-qubit rate profiles (jumps stay L_i = sigma^-_i)
+# Per-qubit rate profiles (jumps stay L_i = sigma^-_i)
 # ==========================================================================
 
 def normalize_rates(gammas: np.ndarray, target_mean: float) -> np.ndarray:
@@ -83,12 +81,12 @@ def adaptive_rates(s: float, a: np.ndarray, b: np.ndarray) -> np.ndarray:
 
 
 # ==========================================================================
-# Track B - jump-operator families (rates uniform unless noted)
+# Jump-operator families (rates uniform unless noted)
 # ==========================================================================
 
 def jump_strength(jumps: List[Tuple[np.ndarray, float]]) -> float:
     """Total dissipative strength ``sum_k rate_k Tr(L_k^dag L_k)`` — the budget that
-    must be held constant across Track-B families for a fair comparison."""
+    must be held constant across families for a fair comparison."""
     return float(sum(rate * np.trace(np.asarray(L).conj().T @ np.asarray(L)).real
                      for L, rate in jumps))
 
@@ -104,21 +102,20 @@ def normalize_jump_strength(jumps: List[Tuple[np.ndarray, float]], target: float
 
 
 def local_loss(n: int, gamma: float) -> List[Tuple[np.ndarray, float]]:
-    """B0: amplitude damping ``L_i = sigma^-_i``."""
+    """Amplitude damping ``L_i = sigma^-_i``."""
     return [(sminus(i, n), float(gamma)) for i in range(n)]
 
 
 def dephasing(n: int, gamma: float) -> List[Tuple[np.ndarray, float]]:
-    """B1: pure dephasing ``L_i = sigma^z_i`` (loses coherence, not energy)."""
+    """Pure dephasing ``L_i = sigma^z_i`` (loses coherence, not energy)."""
     return [(pauli_op("z", i, n), float(gamma)) for i in range(n)]
 
 
 def thermal(n: int, gamma_down: float, gamma_up: float
             ) -> List[Tuple[np.ndarray, float]]:
-    """B2: fixed local gain/loss through lowering and raising jumps.
+    """Fixed local gain/loss through lowering and raising jumps.
 
-    The legacy function name is retained for compatibility with frozen result
-    identifiers.  For a driven interacting Hamiltonian, the fixed ratio
+    For a driven interacting Hamiltonian, the fixed ratio
     ``gamma_up/gamma_down`` does not in general impose detailed balance or
     guarantee relaxation to a Gibbs state.
     """
@@ -129,7 +126,7 @@ def thermal(n: int, gamma_down: float, gamma_up: float
 
 def collective_loss(n: int, gamma: float, c: Optional[Sequence[complex]] = None
                     ) -> List[Tuple[np.ndarray, float]]:
-    """B3: single collective jump ``L = sum_i c_i sigma^-_i``.
+    """Single collective jump ``L = sum_i c_i sigma^-_i``.
 
     ``c`` defaults to all-ones.  To keep the total dissipative strength
     comparable to ``n`` independent local-loss channels of rate ``gamma``, the
@@ -159,14 +156,14 @@ def collective_loss(n: int, gamma: float, c: Optional[Sequence[complex]] = None
 
 def exchange(n: int, gamma: float, edges: Sequence[Tuple[int, int]]
              ) -> List[Tuple[np.ndarray, float]]:
-    """B4: exchange dissipation ``L_ij = sigma^-_i sigma^+_j`` on selected edges
+    """Exchange dissipation ``L_ij = sigma^-_i sigma^+_j`` on selected edges
     (dissipative transport of excitations)."""
     return [(two_site_op(SMINUS, i, SPLUS, j, n), float(gamma)) for i, j in edges]
 
 
 def pair_loss(n: int, gamma: float, edges: Sequence[Tuple[int, int]]
               ) -> List[Tuple[np.ndarray, float]]:
-    """B5 (optional): pair loss ``L_ij = sigma^-_i sigma^-_j``."""
+    """Pair loss ``L_ij = sigma^-_i sigma^-_j``."""
     return [(two_site_op(SMINUS, i, SMINUS, j, n), float(gamma)) for i, j in edges]
 
 

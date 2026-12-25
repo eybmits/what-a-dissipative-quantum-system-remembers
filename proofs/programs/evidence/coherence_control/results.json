@@ -1,0 +1,629 @@
+{
+  "protocol_sha256": "f69514291a57e66c0b4ae97dd2cc8ee719ce33412e56d391ccb755721a882e8e",
+  "rows": [
+    {
+      "seed": 8675309,
+      "gamma": 256,
+      "recovered": {
+        "gain": 0.5319452532121266,
+        "past_gramian": 0.0015021974214233839,
+        "signal_variance": 0.001850009779326244,
+        "single_shot_variance": 0.9739601919300733,
+        "mean": -0.15553069886874568,
+        "innovation_norm": 0.013942814237746775,
+        "stationarity_relative_residual": 1.4577134673839187e-14,
+        "trace_error": 9.125297098810676e-17
+      },
+      "dephased": {
+        "gain": 0.00014173127938481314,
+        "past_gramian": 1.3831591961164443e-07,
+        "signal_variance": 1.4128996435199726e-07,
+        "single_shot_variance": 0.9757612786994382,
+        "mean": -0.15568744332988918,
+        "innovation_norm": 5.6144694285609645e-05,
+        "stationarity_relative_residual": 5.060274340798947e-15,
+        "trace_error": 4.628961326599864e-16
+      },
+      "min_recovered_choi": 1.0349774008729911e-06,
+      "scaled_dephased_half_difference": 14.170796560181852
+    },
+    {
+      "seed": 8675309,
+      "gamma": 1024,
+      "recovered": {
+        "gain": 0.5394975529139899,
+        "past_gramian": 0.0015744692141359447,
+        "signal_variance": 0.0019451530877843885,
+        "single_shot_variance": 0.973246088693352,
+        "mean": -0.15750796239829762,
+        "innovation_norm": 0.007142753295981549,
+        "stationarity_relative_residual": 6.285617657408472e-14,
+        "trace_error": 9.12759928273421e-17
+      },
+      "dephased": {
+        "gain": 9.648288569862272e-06,
+        "past_gramian": 9.40889067769535e-09,
+        "signal_variance": 9.457515694545803e-09,
+        "single_shot_variance": 0.9751780702584317,
+        "mean": -0.1575497390796081,
+        "innovation_norm": 7.291145762443256e-06,
+        "stationarity_relative_residual": 1.3903947902315856e-14,
+        "trace_error": 4.625743551665424e-16
+      },
+      "min_recovered_choi": 1.6524599095102566e-07,
+      "scaled_dephased_half_difference": 14.546621841420695
+    },
+    {
+      "seed": 8675309,
+      "gamma": 4096,
+      "recovered": {
+        "gain": 0.5414166755627703,
+        "past_gramian": 0.001593707354872908,
+        "signal_variance": 0.0019705180476954185,
+        "single_shot_variance": 0.9730694456457215,
+        "mean": -0.15798745616846638,
+        "innovation_norm": 0.003593098796408633,
+        "stationarity_relative_residual": 2.739251335471831e-13,
+        "trace_error": 9.121958796684646e-17
+      },
+      "dephased": {
+        "gain": 6.162558419374921e-07,
+        "past_gramian": 6.008723720676194e-10,
+        "signal_variance": 6.016410993058704e-10,
+        "single_shot_variance": 0.9750366007300661,
+        "mean": -0.15799809704009982,
+        "innovation_norm": 9.217531545641885e-07,
+        "stationarity_relative_residual": 5.4154023250819085e-14,
+        "trace_error": 4.624363108329625e-16
+      },
+      "min_recovered_choi": 2.6298070884496286e-08,
+      "scaled_dephased_half_difference": 14.6420821669537
+    },
+    {
+      "seed": 8675309,
+      "gamma": 16384,
+      "recovered": {
+        "gain": 0.5418983290836756,
+        "past_gramian": 0.001598594967438757,
+        "signal_variance": 0.0019769651925760595,
+        "single_shot_variance": 0.9730253898675242,
+        "mean": -0.15810643547907785,
+        "innovation_norm": 0.0017992745739211543,
+        "stationarity_relative_residual": 9.484295912261027e-13,
+        "trace_error": 9.116710676602118e-17
+      },
+      "dephased": {
+        "gain": 3.8725984841151e-08,
+        "past_gramian": 3.775789514959208e-11,
+        "signal_variance": 3.776994192750966e-11,
+        "single_shot_variance": 0.9750015097560951,
+        "mean": -0.15810910854892274,
+        "innovation_norm": 1.1555666751452957e-07,
+        "stationarity_relative_residual": 3.8281890918541646e-13,
+        "trace_error": 4.623722265573914e-16
+      },
+      "min_recovered_choi": 4.745405950708184e-09,
+      "scaled_dephased_half_difference": 14.666038681565793
+    },
+    {
+      "seed": 8675309,
+      "gamma": 65536,
+      "recovered": {
+        "gain": 0.5420189741292908,
+        "past_gramian": 0.0015998226995251896,
+        "signal_variance": 0.0019785846880815273,
+        "single_shot_variance": 0.9730143811118974,
+        "mean": -0.15813612553752865,
+        "innovation_norm": 0.0008999785116781522,
+        "stationarity_relative_residual": 3.774680529931812e-12,
+        "trace_error": 9.113397311509439e-17
+      },
+      "dephased": {
+        "gain": 2.4237494259230432e-09,
+        "past_gramian": 2.3631381339655466e-12,
+        "signal_variance": 2.3633264985445666e-12,
+        "single_shot_variance": 0.9749927541859963,
+        "mean": -0.15813679461668753,
+        "innovation_norm": 1.4455603206680307e-08,
+        "stationarity_relative_residual": 1.6759149307812205e-12,
+        "trace_error": 4.6234137665993175e-16
+      },
+      "min_recovered_choi": 1.0560635604157444e-09,
+      "scaled_dephased_half_difference": 14.672045683522423
+    },
+    {
+      "seed": 8675309,
+      "gamma": 262144,
+      "recovered": {
+        "gain": 0.5420496655654501,
+        "past_gramian": 0.0016001335586891664,
+        "signal_variance": 0.001978993936029216,
+        "single_shot_variance": 0.9730114987863463,
+        "mean": -0.1581439448022733,
+        "innovation_norm": 0.00045003272322818096,
+        "stationarity_relative_residual": 1.3373274990212355e-11,
+        "trace_error": 9.111558991290054e-17
+      },
+      "dephased": {
+        "gain": 1.5088337552175577e-10,
+        "past_gramian": 1.4710984868131704e-13,
+        "signal_variance": 1.4711278287878515e-13,
+        "single_shot_variance": 0.9749904398043409,
+        "mean": -0.15814411211142854,
+        "innovation_norm": 1.8031338868736063e-09,
+        "stationarity_relative_residual": 5.203569658805037e-12,
+        "trace_error": 4.623262486075868e-16
+      },
+      "min_recovered_choi": 2.820295601141173e-10,
+      "scaled_dephased_half_difference": 14.67028699478952
+    },
+    {
+      "seed": 424242,
+      "gamma": 256,
+      "recovered": {
+        "gain": 0.12336325713691594,
+        "past_gramian": 0.00021655947447672704,
+        "signal_variance": 0.0007591114229486605,
+        "single_shot_variance": 0.9963502882833667,
+        "mean": 0.05376430315445898,
+        "innovation_norm": 0.010108639076834921,
+        "stationarity_relative_residual": 6.167721144469304e-15,
+        "trace_error": 7.383640404257117e-17
+      },
+      "dephased": {
+        "gain": 0.0015139087870040494,
+        "past_gramian": 1.5117250027091725e-06,
+        "signal_variance": 1.544069067908964e-06,
+        "single_shot_variance": 0.9970134501739216,
+        "mean": 0.05463520620451981,
+        "innovation_norm": 0.00019590139286579448,
+        "stationarity_relative_residual": 5.735436331180918e-15,
+        "trace_error": 4.56951484134669e-16
+      },
+      "min_recovered_choi": 5.820760927248282e-07,
+      "scaled_dephased_half_difference": 6.254453334019896
+    },
+    {
+      "seed": 424242,
+      "gamma": 1024,
+      "recovered": {
+        "gain": 0.12478982626471126,
+        "past_gramian": 0.0002181403960518173,
+        "signal_variance": 0.0007517331032589848,
+        "single_shot_variance": 0.9963292394923027,
+        "mean": 0.05402802425073839,
+        "innovation_norm": 0.005090801270707169,
+        "stationarity_relative_residual": 2.401647315732835e-14,
+        "trace_error": 7.352816074546498e-17
+      },
+      "dephased": {
+        "gain": 9.899837358615462e-05,
+        "past_gramian": 9.871674898642428e-08,
+        "signal_variance": 9.923602218470221e-08,
+        "single_shot_variance": 0.9970560243166605,
+        "mean": 0.05425750129997953,
+        "innovation_norm": 2.4860592647927528e-05,
+        "stationarity_relative_residual": 1.1174102303848675e-14,
+        "trace_error": 4.567739634138211e-16
+      },
+      "min_recovered_choi": 4.6203548324163356e-08,
+      "scaled_dephased_half_difference": 6.43669580943387
+    },
+    {
+      "seed": 424242,
+      "gamma": 4096,
+      "recovered": {
+        "gain": 0.12585049565821388,
+        "past_gramian": 0.00022006563552278793,
+        "signal_variance": 0.0007523065615542558,
+        "single_shot_variance": 0.9963209219674981,
+        "mean": 0.05409964390777168,
+        "innovation_norm": 0.002550630063851879,
+        "stationarity_relative_residual": 1.3456198429323538e-13,
+        "trace_error": 7.326192563713367e-17
+      },
+      "dephased": {
+        "gain": 6.256928561018236e-06,
+        "past_gramian": 6.238615651457426e-09,
+        "signal_variance": 6.246784906204279e-09,
+        "single_shot_variance": 0.9970669322705649,
+        "mean": 0.05415774628481409,
+        "innovation_norm": 3.1195058859985197e-06,
+        "stationarity_relative_residual": 7.172543959689742e-14,
+        "trace_error": 4.567169002330906e-16
+      },
+      "min_recovered_choi": 7.118183807204146e-09,
+      "scaled_dephased_half_difference": 6.483367550357067
+    },
+    {
+      "seed": 424242,
+      "gamma": 16384,
+      "recovered": {
+        "gain": 0.12616016244168166,
+        "past_gramian": 0.00022064424141516437,
+        "signal_variance": 0.0007526030131180247,
+        "single_shot_variance": 0.9963186523653931,
+        "mean": 0.05411787709702714,
+        "innovation_norm": 0.0012759900079596428,
+        "stationarity_relative_residual": 3.5462034462452575e-13,
+        "trace_error": 7.30995488507665e-17
+      },
+      "dephased": {
+        "gain": 3.9214827365858867e-07,
+        "past_gramian": 3.9099930617959543e-10,
+        "signal_variance": 3.9112716919417185e-10,
+        "single_shot_variance": 0.997069677629544,
+        "mean": 0.054132448488211596,
+        "innovation_norm": 3.9031319177982675e-07,
+        "stationarity_relative_residual": 1.4056654712931033e-13,
+        "trace_error": 4.566965345054077e-16
+      },
+      "min_recovered_choi": 1.223958417662617e-09,
+      "scaled_dephased_half_difference": 6.495105443215689
+    },
+    {
+      "seed": 424242,
+      "gamma": 65536,
+      "recovered": {
+        "gain": 0.12624031500158703,
+        "past_gramian": 0.00022079470173576567,
+        "signal_variance": 0.0007526850102986419,
+        "single_shot_variance": 0.996318085368459,
+        "mean": 0.054122357868465615,
+        "innovation_norm": 0.0006380801436947053,
+        "stationarity_relative_residual": 1.8436138515689745e-12,
+        "trace_error": 7.301091731932297e-17
+      },
+      "dephased": {
+        "gain": 2.4525233209290153e-08,
+        "past_gramian": 2.4453384090191572e-11,
+        "signal_variance": 2.4455382747621036e-11,
+        "single_shot_variance": 0.9970703757122551,
+        "mean": 0.05412600357766519,
+        "innovation_norm": 4.879995760052242e-08,
+        "stationarity_relative_residual": 1.5315493999401685e-12,
+        "trace_error": 4.566884126889388e-16
+      },
+      "min_recovered_choi": 2.2728846212658772e-10,
+      "scaled_dephased_half_difference": 6.498130590240237
+    },
+    {
+      "seed": 424242,
+      "gamma": 262144,
+      "recovered": {
+        "gain": 0.12626137492612197,
+        "past_gramian": 0.00022083816378882384,
+        "signal_variance": 0.0007527378937591772,
+        "single_shot_variance": 0.996317697612615,
+        "mean": 0.054125451440388,
+        "innovation_norm": 0.0003190494125480119,
+        "stationarity_relative_residual": 5.9246058081593525e-12,
+        "trace_error": 7.296472855626743e-17
+      },
+      "dephased": {
+        "gain": 1.5317742521510566e-09,
+        "past_gramian": 1.5272866718630867e-12,
+        "signal_variance": 1.5273178651463596e-12,
+        "single_shot_variance": 0.9970703368194275,
+        "mean": 0.05412636306870394,
+        "innovation_norm": 6.097271421006792e-09,
+        "stationarity_relative_residual": 2.9237699139236793e-12,
+        "trace_error": 4.566848680002253e-16
+      },
+      "min_recovered_choi": 3.936590648639982e-11,
+      "scaled_dephased_half_difference": 6.499011219262853
+    },
+    {
+      "seed": 97531,
+      "gamma": 256,
+      "recovered": {
+        "gain": 0.008961841077616804,
+        "past_gramian": 9.981362012245259e-06,
+        "signal_variance": 0.00011547334699377327,
+        "single_shot_variance": 0.9982890959907182,
+        "mean": -0.03994284244126853,
+        "innovation_norm": 0.0034033495950851764,
+        "stationarity_relative_residual": 1.426309414708269e-14,
+        "trace_error": 6.48635205793928e-17
+      },
+      "dephased": {
+        "gain": 5.2511246144404724e-05,
+        "past_gramian": 5.242897783955141e-08,
+        "signal_variance": 5.315690099984242e-08,
+        "single_shot_variance": 0.9983801633704886,
+        "mean": -0.04024653367198763,
+        "innovation_norm": 2.5291954666103998e-05,
+        "stationarity_relative_residual": 5.274974619528455e-15,
+        "trace_error": 4.642672108484367e-16
+      },
+      "min_recovered_choi": 2.3510864604444557e-07,
+      "scaled_dephased_half_difference": 6.019824343659948
+    },
+    {
+      "seed": 97531,
+      "gamma": 1024,
+      "recovered": {
+        "gain": 0.009271992232638929,
+        "past_gramian": 1.0387233204065976e-05,
+        "signal_variance": 0.0001220893289741006,
+        "single_shot_variance": 0.9981912907077424,
+        "mean": -0.041068478950206495,
+        "innovation_norm": 0.001740104008011176,
+        "stationarity_relative_residual": 5.322857898028207e-14,
+        "trace_error": 6.454535528273112e-17
+      },
+      "dephased": {
+        "gain": 3.680424536565284e-06,
+        "past_gramian": 3.6742083064509175e-09,
+        "signal_variance": 3.6867468146018377e-09,
+        "single_shot_variance": 0.9983073151355477,
+        "mean": -0.04114220676757043,
+        "innovation_norm": 3.3358404022640034e-06,
+        "stationarity_relative_residual": 4.2878252630942206e-14,
+        "trace_error": 4.642320705845996e-16
+      },
+      "min_recovered_choi": 4.024076591784602e-08,
+      "scaled_dephased_half_difference": 6.125958506380346
+    },
+    {
+      "seed": 97531,
+      "gamma": 4096,
+      "recovered": {
+        "gain": 0.009353229952399612,
+        "past_gramian": 1.0492739189863638e-05,
+        "signal_variance": 0.00012366336256685746,
+        "single_shot_variance": 0.9981671968509277,
+        "mean": -0.04134174387354138,
+        "innovation_norm": 0.0008747003135408569,
+        "stationarity_relative_residual": 2.1686039499931124e-13,
+        "trace_error": 6.437370588160741e-17
+      },
+      "dephased": {
+        "gain": 2.370851175742331e-07,
+        "past_gramian": 2.366796030623491e-10,
+        "signal_variance": 2.368806433949029e-10,
+        "single_shot_variance": 0.9982893457130131,
+        "mean": -0.04136005379718799,
+        "innovation_norm": 4.2291972520737335e-07,
+        "stationarity_relative_residual": 6.105578964477494e-14,
+        "trace_error": 4.642086788182952e-16
+      },
+      "min_recovered_choi": 6.360053226388462e-09,
+      "scaled_dephased_half_difference": 6.152413802186518
+    },
+    {
+      "seed": 97531,
+      "gamma": 16384,
+      "recovered": {
+        "gain": 0.009373859492473685,
+        "past_gramian": 1.0519467035607288e-05,
+        "signal_variance": 0.00012405181308176237,
+        "single_shot_variance": 0.9981611925701164,
+        "mean": -0.04140960778372441,
+        "innovation_norm": 0.00043792647465861444,
+        "stationarity_relative_residual": 1.0905618518875478e-12,
+        "trace_error": 6.428089023260952e-17
+      },
+      "dephased": {
+        "gain": 1.493177747298574e-08,
+        "past_gramian": 1.4906167694236242e-11,
+        "signal_variance": 1.4909329596399403e-11,
+        "single_shot_variance": 0.9982848658561496,
+        "mean": -0.04141417787353801,
+        "innovation_norm": 5.305499562655566e-08,
+        "stationarity_relative_residual": 4.210337635124043e-13,
+        "trace_error": 4.641960226131865e-16
+      },
+      "min_recovered_choi": 1.2596146159809114e-09,
+      "scaled_dephased_half_difference": 6.159020267402199
+    },
+    {
+      "seed": 97531,
+      "gamma": 65536,
+      "recovered": {
+        "gain": 0.009379134107894909,
+        "past_gramian": 1.0526284263194442e-05,
+        "signal_variance": 0.00012414906222943915,
+        "single_shot_variance": 0.998159686329121,
+        "mean": -0.04142661715189378,
+        "innovation_norm": 0.00021903688638161262,
+        "stationarity_relative_residual": 3.4061592932481283e-12,
+        "trace_error": 6.423237769955394e-17
+      },
+      "dephased": {
+        "gain": 9.352418207942423e-10,
+        "past_gramian": 9.336367042559422e-13,
+        "signal_variance": 9.336862034982602e-13,
+        "single_shot_variance": 0.9982837407653995,
+        "mean": -0.04142775921609508,
+        "innovation_norm": 6.6382618291966636e-09,
+        "stationarity_relative_residual": 1.8696268234807388e-12,
+        "trace_error": 4.641894820713844e-16
+      },
+      "min_recovered_choi": 2.945339908457246e-10,
+      "scaled_dephased_half_difference": 6.160779357158701
+    },
+    {
+      "seed": 97531,
+      "gamma": 262144,
+      "recovered": {
+        "gain": 0.009378513137282884,
+        "past_gramian": 1.052565659939691e-05,
+        "signal_variance": 0.00012415658271057833,
+        "single_shot_variance": 0.9981595504890146,
+        "mean": -0.04142816588113439,
+        "innovation_norm": 0.00010951170327432705,
+        "stationarity_relative_residual": 1.4239341675491379e-11,
+        "trace_error": 6.420756181726155e-17
+      },
+      "dephased": {
+        "gain": 5.867893013573411e-11,
+        "past_gramian": 5.857821851823065e-14,
+        "signal_variance": 5.857899348146375e-14,
+        "single_shot_variance": 0.9982836834157023,
+        "mean": -0.04142845138596268,
+        "innovation_norm": 8.332295476109049e-10,
+        "stationarity_relative_residual": 5.765960556335967e-12,
+        "trace_error": 4.64186160439582e-16
+      },
+      "min_recovered_choi": 9.33775788058739e-11,
+      "scaled_dephased_half_difference": 6.16168474188682
+    },
+    {
+      "seed": 123457,
+      "gamma": 256,
+      "recovered": {
+        "gain": 0.051370019258551794,
+        "past_gramian": 6.333475172370492e-05,
+        "signal_variance": 0.00036606748248728486,
+        "single_shot_variance": 0.8668452677480831,
+        "mean": -0.36440179029394143,
+        "innovation_norm": 0.010905139553997804,
+        "stationarity_relative_residual": 1.1776223643238285e-14,
+        "trace_error": 1.0012694130729329e-16
+      },
+      "dephased": {
+        "gain": 0.00886612941875521,
+        "past_gramian": 7.75431842423773e-06,
+        "signal_variance": 7.865383887512177e-06,
+        "single_shot_variance": 0.8667348004764132,
+        "mean": -0.36504429065484545,
+        "innovation_norm": 0.0003117176559472556,
+        "stationarity_relative_residual": 5.589443487859483e-15,
+        "trace_error": 4.752743810750756e-16
+      },
+      "min_recovered_choi": 6.296525314334965e-07,
+      "scaled_dephased_half_difference": 7.0432566309262885
+    },
+    {
+      "seed": 123457,
+      "gamma": 1024,
+      "recovered": {
+        "gain": 0.04559644029197981,
+        "past_gramian": 5.736671997465427e-05,
+        "signal_variance": 0.0003954928258127463,
+        "single_shot_variance": 0.8626474940741287,
+        "mean": -0.3700770367100052,
+        "innovation_norm": 0.005553207498614907,
+        "stationarity_relative_residual": 4.769917856573943e-14,
+        "trace_error": 1.0060884000920072e-16
+      },
+      "dephased": {
+        "gain": 0.0005835643357793069,
+        "past_gramian": 5.03856790437311e-07,
+        "signal_variance": 5.056248730839196e-07,
+        "single_shot_variance": 0.8629069580162518,
+        "mean": -0.37026009285213973,
+        "innovation_norm": 3.9420649288279546e-05,
+        "stationarity_relative_residual": 4.198596802863576e-14,
+        "trace_error": 4.751003974008889e-16
+      },
+      "min_recovered_choi": 4.822675021496698e-08,
+      "scaled_dephased_half_difference": 7.191889863620957
+    },
+    {
+      "seed": 123457,
+      "gamma": 4096,
+      "recovered": {
+        "gain": 0.045479967594268,
+        "past_gramian": 5.7667754374106654e-05,
+        "signal_variance": 0.0004064354657932528,
+        "single_shot_variance": 0.8615459648130153,
+        "mean": -0.37154757396757626,
+        "innovation_norm": 0.002791447639429297,
+        "stationarity_relative_residual": 2.394078696618735e-13,
+        "trace_error": 1.0070569451165156e-16
+      },
+      "dephased": {
+        "gain": 3.689364739417641e-05,
+        "past_gramian": 3.1800446313095045e-08,
+        "signal_variance": 3.18281973716639e-08,
+        "single_shot_variance": 0.8619172757590641,
+        "mean": -0.37159479599792367,
+        "innovation_norm": 4.941652791996486e-06,
+        "stationarity_relative_residual": 1.465350189659606e-13,
+        "trace_error": 4.750263744996037e-16
+      },
+      "min_recovered_choi": 5.835663912210799e-09,
+      "scaled_dephased_half_difference": 7.22863389328955
+    },
+    {
+      "seed": 123457,
+      "gamma": 16384,
+      "recovered": {
+        "gain": 0.045532407861936595,
+        "past_gramian": 5.7856913653640045e-05,
+        "signal_variance": 0.0004094083310201821,
+        "single_shot_variance": 0.8612671366395521,
+        "mean": -0.3719186134484636,
+        "innovation_norm": 0.0013976526686509225,
+        "stationarity_relative_residual": 6.306174628456752e-13,
+        "trace_error": 1.0070954611612297e-16
+      },
+      "dephased": {
+        "gain": 2.312255308563059e-06,
+        "past_gramian": 1.992400305328993e-09,
+        "signal_variance": 1.9928344005260432e-09,
+        "single_shot_variance": 0.8616676930132066,
+        "mean": -0.37193051097477736,
+        "innovation_norm": 6.181451125740539e-07,
+        "stationarity_relative_residual": 4.58304520585089e-13,
+        "trace_error": 4.749916909923995e-16
+      },
+      "min_recovered_choi": 1.1188661341570067e-09,
+      "scaled_dephased_half_difference": 7.2377889118671135
+    },
+    {
+      "seed": 123457,
+      "gamma": 65536,
+      "recovered": {
+        "gain": 0.045550127420408926,
+        "past_gramian": 5.79105269789717e-05,
+        "signal_variance": 0.00041016057436982044,
+        "single_shot_variance": 0.8611976030614164,
+        "mean": -0.3720110702172904,
+        "innovation_norm": 0.0006990673772394772,
+        "stationarity_relative_residual": 3.4374747802474276e-12,
+        "trace_error": 1.006992673997417e-16
+      },
+      "dephased": {
+        "gain": 1.4461038549433493e-07,
+        "past_gramian": 1.2459712820372519e-10,
+        "signal_variance": 1.2460391263740108e-10,
+        "single_shot_variance": 0.8616055462322683,
+        "mean": -0.37201405033026347,
+        "innovation_norm": 7.728057596553197e-08,
+        "stationarity_relative_residual": 4.434624579630229e-12,
+        "trace_error": 4.749748927599413e-16
+      },
+      "min_recovered_choi": 2.599612375632917e-10,
+      "scaled_dephased_half_difference": 7.240096564416566
+    },
+    {
+      "seed": 123457,
+      "gamma": 262144,
+      "recovered": {
+        "gain": 0.045558281728534655,
+        "past_gramian": 5.793057950780242e-05,
+        "signal_variance": 0.00041039346678065476,
+        "single_shot_variance": 0.8611773060810133,
+        "mean": -0.3720380362976427,
+        "innovation_norm": 0.0003495727462266236,
+        "stationarity_relative_residual": 1.066405899825006e-11,
+        "trace_error": 1.006909506420851e-16
+      },
+      "dephased": {
+        "gain": 9.045271410770035e-09,
+        "past_gramian": 7.793289640546249e-12,
+        "signal_variance": 7.793395518735542e-12,
+        "single_shot_variance": 0.8615871449444344,
+        "mean": -0.3720387816448336,
+        "innovation_norm": 9.661139698358026e-09,
+        "stationarity_relative_residual": 5.6323013688032634e-12,
+        "trace_error": 4.749666317846781e-16
+      },
+      "min_recovered_choi": 5.077259790029599e-11,
+      "scaled_dephased_half_difference": 7.241084821225895
+    }
+  ]
+}

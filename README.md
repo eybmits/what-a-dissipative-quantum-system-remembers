@@ -1,86 +1,138 @@
-# The form of dissipation shapes what a quantum reservoir remembers
+# The Form of Dissipation Shapes What a Quantum Reservoir Remembers
 
-Manuscript source, code and data for the paper by Markus Baumann, Itamar Fink, Johannes Wittmann,
-Claudia Linnhoff-Popien and Jonas Stein, [arXiv:2608.14181](https://arxiv.org/abs/2608.14181) (version 2).
+[Paper](paper/dissipation_qrc_pra.pdf) · [arXiv:2608.14181](https://arxiv.org/abs/2608.14181) · [Try it](#try-it-in-ten-seconds) · [Reproduce the figures](#reproduce-the-paper) · [Cite](#cite)
 
-The rate of dissipation is the usual control of a quantum reservoir computer. The paper shows that the form of the
-dissipation decides whether a memory survives strong loss, and how it is stored, written and read:
+![Left: memories stored in five spins with independent decay in red and with collective decay in blue. Right: two waves that cancel.](assets/cover.jpg)
 
-- **Storing.** With collective decay, the quantum Zeno effect holds the memory in dark states, and it lasts longer
-  the stronger the loss.
-- **Writing.** Two theorems. The first gives the mean number of inputs that a stored signal combines, and the second
-  shows that a weaker input, scaled to the lifetime, keeps this number finite however long the memory lasts.
-- **Reading.** The stationary state decides how much of a memory a finite number of measurements recovers.
+*Left: memories stored in five spins, with independent decay (red) and collective decay (blue). At the rim a memory lasts, at the
+center it is lost. Right: two waves that cancel, as emissions do in a dark state.*
 
-- Revised version: [paper](paper_pra/dissipation_qrc_pra.pdf), LaTeX source and figure script in `paper_pra/`
-- arXiv version 2: [paper](paper_v2/dissipation_qrc.pdf), LaTeX source in `paper_v2/`
-- Data behind every figure: `paper_v2/data/snapshot.json`; raw records: `paper_v2/data/raw_results.tar.gz`
-- Three-spin limits (Appendix C 2 of the revised version, Appendix D of arXiv version 2): proof in
-  [`proofs/three_spin_proof.pdf`](proofs/three_spin_proof.pdf), interval certificates in `paper_v2/certificates/spin_certificates.zip`.
-  Its `README.txt` explains how to run them. `paper_v2/certificates/three_spin_limits.pdf` is the earlier note for arXiv version 2
+**Loss usually erases a memory. It can also protect one.** A quantum reservoir computer keeps a memory of its past inputs, and
+dissipation sets how long this memory lasts. This repository contains the paper, the code and the data that show that the *form* of the
+dissipation, and not only its rate, decides what survives strong loss.
 
-Sections 3.1 and 3.2 of the paper use exact expectation values; Sec. 3.3 counts measurements with the
-rewinding protocol, which restarts the reservoir and repeats the inputs that the memory holds. Five-spin runs use eight fixed seeds unless the paper states
-fewer.
+## The idea
 
-## Reproduce
+![Fig. 1 of the paper: inputs are written into interacting spins, stored and read. With independent decay the memory leaks out, with collective decay the emissions cancel.](assets/idea.png)
 
-```bash
-python -m pip install -r requirements.txt     # numpy, scipy, matplotlib, pytest; figures also need LaTeX
-python paper_v2/figures/make_figures.py       # Figs. 2-7 from paper_v2/data/snapshot.json; prints the rank correlations of Appendix E.5
-cd paper_v2/figures && pdflatex fig1_concept.tex && cd ../..   # Fig. 1 (TikZ)
-cd paper_v2 && latexmk -pdf dissipation_qrc.tex && cd ..       # the paper
-```
+- **Storing.** When spins decay independently, strong loss erases the memory. When they decay collectively, their emissions can
+  cancel, and strong loss holds the memory in such dark states through the quantum Zeno effect.
+- **Writing.** Every new input mixes with the inputs already stored. Theorem 1 says how many inputs a long memory combines on average: the
+  memory lifetime times the fraction of the signal that one input mixes. Theorem 2 says how to limit this: if the input amplitude
+  falls as the inverse square root of the lifetime, the number stays finite.
+- **Reading.** A memory is only useful if a finite number of measurements can recover it. The form of the dissipation, the input
+  amplitude and the number of measurements therefore have to be chosen together.
 
-To rebuild the snapshot from the raw records, unpack them at the repository root and export; this reproduces
-`snapshot.json` byte for byte:
+![Fig. 3 of the paper: capacity over the loss rate, test of Theorem 1, capacity over the memory lifetime, and capacity over the number of shots.](assets/results.png)
+
+*Fig. 3 of the paper. (a) At strong loss the collective channels keep their memory, while independent decay loses it. (b) For long memories, the
+number of combined inputs approaches that of Theorem 1. (c) A very long memory recalls many past inputs only if the input is
+weak. (d) How much of the memory a finite number of shots recovers.*
+
+## Try it in ten seconds
 
 ```bash
-tar -xzf paper_v2/data/raw_results.tar.gz     # creates results/
-python paper_v2/figures/export_snapshot.py
+git clone https://github.com/eybmits/what-a-dissipative-quantum-system-remembers.git
+cd what-a-dissipative-quantum-system-remembers
+python -m pip install -r requirements.txt
+python examples/quickstart.py
 ```
 
-The revised version uses the same raw records and eight more, in `paper_pra/data/new_results.tar.gz`. Unpack both at the repository
-root, then run `python paper_pra/figures/make_figures.py` for Figs. 2 to 4 and `latexmk -pdf dissipation_qrc_pra.tex` in `paper_pra/`.
+The example simulates four spins and counts how many past inputs a linear readout recalls:
+
+```text
+loss rate   independent decay   collective decay
+     0.25                11.5               13.5
+        1                 8.2               11.1
+        4                 5.5               13.8
+       16                 4.0               15.9
+       64                 1.1               16.5
+```
+
+Independent decay loses the memory as the loss grows. Collective decay keeps it.
+
+## Use it for your own work
+
+**Try your own dissipation.** A reservoir takes any list of jump operators and rates. This compares opposite phases with
+dephasing, from the folder `examples/`:
+
+```python
+from quickstart import SPINS, capacity, collective
+from qrc import dissipators
+
+opposite = collective(16.0, phases=(1, 1, -1, -1))
+dephasing = dissipators.dephasing(SPINS, 1.0)
+print(f"{capacity(opposite):.1f} {capacity(dephasing):.1f}")     # 9.7 0.0
+```
+
+**Choose the input amplitude.** With independent decay and opposite phases, the best amplitude falls as the inverse square root of the memory
+lifetime. If the lifetime grows by a factor of four, halve the amplitude. With few measurements, start from a stronger input.
+
+**Test the theorems on another reservoir.** They hold, under the conditions stated in the paper, for classical and quantum reservoirs whose
+state evolves linearly at each input. [`run_lifetime.py`](experiments/run_lifetime.py) computes the memory lifetime, the mixing
+fraction and the mean number of combined inputs. [`check_input_rotations.py`](experiments/check_input_rotations.py) and
+[`check_leak.py`](experiments/check_leak.py) check the conditions of Theorem 1.
+
+**Open questions.** Which form of dissipation gives the longest memory that can still be read? How should an input be shaped to reach
+the dark states? Does the advantage of collective decay grow with the number of spins?
+
+## What is in here
+
+| Folder | Content |
+|---|---|
+| [`paper/`](paper) | the paper, its LaTeX source and the figure script |
+| [`examples/`](examples) | the short example above |
+| [`src/qrc/`](src/qrc) | library for small open quantum systems as reservoirs, with tests in [`tests/`](tests) |
+| [`experiments/`](experiments) | the simulations of the paper |
+| [`data/`](data) | all records, with a [guide to their fields](data/README.md) |
+| [`proofs/`](proofs) | the [three-spin proof](proofs/three_spin_proof.pdf) of Appendix C 2 and the [programs](proofs/programs) that check it |
+
+## Reproduce the paper
+
+You need Python 3.10 or newer. The figures and the paper also need LaTeX.
+
+```bash
+tar -xzf data/results.tar.gz                 # the records, into results/
+python paper/figures/make_figures.py         # Figs. 2 to 4
+cd paper/figures && pdflatex fig1_concept.tex && cd ../..
+cd paper && latexmk -pdf dissipation_qrc_pra.tex && cd ..
+python -m pytest                             # tests of the library
+```
+
+The checks of the three-spin proof have their own [instructions](proofs/programs/README.txt).
 
 ## Code
 
-The raw records come from these scripts; each one documents its stages, and they run for minutes to hours.
+Every script describes its stages at the top. Full runs take minutes to hours. Some scripts continue an interrupted run, others start
+their record file anew, so keep a copy of `results/` before you rerun a stage.
 
-| Script | Content |
-|---|---|
-| `experiments/run_dark_projection.py` | five-spin memory, spectra, decay rates and every decay rate of Fig. 2d, dark-state model, erasure, change per input for mode-matched and other input patterns, added independent decay |
-| `experiments/run_jump_families.py` | exchange, gain/loss and dephasing; kernel of the dissipator |
-| `experiments/run_review_runs.py` | scaled amplitude, slow modes up to large loss, local dephasing, signal size |
-| `experiments/run_clock.py` | recall time at four input amplitudes, finite sampling, budgets and crossings with the rewinding protocol, linear response of the stationary state, input on one spin |
-| `experiments/run_five_spin_orders.py` | exact order distribution of the five-spin capacity against the mixing law |
-| `experiments/run_scaling_limit.py` | the scaling limit for independent decay and the opposite-phase channel, and the order recursion at fixed squared amplitude per leak (Fig. 4d, Appendices B.4 and E.3); `--analyse` prints the numbers |
-| `experiments/run_sizes.py` | memory against the loss rate at three, four and six spins (Fig. 6) |
-| `experiments/run_amplitude_map.py` | capacity over loss rate and input amplitude, exact and sampled; `--analyse` prints the numbers of Appendix E.4 |
-| `experiments/run_leak_size.py` | leak coefficient of the equal-phase channel at three to six spins |
-| `experiments/run_spin_orders.py` | three-spin order shares at a fixed and at a scaled amplitude; prefactor scan |
-| `experiments/theory/order_law/reconstruct.py` | exact check of the mixing law for reset reservoirs (Appendix B.3) |
-| `experiments/run_equal_phase_exact.py` | revised version: exact capacity of the equal-phase channel up to large loss |
-| `experiments/run_lifetime.py` | revised version: memory lifetime, fraction of the signal that each input mixes with, mean order and capacity (Figs. 3b and 3c) |
-| `experiments/run_field_control.py` | revised version: constant and input part of the field reversed separately |
-| `experiments/run_residual_decay.py` | revised version: added independent decay with equal and opposite phases, and independent decay alone at the same rates |
-| `experiments/run_equal_phase_input.py` | revised version: stronger inputs at strong loss for equal phases, opposite phases and independent decay |
-| `experiments/run_weak_loss.py` | revised version: three channels at equally weak loss and a fixed budget |
-| `experiments/run_shot_noise.py` | revised version: best input amplitude at a finite number of shots and long lifetimes |
-| `experiments/check_input_rotations.py` | revised version: conditions (1) and (2) of Theorem 1 for the five spins |
-| `experiments/check_leak.py` | revised version: condition (3) of Theorem 1 for the five spins |
-| `experiments/referee_checks/` | training-set, prefactor and principal-direction checks |
-
-The scripts share an independent Pauli-basis simulator and shot sampler
-(`experiments/theory/finite_shots_vs_gamma/psim.py` and `pscore.py`), seeds and jump operators from
-`experiments/run_final_scaling.py`, capacities from `experiments/run_ipc_wide.py`, and the reservoir library in
-`src/qrc/`; `python -m pytest` runs the tests of that library.
+| Script | Content | Place in the paper |
+|---|---|---|
+| **Storing** | | |
+| `run_dark_projection.py` | recall, eigenvalues and decay rates over the loss rate, and tests that the memory sits in the dark states | Figs. 2, 3(a), App. D 1 |
+| `run_jump_families.py` | the same recall for hopping, dephasing, and gain and loss | Fig. 3(a) |
+| `run_strong_loss.py` | larger loss rates and the scaled input amplitude | Fig. 3(a), App. D 2 |
+| `run_equal_phase_exact.py` | exact capacity of equal phases up to strong loss | App. D 1 |
+| `run_sizes.py` | three, four and six spins | App. D 1 |
+| `run_leak_size.py`, `run_residual_decay.py` | decay rate of the dark modes, and independent decay that remains | App. D 1 |
+| **Writing** | | |
+| `run_lifetime.py` | memory lifetime, mixing fraction, mean number of combined inputs and capacity | Fig. 3(b), (c), App. D 2 |
+| `check_input_rotations.py`, `check_leak.py` | conditions of Theorem 1 for the five spins | App. B 2 |
+| `run_scaling_limit.py` | the limit of Theorem 2 against the full master equation | App. D 2 |
+| `run_field_control.py` | constant part and input part of the field reversed separately | App. D 2 |
+| `run_spin_orders.py` | three spins at strong loss | App. C 2 |
+| **Reading** | | |
+| `run_clock.py` | capacity with a finite number of shots, and the linear response | Fig. 3(d), App. D 3 |
+| `run_amplitude_map.py` | capacity over loss rate and input amplitude | Fig. 4, App. D 3 |
+| `run_shot_noise.py`, `run_equal_phase_input.py`, `run_weak_loss.py` | best amplitude at long lifetimes, stronger inputs, weak loss | App. D 3 |
+| **Shared by the scripts** | | |
+| `psim.py`, `pscore.py`, `exact_capacity.py`, `run_five_spin_orders.py`, `common.py` | five-spin simulator, sampling and readout, exact covariances, order recursion, seeds | App. A, B 1 |
 
 ## Cite
 
 ```bibtex
 @misc{Baumann2026,
-  title         = {The form of dissipation shapes what a quantum reservoir remembers},
+  title         = {The Form of Dissipation Shapes What a Quantum Reservoir Remembers},
   author        = {Baumann, Markus and Fink, Itamar and Wittmann, Johannes and Linnhoff-Popien, Claudia and Stein, Jonas},
   year          = {2026},
   eprint        = {2608.14181},
@@ -89,6 +141,8 @@ The scripts share an independent Pauli-basis simulator and shot sampler
 }
 ```
 
-## License
+The files of arXiv version 2 are in the release
+[v2.0](https://github.com/eybmits/what-a-dissipative-quantum-system-remembers/releases/tag/v2.0).
 
-MIT; see [LICENSE](LICENSE).
+Questions and ideas are welcome as [issues](https://github.com/eybmits/what-a-dissipative-quantum-system-remembers/issues). Code and data are
+under the [MIT license](LICENSE).

@@ -17,7 +17,7 @@ import time
 
 import exact_capacity as ec  # sets the BLAS threads from --threads
 import numpy as np
-import run_final_scaling as rfs
+import common
 
 OUT = ec.HERE.parent / "results" / "shot_noise" / "best_nu.jsonl"
 SHOTS = (10 ** 6, 10 ** 8)
@@ -76,7 +76,7 @@ def analyse():
         for name in ("signed", "separate"):
             pair = [g for d, g in POINTS if d == name]
             nu = {(r["seed"], r["gamma"]): r[f"best_nu_{n}"] for r in rows if r["design"] == name}
-            change = [nu[s, pair[1]] / nu[s, pair[0]] for s in rfs.deterministic_seeds(4)
+            change = [nu[s, pair[1]] / nu[s, pair[0]] for s in common.deterministic_seeds(4)
                       if nu.get((s, pair[0])) and nu.get((s, pair[1]))]
             if change:
                 print(f"{n:.0e} shots, {name}: best nu at the longer lifetime over that at the shorter one "
@@ -91,6 +91,6 @@ if __name__ == "__main__":
     p.add_argument("--analyse", action="store_true")
     a = p.parse_args()
     if not a.analyse:
-        ec.resume(OUT, [(s, *point) for point in POINTS for s in rfs.deterministic_seeds(4)], case,
+        ec.resume(OUT, [(s, *point) for point in POINTS for s in common.deterministic_seeds(4)], case,
                   ("seed", "design", "gamma"), a.workers)
     analyse()

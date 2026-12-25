@@ -11,7 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import run_five_spin_orders as rfo   # sets the BLAS threads from --threads
-import run_final_scaling as rfs
+import common
 
 OUT = HERE.parent / "results" / "equal_phase_exact"
 GAMMAS = (1.0, 4.0, 16.0, 64.0, 128.0, 256.0, 1024.0)
@@ -27,7 +27,7 @@ def main():
     path = OUT / "orders.jsonl"
     done = {(r["seed"], r["design"], r["gamma"]) for r in map(json.loads, path.open())} if path.exists() else set()
     tasks = [(s, n, g, 1.0, n == "shared") for n in ("shared", "groups") for g in GAMMAS
-             for s in rfs.deterministic_seeds(8)[:a.seeds] if (s, n, g) not in done]
+             for s in common.deterministic_seeds(8)[:a.seeds] if (s, n, g) not in done]
     with get_context("spawn").Pool(a.workers) as pool, path.open("a") as fh:
         for r in pool.imap_unordered(rfo.case, tasks):
             fh.write(json.dumps(r) + "\n"); fh.flush()

@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
-"""Memory against the loss rate at three, four and six spins (the curves of Fig. 2c at other sizes).
+"""Storing: capacity over the loss rate at three, four and six spins (Appendix D 1).
 
-Same Hamiltonian, input stream, washout, readout and seeds as the five-spin study, for independent decay
-("separate"), the collective channel with equal phases ("shared") and the collective channel with opposite
-phases ("signed"), whose last floor(N/2) spins couple with reversed sign: (1,1,-1) at three spins, as in the
-three-spin limits, and (1,1,1,-1,-1) at five. Every channel has Tr K = N 2^(N-1) gamma. The features are the
-3N + 3N(N-1)/2 expectation values of X_i, Y_i, Z_i and X_iX_j, Y_iY_j, Z_iZ_j; exact values, no sampling.
+Same Hamiltonian, inputs, readout and seeds as at five spins, for independent decay ("separate"), equal phases ("shared")
+and opposite phases ("signed", with c_i = -1 on the last floor(N/2) spins). The 3N + 3N(N-1)/2 features are exact.
 
-fixed          full input amplitude
-gentle         amplitude min(1, gamma^(1/2)) for independent decay and min(1, gamma^(-1/2)) for opposite phases
+fixed          input amplitude 1
+gentle         scaled amplitude min(1, gamma^(1/2)) for independent decay and min(1, gamma^(-1/2)) for opposite phases
 
-The generator is built for any N from the single-site matrices of left and right multiplication in the Pauli
-basis. `--check` compares N = 5 with the records of the five-spin study in results/dark_projection/memory.jsonl.
+`--check` compares N = 5 with the stored five-spin records in results/dark_projection/memory.jsonl.
 
 Run with:  python experiments/run_sizes.py [--sizes 3 4 6] [--seeds 8] [--workers 4]   (resumes)
 """
@@ -30,14 +26,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE / "theory" / "finite_shots_vs_gamma"))
 
 import numpy as np  # noqa: E402
 import scipy.sparse as sp  # noqa: E402
 
 import pscore  # noqa: E402
 import psim  # noqa: E402
-import run_final_scaling as rfs  # noqa: E402
+import common  # noqa: E402
 
 OUT = HERE.parent / "results" / "sizes"
 H_FIELD, NODES = 0.5, 10
@@ -158,7 +153,7 @@ def check():
     """N = 5 against the five-spin study: the same reservoirs must give the same capacities."""
     path = HERE.parent / "results" / "dark_projection" / "memory.jsonl"
     stored = {(r["seed"], r["design"], r["gamma"]): sum(r["memory"]) for r in map(json.loads, path.open())}
-    seed = rfs.deterministic_seeds(1)[0]
+    seed = common.deterministic_seeds(1)[0]
     worst = 0.0
     for name in DESIGNS:
         for gamma in (1.0, 16.0):
@@ -182,7 +177,7 @@ def main() -> None:
     path = OUT / "memory.jsonl"
     key = lambda r: (r["spins"], r["seed"], r["design"], r["gamma"], r["rule"])
     done = {key(json.loads(line)) for line in path.open()} if path.exists() else set()
-    todo = [t for t in jobs(args.sizes, rfs.deterministic_seeds(args.seeds)) if t not in done]
+    todo = [t for t in jobs(args.sizes, common.deterministic_seeds(args.seeds)) if t not in done]
     print(f"{len(todo)} cases to run, {len(done)} done", flush=True)
     with get_context("spawn").Pool(args.workers) as pool, path.open("a") as handle:
         for i, record in enumerate(pool.imap_unordered(case, todo), 1):

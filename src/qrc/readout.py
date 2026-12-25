@@ -1,7 +1,7 @@
 """Observables, feature extraction, linear readout training and metrics.
 
 Readout features are the ideal expectation values of Pauli strings of weight 1
-and weight 2 (same axis on both sites), matching the paper:
+and weight 2 (same axis on both sites), as in the paper:
 
     <sigma_i^a>,   <sigma_i^a sigma_j^a>,   a in {x, y, z}.
 

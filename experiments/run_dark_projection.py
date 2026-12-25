@@ -1,21 +1,17 @@
 #!/usr/bin/env python3
-"""Zeno projection onto the dark subspace of a shared channel.
+"""Storing: recall, eigenvalues and decay rates of the five-spin reservoir over the loss rate (Figs. 2 and 3(a), Appendix D 1).
 
-spectrum    eigenvalues of the input-averaged step map along the strength.
-rates       decay rates of the generator at the mean input along the strength: dark and bright bands.
-flow        every decay rate of the generator at the mean input along the strength, shared channel, for the reservoir
-            of the spectrum stage (Fig. 2d).
-memory      recall to long delays for five channel patterns, with capacity by degree;
-            for a shared channel also the reservoir with the bright states eliminated.
-far         the eliminated model alone, far beyond the reach of the full simulation.
-removal     erase the dark coordinates after every step, or a rotated copy of them.
-write       response of the dark coordinates to one input, along and across the channel.
-size        recall against input size along and across the channel, exact and with shots.
-size_edge   larger inputs along the channel, past the edge of that grid.
-local       weak local decay on top of a shared channel.
-forecast    closed-loop Mackey-Glass error along the strength.
+spectrum    eigenvalues of the mean step, for equal phases and independent decay
+rates       slowest and fastest decay rate at the mean input, and the edges of the groups of dark and bright modes
+flow        all 1023 decay rates at the mean input for equal phases, for the first reservoir
+memory      recall C_tau over 300 delays and capacity by degree for independent decay, equal phases, opposite phases, two
+            groups and two-body loss. For equal phases also for the dark part of the state alone
+far         the dark part alone, at loss rates up to 4096
+removal     recall when the dark part is erased after every step, or ten other states as a control
+write       response of the dark part to one input, for a phase-matched field and for another one
+local       independent decay added to the equal-phase channel
 
-Run with:  python experiments/run_dark_projection.py STAGE
+Run with:  python experiments/run_dark_projection.py STAGE [--seeds 8] [--workers 9]
 """
 from __future__ import annotations
 
@@ -33,17 +29,13 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE / "theory" / "finite_shots_vs_gamma"))
 
-import _paths  # noqa: F401
 import numpy as np
 import scipy.linalg as sla
 
 import pscore
-import run_ipc_wide as ipc
 import psim
-import run_final_scaling as rfs
-from qrc import tasks
+import common
 
 OUT = HERE.parent / "results" / "dark_projection"
 DELAYS = tuple(range(1, 301))
@@ -51,11 +43,7 @@ TRAIN, VALIDATION, TEST = 2000, 400, 1600
 GAMMAS = (0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0)
 FAR = (8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0, 1024.0, 2048.0, 4096.0)
 DESIGNS = ("separate", "groups", "signed", "shared", "pair")
-ipc.CLASSES = (((1,), 120), ((2,), 120), ((1, 1), 40), ((3,), 60), ((2, 1), 30), ((1, 1, 1), 20),
-               ((4,), 40), ((3, 1), 16), ((2, 2), 16), ((2, 1, 1), 12), ((1, 1, 1, 1), 12))
 NODES = 10
-SIZES = (0.125, 0.25, 0.5, 1.0, 2.0, 4.0)
-SHOTS = (65536, 1048576, 16777216)              # 45 q shots per step in all
 
 
 def washout(gamma):
@@ -206,8 +194,7 @@ def memory_case(task):
     out = {"seed": seed, "design": name, "gamma": gamma, "memory": memory(rows, post),
            "slow_modes": int(np.sum(lam > 0.5)) - 1,
            "rates": np.sort(-np.log(np.maximum(lam, 1e-300)) / psim.DT)[1:100].round(6).tolist()}
-    capacity = ipc.evaluate(rows, 2 * inputs - 1, wash, np.random.default_rng(seed + 11))
-    out["by_degree"], out["rank"] = capacity["by_degree"], capacity["rank"]
+    out["by_degree"], out["rank"] = common.capacity_by_degree(rows, 2 * inputs - 1, wash, np.random.default_rng(seed + 11))
     if name == "shared" and gamma >= 1:
         model = Reduced(H0, H1, gamma)
         out["reduced"] = memory(model.run(inputs, wash), post)
@@ -302,29 +289,6 @@ def write_case(task):
     return out
 
 
-def size_case(task):
-    seed, gamma, arm, size = task
-    wash = washout(gamma)
-    J, inputs = psim.couplings_and_inputs(seed, wash + 1200)
-    theta = 2 * np.pi * np.arange(psim.N) / psim.N
-    pattern = np.ones(psim.N) if arm == "along" else np.sqrt(2.0) * np.cos(theta)
-    H0, H1 = hamiltonian(J, size * pattern)
-    p = psim.Propagator(H0 + gamma * psim.blocks()["shared"], H1, nodes=NODES if size <= 4 else 24)
-    r = psim.initial_vector()
-    rows = np.empty((1200, psim.DIM))
-    for k, value in enumerate(inputs):
-        r = p.step(r, float(value))
-        if k >= wash:
-            rows[k - wash] = r
-    post = inputs[wash:]
-    out = {"seed": seed, "gamma": gamma, "arm": arm, "size": size, "exact": pscore.two_scores(rows[:, psim.FEAT], post)[0], "sampled": {}}
-    P = np.clip(psim.probabilities(rows), 0.0, None)
-    rng = np.random.default_rng([seed, int(gamma * 8), int(size * 16)])
-    for q in SHOTS:
-        out["sampled"][str(q)] = pscore.two_scores(pscore.sampled_features(P, 15 * q, rng), post)[0]
-    return out
-
-
 def local_case(task):
     seed, gamma, loc, recall = task
     J, inputs = psim.couplings_and_inputs(seed, 10)
@@ -343,36 +307,8 @@ def local_case(task):
     return out
 
 
-def forecast_case(task):
-    seed, name, gamma = task
-    wash, train, horizon = 4000, 1000, 150
-    J, _ = psim.couplings_and_inputs(seed, 10)
-    H0, H1 = hamiltonian(J)
-    series = tasks.mackey_glass_series(wash + train + horizon + 5, tau=17, sample_every=3, discard=500,
-                                       rng=np.random.default_rng(seed + 3))
-    series = tasks.rescale_unit(series, 0.0, 1.0)
-    p = psim.Propagator(H0 + gamma * dissipator(name), H1, nodes=NODES)
-    r = psim.initial_vector()
-    rows = np.empty((train, 45))
-    for k in range(wash + train):
-        r = p.step(r, float(series[k]))
-        if k >= wash:
-            rows[k - wash] = r[psim.FEAT]
-    X = np.column_stack([rows, np.ones(train)])[:-1]
-    w = np.linalg.solve(X.T @ X + 1e-8 * np.eye(46), X.T @ series[wash + 1:wash + train])
-    preds = []
-    for _ in range(horizon):
-        value = float(np.clip(np.append(r[psim.FEAT], 1.0) @ w, 0.0, 1.0))
-        preds.append(value)
-        r = p.step(r, value)
-    truth = series[wash + train:wash + train + horizon]
-    return {"seed": seed, "design": name, "gamma": gamma, "mse": float(np.mean((np.array(preds) - truth) ** 2)),
-            "constant": float(np.mean((series[wash + train - 1] - truth) ** 2))}
-
-
 STAGES = {"spectrum": spectrum_case, "rates": rates_case, "flow": flow_case, "memory": memory_case, "far": far_case,
-          "removal": removal_case, "write": write_case, "size": size_case, "size_edge": size_case, "local": local_case,
-          "forecast": forecast_case}
+          "removal": removal_case, "write": write_case, "local": local_case}
 
 
 def jobs(stage, seeds):
@@ -380,7 +316,7 @@ def jobs(stage, seeds):
         return [(s, n, g) for g in GAMMAS for s in seeds for n in ("shared", "separate")]
     if stage == "rates":
         return [(s, n, float(g)) for g in np.geomspace(0.1, 1000.0, 81) for s in seeds for n in ("shared", "separate")]
-    if stage == "flow":             # the reservoir of the spectrum stage, as export_snapshot picks it
+    if stage == "flow":             # the first reservoir
         return [(sorted(seeds)[0], "shared", float(g)) for g in np.geomspace(0.1, 1000.0, 81)]
     if stage == "memory":
         return [(s, n, g) for n in ("shared", "separate", "signed", "groups", "pair") for g in GAMMAS for s in seeds]
@@ -390,15 +326,9 @@ def jobs(stage, seeds):
         return [(s, g) for g in (0.1, 1.0, 16.0) for s in seeds]
     if stage == "write":
         return [(s, g) for g in (0.25, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0) for s in seeds]
-    if stage == "size":
-        return [(s, g, a, z) for g in (1.0, 4.0, 16.0, 64.0) for a in ("along", "across") for z in SIZES for s in seeds]
-    if stage == "size_edge":
-        return [(s, g, "along", z) for g in (4.0, 16.0, 64.0) for z in (8.0, 16.0) for s in seeds]
-    if stage == "local":
-        rates = [(s, g, l, False) for l in (0.001, 0.01, 0.1) for g in (1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0)
-                 for s in seeds]
-        return [(s, g, 0.01, True) for g in (4.0, 16.0, 64.0) for s in seeds] + rates
-    return [(s, n, g) for g in (0.25, 1.0, 4.0, 16.0, 64.0) for n in ("shared", "separate") for s in seeds]
+    rates = [(s, g, l, False) for l in (0.001, 0.01, 0.1) for g in (1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0)
+             for s in seeds]
+    return [(s, g, 0.01, True) for g in (4.0, 16.0, 64.0) for s in seeds] + rates
 
 
 def main() -> None:
@@ -408,7 +338,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=9)
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    tasks_ = jobs(args.stage, rfs.deterministic_seeds(args.seeds))
+    tasks_ = jobs(args.stage, common.deterministic_seeds(args.seeds))
     path = OUT / f"{args.stage}.jsonl"
     with get_context("spawn").Pool(args.workers) as pool, path.open("w") as handle:
         for i, record in enumerate(pool.imap_unordered(STAGES[args.stage], tasks_), 1):

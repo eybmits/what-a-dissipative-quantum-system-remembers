@@ -1,0 +1,5 @@
+{
+  "scope": "After the five individual coefficients were certified, test the entire interval 2 <= c <= 32 in eta=c/sqrt(gamma) for all four original Hamiltonians, scalar X1 at 1000 shots.",
+  "method": "At x=c^2 the population and secular mean/covariance generators are affine. Check all six population off-diagonal entries, all twelve Hurwitz determinants, and strictly positive Cramer numerators for the measured past Gramian and variance. They are real polynomials of degree at most 21 on x in [4,1024]. Reconstruct interval-enclosed Bernstein coefficients from 22 rational interpolation nodes at 256 bits; bisect by de Casteljau until positive or depth 12. Report any unresolved subinterval rather than claiming uniformity.",
+  "qualification": "This certifies existence of a strictly positive recall limit and finite positive scaled horizon for each coefficient in the stated interval. It does not establish optimality, a coefficient-independent limit, or results on other generators."
+}

@@ -1,21 +1,15 @@
-"""Quantum Reservoir Computing with engineered dissipation.
+"""Small open quantum systems as reservoir computers, with freely chosen jump operators.
 
-Reimplementation of the baseline models from
+    operators      Pauli operators, tensor products, partial trace
+    dissipators    jump operators: independent and collective decay, dephasing, gain and loss, hopping, two-body loss
+    liouvillian    Lindblad generators as dense matrices, one-step maps, steady states
+    sparse_evolve  the same for sparse generators
+    reservoirs     Hamiltonians and reservoirs that turn an input sequence into features
+    readout        expectation values, linear training, capacity and error measures
+    tasks          delayed recall, NARMA, parity, Mackey-Glass
+    diagnostics    spectral gap, trace distance, effective rank
 
-    A. Sannia, R. Martinez-Pena, M. C. Soriano, G. L. Giorgi, R. Zambrini,
-    "Dissipation as a resource for Quantum Reservoir Computing",
-    Quantum 8, 1291 (2024); arXiv:2212.12078v2,
-
-plus a modular framework for dissipation-engineering experiments (Track A: rate
-engineering, Track B: jump-operator engineering).
-
-Subpackage layout follows the project specification:
-    operators    - Pauli algebra, tensor embedding, partial trace
-    liouvillian  - vectorised Liouvillian / Lindblad superoperators
-    reservoirs   - Fuji-Nakajima, continuous-dissipation, generic Lindblad
-    tasks        - STM, NARMA, parity, Mackey-Glass
-    readout      - observables, feature extraction, linear training, metrics
-    diagnostics  - spectral gap, mixing time, trace distance, effective rank
+The baseline models follow Sannia et al., Quantum 8, 1291 (2024). See examples/quickstart.py for a first run.
 """
 
-__version__ = "0.1.0"
+__version__ = "3.0.0"

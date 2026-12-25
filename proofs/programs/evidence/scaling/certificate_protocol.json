@@ -1,0 +1,8 @@
+{
+  "scope": "Optional strengthening after the finite-grid sensitivity results were known. Check all 20 prespecified matched prefactor / Hamiltonian combinations in the signed model; scalar X1, 1000 shots. This differs from the 18-feature finite-grid endpoint.",
+  "linked_grid": "protocol.json",
+  "coefficients_in_eta_equals_c_over_sqrt_gamma": [2,4,8,16,32],
+  "precision_bits": [192,256],
+  "method": "Use the original bridge certificate routine, scaling only its varying-drive commutator by c/8. Its fixed nominal factor of 8 therefore gives c. Compute trial brackets with the independent dark-Hamiltonian floating-point calculation matched(seed,gain_scale=c). Certify phase and population splitting, all Hurwitz signs, positive signal/denominator, and opposite tail signs on each bracket. Use the separate full finite-rate spin grid for convergence checks.",
+  "assertion": "The same Appendix C perturbation argument applies to each checked coefficient if the strict tests pass. No continuous prefactor interval or arbitrary loss channel is inferred."
+}

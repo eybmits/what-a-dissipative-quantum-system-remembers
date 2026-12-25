@@ -4,8 +4,8 @@
 * :class:`ResetLindbladReservoir` - input-by-reset followed by autonomous
   Lindblad evolution.
 * :class:`LindbladReservoir`     - generic dissipative reservoir with an
-  input-affine Liouvillian ``L(s) = base + s * drive``; basis for Track A/B.
-* :func:`continuous_dissipation` - the paper's continuous-dissipation (CD) model.
+  input-affine Liouvillian ``L(s) = base + s * drive``.
+* :func:`continuous_dissipation` - the continuous-dissipation (CD) model of Sannia et al..
 
 Both reservoir families share the :meth:`Reservoir.run` interface, which streams
 an input sequence and returns the readout feature matrix (with optional time
@@ -420,8 +420,7 @@ class GeneralLindbladReservoir(Reservoir):
     dt : float
     quantize : optional input quantisation (enables propagator caching).
 
-    This backs Track-A4 (input-adaptive rates ``gamma_i(s)``) and any Track-B
-    dissipator whose rate is input-modulated.  For purely static jumps prefer the
+    Use it for rates that depend on the input.  For purely static jumps prefer the
     faster affine :class:`LindbladReservoir`.
     """
 
